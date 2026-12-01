@@ -129,45 +129,104 @@
   }
 
   /* ---------- Sidor ---------- */
+  const IKON = {
+    trad: '<path d="M12 22v-6M12 16c-4 0-7-2.5-7-6 0-2.5 2-4 3-4.5C8.5 3 10 2 12 2s3.5 1 4 3.5c1 .5 3 2 3 4.5 0 3.5-3 6-7 6z"/>',
+    bok: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+    karta: '<path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+    tid: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    bild: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/>',
+    sok: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+    hjarta: '<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',
+    hem: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>'
+  };
+  const ikon = (n, k) => `<svg class="${k || "ikon"}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IKON[n]}</svg>`;
+
+  function antalBilder() {
+    const s = new Set();
+    Object.keys(P).forEach(id => P[id].img && s.add(P[id].img));
+    BERATTELSER.forEach(b => { b.img && s.add(b.img); (b.bilder || []).forEach(x => s.add(x[0])); });
+    return s.size;
+  }
+
   function startsida() {
+    const antal = Object.keys(P).length;
+    const aldst = Math.min(...Object.values(P).map(p => parseInt(p.b) || 9999));
+    const rutor = [
+      ["#/trad", "trad", "Släktträd", antal + " personer i fyra grenar"],
+      ["#/berattelser", "bok", "Berättelser", BERATTELSER.length + " berättelser om släkten"],
+      ["#/platser", "karta", "Platser", Object.keys(PLATSER).length + " platser på karta"],
+      ["#/tidslinje", "tid", "Tidslinje", aldst + " till idag"],
+      ["#/bilder", "bild", "Bilder", antalBilder() + " fotografier"],
+      ["#/sok", "sok", "Sök", "Hitta en person"]
+    ].map(([h, i, t, u]) => `<a class="ruta" href="${h}">${ikon(i)}<span class="ruta-titel">${t}</span><span class="ruta-under">${u}</span></a>`).join("");
+
+    const grenbild = { sim: "brollop-1896-hela-bilden.jpg", get: "frida-portratt.jpg", ber: "henrik-berglind.jpg", us: null };
     const grenar = Object.keys(GRENAR).map(g => `
-      <a class="gren" href="#/trad/${g}" style="--g:${GRENAR[g].farg}">
-        <span class="gren-namn">${esc(GRENAR[g].namn)}</span>
-        <span>${esc(GRENAR[g].text)}</span></a>`).join("");
-    const ber = BERATTELSER.slice(0, 4).map(berKort).join("");
+      <a class="gren2" href="#/trad/${g}" style="--g:${GRENAR[g].farg}">
+        ${grenbild[g] ? `<img src="bilder/${grenbild[g]}" alt="" loading="lazy">` : ""}
+        <span class="gren2-text"><span class="gren-namn">${esc(GRENAR[g].namn)}</span><span>${esc(GRENAR[g].text)}</span></span></a>`).join("");
+
+    const ber = BERATTELSER.map(berKort).join("");
     return `
-      <section class="hero">
+      <section class="hero2" style="background-image:linear-gradient(180deg,rgba(30,20,10,.35),rgba(30,20,10,.85)),url('bilder/brollop-1896-hela-bilden.jpg')">
         <p class="overrubrik">Sparat för framtida generationer</p>
         <h1>${esc(CONFIG.titel)}</h1>
-        <p class="ingress">${esc(CONFIG.undertitel)}. Från bergsmannen Lars Anders Berg, född 1678, och bonden Samuel Gudmundsson på Simnatorp till Martin och Maria Björck.</p>
-        <div class="hero-knappar">
-          <a class="knapp" href="#/trad">Utforska släktträdet</a>
-          <a class="knapp sek" href="#/berattelser">Läs berättelserna</a>
-        </div>
+        <p class="hero2-text">Tre rötter – Simnatorp i Småland, Getinge i Halland och Bergslagen i Västmanland – från ${aldst} till idag.</p>
+        <a class="knapp ljus" href="#/berattelse/moten">Börja här: Två släkter möts →</a>
+        <span class="hero2-bildtext">Bröllopet i Simnatorp, 26 juni 1896</span>
       </section>
 
       <section>
-        <h2>Martins anor i fem led</h2>
-        <p class="hjalp">Klicka på ett namn för att läsa mer. Färgen visar grenen. Dra sidledes på mobilen.</p>
-        ${anortavla(HUVUD, 4)}
+        <h2 class="rubrik-liten">Utforska</h2>
+        <div class="rutor">${rutor}</div>
       </section>
 
       <section>
-        <h2>Släktens grenar</h2>
-        <div class="grenar">${grenar}</div>
+        <div class="rubrikrad"><h2 class="rubrik-liten">Berättelser</h2><a href="#/berattelser">Alla →</a></div>
+        <div class="karusell">${ber}</div>
       </section>
 
       <section>
-        <h2>Berättelser</h2>
-        <div class="kortrad">${ber}</div>
-        <p><a href="#/berattelser">Alla berättelser →</a></p>
+        <h2 class="rubrik-liten">Släktens grenar</h2>
+        <div class="grenar2">${grenar}</div>
+      </section>
+
+      <section>
+        <div class="rubrikrad"><h2 class="rubrik-liten">Martins anor</h2><a href="#/trad">Hela trädet →</a></div>
+        ${anorSidor()}
       </section>
 
       <section class="bidra-band">
         <h2>Hjälp till att bevara släktens historia</h2>
-        <p>Har du gamla fotografier, brev, minnen eller rättelser? Allt är värdefullt – även små detaljer som vem som står på en bild.</p>
+        <p>Har du gamla fotografier, brev, minnen eller rättelser? Allt är värdefullt – även vem som står på en bild.</p>
         <a class="knapp" href="#/bidra">Så bidrar du</a>
       </section>`;
+  }
+
+  // Anor uppdelade på fars och mors sida, med släktskapsnamn
+  function anorSidor() {
+    const fp = (P[HUVUD].p || []);
+    const sida = (start, forsta, titel) => {
+      if (!start) return "";
+      const rader = [];
+      let led = [[start, forsta]];
+      for (let g = 0; g < 4 && led.length; g++) {
+        rader.push(`<div class="anled">${led.map(([id, namn]) => `
+          <a class="anor-kort ${id ? "" : "tom"}" ${id ? `href="#/person/${id}"` : ""} style="--g:${id ? farg(P[id].g) : "#ccc"}">
+            <span class="anor-rel">${namn}</span>
+            <span class="pnamn">${id ? esc(P[id].n) : "okänd"}</span>
+            ${id ? `<span class="ar">${yrs(P[id])}</span>` : ""}</a>`).join("")}</div>`);
+        led = led.flatMap(([id, namn]) => {
+          const f = (id && P[id].p) || [];
+          if (!id) return [];
+          const bas = namn.replace(/^(.)/, c => c.toLowerCase());
+          const far = g === 0 ? bas + "far" : bas + "s far", mor = g === 0 ? bas + "mor" : bas + "s mor";
+          return [[f[0] || null, far.charAt(0).toUpperCase() + far.slice(1)], [f[1] || null, mor.charAt(0).toUpperCase() + mor.slice(1)]];
+        }).filter(x => x[0] || g < 2);
+      }
+      return `<div class="anor-sida"><h3>${titel}</h3>${rader.join("")}</div>`;
+    };
+    return `<div class="anor-tva">${sida(fp[0], "Far", "Fars sida")}${sida(fp[1], "Mor", "Mors sida")}</div>`;
   }
 
   function anortavla(id, led) {
@@ -257,7 +316,7 @@
 
   function berKort(b) {
     return `<a class="bkort" href="#/berattelse/${b.id}" style="--g:${farg(b.g)}">
-      ${b.img ? `<img src="bilder/${esc(b.img)}" alt="" loading="lazy">` : `<div class="bkort-tom">${esc(b.titel.charAt(0))}</div>`}
+      ${b.img ? `<img src="bilder/${esc(b.img)}" alt="" loading="lazy">` : `<div class="bkort-tom">${ikon("bok")}</div>`}
       <span class="bkort-ar">${esc(b.ar)}</span>
       <span class="bkort-titel">${esc(b.titel)}</span>
       <span class="bkort-text">${esc(b.ingress)}</span></a>`;
@@ -451,7 +510,8 @@
       default: html = startsida();
     }
     app.innerHTML = html;
-    document.querySelectorAll("#meny a").forEach(a => a.classList.toggle("aktiv", a.getAttribute("href") === "#/" + sida));
+    const aktiv = { person: "#/trad", berattelse: "#/berattelser" }[sida] || "#/" + sida;
+    document.querySelectorAll("#meny a, #bottennav a").forEach(a => a.classList.toggle("aktiv", a.getAttribute("href") === aktiv));
     document.getElementById("meny").classList.remove("oppen");
     window.scrollTo(0, 0);
     const titel = app.querySelector("h1");

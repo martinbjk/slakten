@@ -209,7 +209,7 @@ const PERSONER = {
 /* ---------- BERÄTTELSER ---------- */
 const BERATTELSER = [
   {
-    id: "moten", titel: "Två släkter möts", ar: "1678–idag", g: "sim",
+    id: "moten", titel: "Två släkter möts", ar: "1678–idag", g: "sim", img: "brollop-1896-hela-bilden.jpg",
     ingress: "Tre rötter – Simnatorp i Småland, Getinge i Halland och Bergslagen i Västmanland – möts i en familj i Stockholm.",
     text: [
       "På farfars sida går släkten tillbaka till Samuel Gudmundsson (1743–1805) på gården Simnatorp i Bäckseda socken utanför Vetlanda. Hans barnbarnsbarn Anna Maria Jonsson gifte sig 1896 med köpmannen Karl Björck. Deras son Hugo blev Martins farfar.",
@@ -302,7 +302,7 @@ const BERATTELSER = [
     historia: [["Formel 3","Formel 3"],["Jaguar C-type","Jaguar C-Type"],["Aston Martin DB4","Aston Martin DB4"],["Skarpnäcksloppet","Skarpnäcks flygfält"],["Oscar Swahn (sportskytten – ej släkt)","Oscar Swahn"]]
   },
   {
-    id: "berglind", titel: "Från bergsman till brukets folk", ar: "1678–1949", g: "ber",
+    id: "berglind", titel: "Från bergsman till brukets folk", ar: "1678–1949", g: "ber", img: "tant-rosa-och-eva.jpg",
     ingress: "Mors sida: sju generationer i Västmanland, från hyttan i Bergslagen till valsverket i Skultuna.",
     text: [
       "Äldst kända är bergsmannen Lars Anders Berg (1678–1749) vid Västerbyhytta. Sonen Hans Johan Berg var bergsman i Tunkarlsbo men flyttade 1780 till Dingtuna – det var dåliga tider i Bergslagen.",
