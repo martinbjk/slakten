@@ -287,7 +287,7 @@ const BERATTELSER = [
       "1964 köpte Hugo Björck huset. Hugo hade från 1937 varit verkstadschef för busstrafiken Stockholm–Björknäs–Värmdö, där Georg Larsson var hans chef. Sedan dess har Lillarp varit familjens sommarställe – drygt en mil söder om Getinge, där Hugos svärmor Frida en gång drev sitt mejeri.",
       "I dag förvaltar Hugos barn och deras familjer stugan tillsammans, och somrarna delas upp i perioder mellan dem. Huset har knappt förändrats sedan 1948."
     ],
-    bilder: [["lillarp-huset.jpg","Lillarp i dag."],["lillarp-tradgarden.jpg","Trädgården vid Lillarp."]],
+    bilder: [["bjorknas-bussdepan-1937.jpg","Björknäsbolagets depå 1937 – där Hugo Björck och Georg Larsson arbetade."],["lillarp-huset.jpg","Lillarp i dag."],["lillarp-tradgarden.jpg","Trädgården vid Lillarp."]],
     personer: ["hugo","annaa","ake","lennart","annmarieb","gunilla","evaam","larsam","martin"],
     lankar: [["Lillarps egen sida – historia, karta, väder och bilder","https://martinbjk.github.io/LILLARP1/"]],
     historia: [["Björknäs (Nacka)","Björknäs"],["Ransoneringen i Sverige","Ransonering i Sverige"],["Halmstad","Halmstad"]]
@@ -316,12 +316,12 @@ const BERATTELSER = [
     text: [
       "Karl Jonas Hugo Björck föddes den 19 februari 1904 i Lönneberga i Småland – samma socken där fadern, handlanden Karl Björck, ligger begravd. Han tog studenten i Ystad 1923 och blev maskiningenjör vid KTH 1928.",
       "Hugo började på Pentaverken i Skövde 1928 och kom 1931 till Stockholms Spårvägars bussavdelning. Där blev han särskilt intresserad av trådbussar – elektriska bussar som drevs från luftledningar – och han anses vara den som lanserade ordet ”trådbuss” på svenska.",
-      "1937 blev han verkstadschef för busstrafiken Stockholm–Björknäs–Värmdö och Stockholm–Södertörn. Där var Georg Larsson, Björknäsbussarnas grundare, hans chef – samme Georg som byggde Lillarp. 1956–1969 var Hugo VD för Mälaröarnas Omnibuss AB. Han satt i styrelser för bussbranschens organisationer och skrev om bussar och motorteknik i facktidskrifter.",
+      "1937 blev han verkstadschef för busstrafiken Stockholm–Björknäs–Värmdö och Stockholm–Södertörn. Bussbolagets depå låg på Björknäs gård i Nacka. Enligt en bildsammanställning köptes gården in av bolaget 1925, ladugården byggdes om till garage och stallet till verkstad – det var alltså i det gamla stallet som Hugo hade sin verkstad. Ett flygfoto av depån finns från just 1937. Där var Georg Larsson, Björknäsbussarnas grundare, hans chef – samme Georg som byggde Lillarp. 1956–1969 var Hugo VD för Mälaröarnas Omnibuss AB. Han satt i styrelser för bussbranschens organisationer och skrev om bussar och motorteknik i facktidskrifter.",
       "Hugo gifte sig 1930 med Anna Andersson från Getinge (1903–1988). De fick tre barn: Ann-Marie (1931), Åke (1934) och Lennart (1945). Ann-Marie gifte sig med Sven Malmqvist och fick barnen Gunilla, Eva och Lars.",
       "1964 köpte Hugo sommarstugan Lillarp utanför Halmstad av sin gamle chef – läs mer i berättelsen om Lillarp. Hugo dog den 3 november 1987 på Stora Sköndal, Anna året därpå."
     ],
 
-    bilder: [["frida-med-barnen-1970-talet.jpg","Anna (stående till höger) med systern Thea (till vänster), modern Frida och brodern Gustav, troligen 1970-talet."],["hugo-bjorck-korkortsbild.jpg","Hugo Björck som ung – bilden från hans körkort."],["anna-bjorck-portratt.jpg","Anna Björck, f. Andersson, från Getinge – Hugos hustru. Färglagd."]],
+    bilder: [["bjorknas-bussdepan-1937.jpg","Björknäsbolagets depå på Björknäs gård: flygfoto 1937 (restaurerat) jämfört med i dag, karta från 1930-talet och en buss från 1920-talet. Stallet (3) blev verkstad – Hugos arbetsplats från 1937. Uppgifterna i sammanställningen är inte kontrollerade."],["frida-med-barnen-1970-talet.jpg","Anna (stående till höger) med systern Thea (till vänster), modern Frida och brodern Gustav, troligen 1970-talet."],["hugo-bjorck-korkortsbild.jpg","Hugo Björck som ung – bilden från hans körkort."],["anna-bjorck-portratt.jpg","Anna Björck, f. Andersson, från Getinge – Hugos hustru. Färglagd."]],
     personer: ["hugo","annaa","annmarieb","ake","lennart","karinh"],
     historia: [["Trådbussar i Sverige","Trådbuss"],["Stockholms Spårvägar","AB Stockholms Spårvägar"],["Saltsjöbanan (Järnvägs AB Stockholm–Saltsjön)","Saltsjöbanan"],["Pentaverken","Pentaverken"]]
   },
@@ -446,7 +446,7 @@ const PLATSER = {
   djurgarden: { n: "Listonhill, Djurgården", lat: 59.329, lng: 18.123, t: "Platsen för Oscar Swahns olycka 1961", wp: "Listonhill", q: "Listonhill Djurgården" },
   skarpnack: { n: "Skarpnäck", lat: 59.27, lng: 18.13, t: "Oscar vann Skarpnäcksloppet 1953", wp: "Skarpnäcks flygfält", q: "Skarpnäck Stockholm" },
   skovde:    { n: "Skövde – Pentaverken", lat: 58.39, lng: 13.845, t: "Hugo Björcks första arbetsplats som ingenjör, 1928", wp: "Pentaverken", q: "Skövde" },
-  bjorknas:  { n: "Björknäs, Nacka", lat: 59.315, lng: 18.23, t: "Busstrafiken Stockholm–Björknäs–Värmdö där Hugo var verkstadschef från 1937", wp: "Björknäs", q: "Björknäs Nacka" },
+  bjorknas:  { n: "Björknäs, Nacka", img: "bjorknas-bussdepan-1937.jpg", lat: 59.315, lng: 18.23, t: "Busstrafiken Stockholm–Björknäs–Värmdö där Hugo var verkstadschef från 1937", wp: "Björknäs", q: "Björknäs Nacka" },
   malaroarna: { n: "Mälaröarna", lat: 59.29, lng: 17.81, t: "Hugo var VD för Mälaröarnas Omnibuss AB 1956–1969", wp: "Mälaröarna", q: "Ekerö" },
   uppsala:   { n: "Uppsala – SLU", lat: 59.817, lng: 17.66, t: "Lennart Björck byggde upp livsmedelsforskningen här", wp: "Sveriges lantbruksuniversitet", q: "SLU Ultuna Uppsala" },
   lillarp:   { n: "Lillarp, Halmstad", lat: 56.688361, lng: 12.737528, t: "Familjens sommarstuga sedan 1964, byggd 1948", wp: "Halmstad", q: "56.688361,12.737528" },
@@ -550,6 +550,7 @@ const ATT_KONTROLLERA = [
   ["Gruppbilden med Frida och barnen", "Fotografens stämpel säger Eder Frick, Östersund – långt från Getinge. Var familjen på resa, eller är det en annan familj?"],
   ["Stinas andra äktenskap", "Simnatorpsträdet säger gift 1916 med Per Fosselius, men hon kallades Stina Svahn-Lidell. Vem var Lidell?"],
   ["Ebbas dotter", "Fick Ebba och John J. Townsend en dotter Stina? Osäkert i källorna."],
+  ["Björknäsbolagets historia", "Bildsammanställningen anger att Karl Gustav Blom och Georg Larsson startade trafiken 1920 och att Björknäs gård köptes 1925. Behöver bekräftas, t.ex. via Nacka lokalhistoriska arkiv."],
   ["Kerstin Margaretas födelseår", "Bara 30/12 står i Fädernet."],
   ["Per Johan Berglinds födelsedag", "5/12 1859 i Fädernet, 15 december i tidningsrunan."],
   ["Per Persson Berglinds far", "Troligen Per Hansson Berg – står inte uttryckligen."],
