@@ -45,7 +45,7 @@ const PERSONER = {
   /* ---------- Du och dina närmaste ---------- */
   martin: { n: "Martin Björck", b: 1964, p: ["ake","evab"], g: "sim", liv: true, t: "Sammanställde den här sajten", pl: ["helsingborg"] },
   maria:  { n: "Maria Björck", b: 1966, p: ["ake","evab"], g: "sim", liv: true, t: "Martins syster" },
-  ake:    { n: "Åke Björck", b: 1934, p: ["hugo","annaa"], sp: ["evab"], g: "sim", liv: true, t: "Professor i numerisk analys vid Linköpings universitet", st: ["moten"], pl: ["linkoping","stockholm"] },
+  ake:    { n: "Åke Björck", b: 1934, p: ["hugo","annaa"], sp: ["evab"], g: "sim", liv: true, t: "Professor emeritus i numerisk analys vid Linköpings universitet. Skrev tillsammans med Germund Dahlquist klassikern ”Numerical Methods” (1974)", h: [["1934","Född i S:t Görans församling, Stockholm"],["1968","Disputerar i matematik vid KTH"],["1974","Ger ut ”Numerical Methods” med Germund Dahlquist"],["till 2003","Professor vid Linköpings universitet, därefter professor emeritus"]], l: [["Åke Björck på Wikipedia","https://sv.wikipedia.org/wiki/%C3%85ke_Bj%C3%B6rck"],["Linköpings universitet – Åke Björck","https://liu.se/medarbetare/akebj63"]], st: ["moten","professorerna"], pl: ["linkoping","stockholm"] },
   evab:   { n: "Eva Birgitta Björck, f. Berglind", b: 1937, p: ["henrik","evak"], sp: ["ake"], g: "ber", liv: true, st: ["moten"] },
 
   /* ---------- Farfars sida: Björck ---------- */
@@ -59,8 +59,8 @@ const PERSONER = {
   gunilla: { n: "Gunilla", p: ["annmarieb"], g: "sim", liv: true },
   evaam:   { n: "Eva", p: ["annmarieb"], g: "sim", liv: true },
   larsam:  { n: "Lars", p: ["annmarieb"], g: "sim", liv: true },
-  lennart: { n: "Lennart Björck", b: 1945, p: ["hugo","annaa"], spx: "Eva", g: "sim", liv: true },
-  karinh: { n: "Karin Henry", p: ["lennart"], g: "sim", liv: true, t: "Släktforskare – skrev ”Syskonen Jonsson från Simnatorp och deras ättlingar” (2014)" },
+  lennart: { n: "Karl Erik Lennart Björck", b: 1945, d: 2011, p: ["hugo","annaa"], spx: "Eva", g: "sim", t: "Professor i mjölkproduktlära vid SLU och grundare av Institutionen för livsmedelsvetenskap", h: [["4 juni 1945","Född på Södermalm, Stockholm"],["1972","Agronomexamen (husdjurslinjen)"],["1976","Börjar bygga upp livsmedelsforskningen vid SLU"],["1977","Doktor – avhandling om laktoperoxidassystemet i mjölk"],["1987","Professor i mjölkproduktlära, SLU"],["1990","Förste prefekt för Institutionen för livsmedelsvetenskap"],["2001","Invald i Kungl. Skogs- och Lantbruksakademien"],["8 september 2011","Död i Uppsala, 66 år"]], l: [["Lennart Björck på Wikipedia","https://sv.wikipedia.org/wiki/Lennart_Bj%C3%B6rck"],["Minnesord, Kungl. Skogs- och Lantbruksakademien (PDF)","https://www.ksla.se/wp-content/uploads/2016/01/Minnesord-2011-2012.pdf"]], st: ["professorerna"], pl: ["uppsala","halmstad"] },
+  karinh: { n: "Karin Henry, f. Björck", p: ["lennart"], g: "sim", liv: true, t: "Släktforskare – skrev ”Syskonen Jonsson från Simnatorp och deras ättlingar” (2014)" },
   helena: { n: "Helena", p: ["lennart"], g: "sim", liv: true },
 
   /* ---------- Simnatorpssläkten ---------- */
@@ -260,6 +260,19 @@ const BERATTELSER = [
     historia: [["Vita bussarna","Vita bussarna"],["Trängtrupperna","Trängtrupperna"],["Folke Bernadotte","Folke Bernadotte"],["Kungliga Operan","Kungliga Operan"]]
   },
   {
+    id: "professorerna", titel: "Bröderna Åke och Lennart – två professorer", ar: "1934–idag", g: "sim",
+    ingress: "Hugo och Annas söner blev forskare på var sitt håll – den ene i matematik, den andre i mjölk.",
+    text: [
+      "Åke Björck föddes 1934 i S:t Görans församling i Stockholm. Han disputerade i matematik vid KTH 1968 och blev professor i numerisk analys vid Linköpings universitet, där han var verksam till pensionen 2003. Tillsammans med Germund Dahlquist skrev han ”Numerical Methods” (1974), en klassiker med tusentals citeringar som översatts till flera språk. Han skrev också boken ”Numerical Methods for Least Squares Problems” (1996) och är ledamot av Kungl. Ingenjörsvetenskapsakademien.",
+      "Lillebror Karl Erik Lennart Björck föddes den 4 juni 1945 på Södermalm. Efter Sjökrigsskolan blev han reservofficer i kustartilleriet och tog sedan agronomexamen 1972. Hans doktorsavhandling 1977 handlade om hur mjölkens eget försvar, laktoperoxidassystemet, kan hålla bakterier borta – kunskap som användes för att mjölk skulle hålla längre utan kylning, till exempel i Kenya.",
+      "Från 1976 byggde Lennart upp livsmedelsforskningen vid SLU i Uppsala. Han blev professor i mjölkproduktlära 1987 och förste prefekt för Institutionen för livsmedelsvetenskap 1990. Han var med och startade livsmedelsutbildningar i Uppsala och Skara och ledde en kommission i Internationella mejerifederationen 1992–1996.",
+      "Lennart seglade, åkte motorcykel och älskade familjens sommarhus utanför Halmstad – inte långt från Getinge, där hans mormor Frida drev sitt mejeri. Han dog i Uppsala den 8 september 2011. Hans dotter Karin Henry blev släktens forskare."
+    ],
+    personer: ["ake","lennart","hugo","annaa","karinh","frida"],
+    lankar: [["Åke Björck på Wikipedia","https://sv.wikipedia.org/wiki/%C3%85ke_Bj%C3%B6rck"],["Lennart Björck på Wikipedia","https://sv.wikipedia.org/wiki/Lennart_Bj%C3%B6rck"],["Minnesord över Lennart Björck, KSLA (PDF)","https://www.ksla.se/wp-content/uploads/2016/01/Minnesord-2011-2012.pdf"]],
+    historia: [["Numerisk analys","Numerisk analys"],["Germund Dahlquist","Germund Dahlquist"],["Sveriges lantbruksuniversitet","Sveriges lantbruksuniversitet"],["Linköpings universitet","Linköpings universitet"]]
+  },
+  {
     id: "frida", titel: "Frida – mejeristen i Getinge", ar: "1877–1979", g: "get", img: "frida-portratt.jpg",
     ingress: "Från torpet i Västergötland till eget mejeri i Halland – ett liv som sträckte sig från fotogenlampan till månlandningen.",
     text: [
@@ -369,6 +382,8 @@ const PLATSER = {
   stockholm: { n: "Stockholm", lat: 59.334, lng: 18.063, t: "Hugo och Anna, Henrik och Eva, Oscar Swahn", wp: "Stockholm" },
   djurgarden: { n: "Listonhill, Djurgården", lat: 59.329, lng: 18.123, t: "Platsen för Oscar Swahns olycka 1961", wp: "Listonhill", q: "Listonhill Djurgården" },
   skarpnack: { n: "Skarpnäck", lat: 59.27, lng: 18.13, t: "Oscar vann Skarpnäcksloppet 1953", wp: "Skarpnäcks flygfält", q: "Skarpnäck Stockholm" },
+  uppsala:   { n: "Uppsala – SLU", lat: 59.817, lng: 17.66, t: "Lennart Björck byggde upp livsmedelsforskningen här", wp: "Sveriges lantbruksuniversitet", q: "SLU Ultuna Uppsala" },
+  halmstad:  { n: "Halmstad", lat: 56.674, lng: 12.857, t: "Lennart Björcks familj hade sommarhus utanför Halmstad", wp: "Halmstad" },
   linkoping: { n: "Linköpings universitet", lat: 58.398, lng: 15.576, t: "Där Åke Björck var professor", wp: "Linköpings universitet" },
   skultuna:  { n: "Skultuna bruk", lat: 59.716, lng: 16.425, t: "Per Johan Berglind arbetade här i över 40 år", wp: "Skultuna Messingsbruk", q: "Skultuna bruk" },
   vasteras:  { n: "Västerås – Brottberga", lat: 59.61, lng: 16.55, t: "Per Persson Berglind var befallningsman på Brottberga gård", wp: "Västerås", q: "Brottberga Västerås" },
@@ -417,12 +432,17 @@ const TIDSLINJE = [
   [1936, "Filip Jonsson köper Simnatorp", "filip"],
   [1937, "Eva Birgitta Berglind föds", "evab"],
   [1939, "Andra världskriget bryter ut", null, "Sverige under andra världskriget"],
+  [1945, "Lennart Björck föds på Södermalm", "lennart"],
   [1945, "Gotte Björck är transportchef för Vita bussarna", "gotte", "Vita bussarna"],
   [1949, "Per Johan Berglind dör i Skultuna, 89 år gammal", "perjohan"],
   [1953, "Oscar Swahn vinner Skarpnäcksloppet med Jaguar C-type", "oscar"],
   [1961, "Oscar Swahns krasch på Djurgården", "oscar"],
   [1963, "Lars-Erik Kängström börjar som veterinär på Agria", "larserik"],
   [1964, "Martin Björck föds", "martin"],
+  [1968, "Åke Björck disputerar i matematik vid KTH", "ake"],
+  [1974, "”Numerical Methods” av Dahlquist och Björck ges ut", "ake"],
+  [1987, "Lennart Björck blir professor i mjölkproduktlära vid SLU", "lennart"],
+  [2011, "Lennart Björck dör i Uppsala", "lennart"],
   [1966, "Maria Björck föds", "maria"],
   [1969, "Månlandningen", null, "Apollo 11"],
   [1971, "Henrik Berglind renskriver släktförteckningen ”Fädernet”", "henrik"],
@@ -441,11 +461,12 @@ const KALLOR = [
   "Martin Björck: Oscar C:son Swahn – artikel, november 2026. Bygger bl.a. på KAK Magasin nr 3/2020, 500race.org och Svensk Motortidning 1962.",
   "Martin Björck: Simnatorpssläkten – stort släktträd, november 2026.",
   "Biografi över Lars-Erik Kängström (familjens sammanställning, 2025).",
+  "Wikipedia: Åke Björck och Lennart Björck. Kungl. Skogs- och Lantbruksakademien: Minnesord 2011–2012 (Lennart Björck).",
   "Wikipedia: Gottfrid Björck. Färglagda porträtt gjorda med Palette.fm."
 ];
 
 const ATT_KONTROLLERA = [
-  ["Åke Björcks födelseår", "1934 i Simnatorpsträdet, 6/12 1935 i Fädernet."],
+  ["Åke Björcks födelseår", "Löst: 1934 enligt Wikipedia (S:t Görans församling). Fädernet har fel år (1935)."],
   ["Petrus Kängström och ”Åter till Kashgar”", "Biografin säger att han skildras i litteratur med den titeln – behöver kontrolleras."],
   ["Fotot på Fridas föräldrar", "Stämpeln säger Hildur Sandahl, Tidaholm. Paret ser äldre ut än 1890 – troligen taget ca 1905–1925. Identiteten bygger på uteslutning."],
   ["Pojken ”Oscar Swahn” på bröllopsbilden 1896", "Kan inte vara racerföraren (f. 1914). Troligen Karl Oskar ”Don Carlos” Svahn (f. 1891/92)."],
