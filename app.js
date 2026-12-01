@@ -238,6 +238,7 @@
             <p class="relation">${slaktskap(id)}</p>
           </div>
         </div>
+        ${(p.h || []).length ? `<h2>Livshändelser</h2><ol class="tidslinje kort">${p.h.map(([d, t]) => `<li style="--g:${farg(p.g)}"><span class="tl-ar liten">${esc(d)}</span><span class="tl-text">${esc(t)}</span></li>`).join("")}</ol>` : ""}
         <h2>Familjen</h2>
         ${mini}
         ${s.length ? `<h3>Syskon</h3><p class="lankrad">${s.map(x => plink(x)).join("")}</p>` : ""}

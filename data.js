@@ -152,16 +152,16 @@ const PERSONER = {
   annamj:  { n: "Anna Maria Jonsson", b: 1874, d: 1958, p: ["jonasp","lenak"], sp: ["karlb"], spx: "2) 1914 Anders Ljungberg (d. 1943)", g: "sim", t: "Gifte sig 1896 med köpmannen Karl Björck. Martins farfars mor", st: ["simnatorp","karl-bjorck"], pl: ["simnatorp"] },
 
   /* ---------- Farmors sida: Getinge ---------- */
-  annaa:   { n: "Anna Maria Björck, f. Andersson", b: 1903, d: 1988, p: ["karll","frida"], sp: ["hugo"], g: "get", t: "Född i Getinge. Gifte sig med Hugo Björck och flyttade till Stockholm. Martins farmor", st: ["frida","hugo-anna"], pl: ["getinge","stockholm"] },
-  karll:   { n: "Karl Ludvig Andersson", b: 1870, d: 1935, sp: ["frida"], g: "get", t: "Maskinist på tegelbruket i Getinge", st: ["frida"], pl: ["getinge"] },
-  frida:   { n: "Maria Gottfrida ”Frida” Johansdotter", b: 1877, d: 1979, p: ["johanl","mathilda"], sp: ["karll"], g: "get", t: "Drev ett mejeri i Getinge. Blev 101 år", st: ["frida"], pl: ["hjello","getinge"] },
-  gustav:  { n: "Karl Gustaf (Gustav) Andersson", b: 1901, d: 1979, p: ["karll","frida"], g: "get", t: "Elektriker", st: ["frida"], pl: ["getinge"] },
-  thea:    { n: "Elin Althea ”Thea” Andersson", b: 1905, d: 1992, p: ["karll","frida"], g: "get", t: "Bar familjens minnen", st: ["frida"] },
-  johanl:  { n: "Johan Ludvig Larsson", b: 1849, d: 1928, sp: ["mathilda"], g: "get", t: "Torpare, Hästhagen, Djurström, Värsås", st: ["frida"], pl: ["varsas"] },
-  mathilda: { n: "Mathilda Andersdotter", b: 1854, d: 1936, sp: ["johanl"], g: "get", st: ["frida"], pl: ["varsas"] },
-  ellen:   { n: "Ellen Augusta", b: 1879, d: 1955, p: ["johanl","mathilda"], g: "get", t: "Stannade i Västergötland" },
-  hjalmar: { n: "Gustaf Hjalmar", b: 1883, d: 1959, p: ["johanl","mathilda"], g: "get", t: "Stannade i Västergötland" },
-  hildal:  { n: "Hilda Sofia", b: 1887, d: 1984, p: ["johanl","mathilda"], g: "get", t: "Stannade i Västergötland" },
+  annaa:   { n: "Anna Maria Björck, f. Andersson", b: 1903, d: 1988, p: ["karll","frida"], sp: ["hugo"], g: "get", h: [["20 juli 1903","Född i Hörsås, Getinge, Halland"],["1930","Gifter sig med Hugo Björck"],["1988","Död i Stockholm"]], t: "Född i Hörsås i Getinge. Gifte sig med Hugo Björck och flyttade till Stockholm. Martins farmor", st: ["frida","hugo-anna"], pl: ["getinge","stockholm"] },
+  karll:   { n: "Karl Ludvig Andersson", b: 1870, d: 1935, sp: ["frida"], g: "get", h: [["20 december 1900","Gifter sig med Frida i Getinge"],["29 september 1935","Död i Getinge"]], t: "Maskinist på tegelbruket i Getinge", st: ["frida"], pl: ["getinge"] },
+  frida:   { n: "Maria Gottfrida ”Frida” Johansdotter", b: 1877, d: 1979, p: ["johanl","mathilda"], sp: ["karll"], g: "get", img: "frida-portratt.jpg", t: "Drev ett mejeri i Getinge. Blev nästan 102 år", h: [["23 december 1877","Född i Hjellö, Södra Fågelås, Skaraborg"],["20 december 1900","Gifter sig med Karl Ludvig Andersson i Getinge"],["28 februari 1901","Sonen Karl Gustaf föds i Getinge"],["20 juli 1903","Dottern Anna Maria föds i Hörsås, Getinge"],["20 november 1905","Dottern Elin Althea ”Thea” föds i Hörsås, Getinge"],["1918","Stänger mejeriet under spanska sjukan"],["23 juni 1928","Fadern Johan Ludvig dör i Grevbäck"],["29 september 1935","Maken Karl Ludvig dör i Getinge"],["8 augusti 1936","Modern Mathilda dör i Grevbäck"],["12 december 1979","Död i Getinge, elva dagar före sin 102-årsdag"]], st: ["frida"], pl: ["hjello","varsas","hors","getinge"] },
+  gustav:  { n: "Karl Gustaf (Gustav) Andersson", b: 1901, d: 1979, p: ["karll","frida"], g: "get", h: [["28 februari 1901","Född i Getinge"]], t: "Elektriker", st: ["frida"], pl: ["getinge"] },
+  thea:    { n: "Elin Althea ”Thea” Andersson", b: 1905, d: 1992, p: ["karll","frida"], g: "get", h: [["20 november 1905","Född i Hörsås, Getinge"]], pl: ["hors"], t: "Bar familjens minnen", st: ["frida"] },
+  johanl:  { n: "Johan Ludvig Larsson", b: 1849, d: 1928, sp: ["mathilda"], g: "get", t: "Torpare, Hästhagen, Djurström, Värsås", h: [["23 juni 1928","Död i Grevbäck, Skaraborg"]], st: ["frida"], pl: ["varsas","grevback"] },
+  mathilda: { n: "Mathilda Andersdotter", b: 1854, d: 1936, sp: ["johanl"], g: "get", h: [["8 augusti 1936","Död i Grevbäck, Skaraborg"]], st: ["frida"], pl: ["varsas","grevback"] },
+  ellen:   { n: "Ellen Augusta Johansdotter", b: 1879, d: 1955, p: ["johanl","mathilda"], g: "get", t: "Stannade i Västergötland", h: [["7 november 1879","Född på torpet Hästhagen, Djurström, Värsås"],["27 september 1955","Död i Djurström 3:5, Fagerberg, Värsås"]], pl: ["varsas"] },
+  hjalmar: { n: "Gustaf Hjalmar Johansson", b: 1883, d: 1959, p: ["johanl","mathilda"], g: "get", t: "Stannade i Västergötland", h: [["7 juni 1883","Född på torpet Hästhagen, Djurström, Värsås"],["2 juni 1959","Död i Fridene, Skaraborg"]], pl: ["varsas","fridene"] },
+  hildal:  { n: "Hilda Sofia Johansdotter", b: 1887, d: 1984, p: ["johanl","mathilda"], g: "get", t: "Stannade i Västergötland", h: [["23 juli 1887","Född på torpet Hästhagen, Djurström, Värsås"]], pl: ["varsas"] },
 
   /* ---------- Mors sida: Berglind & Bergmark ---------- */
   henrik:  { n: "Johan Henrik Berglind", b: 1897, d: 1977, p: ["perjohan","tekla"], sp: ["evak"], g: "ber", t: "Intendent vid Sveriges Radio 1933–1949, rektor vid Hedvig Eleonora skola 1949–1963. Skrev släktförteckningen ”Fädernet” 1971", img: "henrik-berglind.jpg", st: ["henrik","berglind"], pl: ["stockholm","skultuna"] },
@@ -243,15 +243,19 @@ const BERATTELSER = [
     historia: [["Lönneberga kyrka","Lönneberga kyrka"],["Kulturgravar","Kulturgrav"]]
   },
   {
-    id: "frida", titel: "Frida – mejeristen i Getinge", ar: "1877–1979", g: "get",
+    id: "frida", titel: "Frida – mejeristen i Getinge", ar: "1877–1979", g: "get", img: "frida-portratt.jpg",
     ingress: "Från torpet i Västergötland till eget mejeri i Halland – ett liv som sträckte sig från fotogenlampan till månlandningen.",
     text: [
       "Maria Gottfrida ”Frida” Johansdotter föddes den 23 december 1877 i Hjellö i Södra Fågelås, Skaraborg. Föräldrarna Johan Ludvig Larsson och Mathilda Andersdotter var torpare i Hästhagen under Djurström i Värsås. Frida var äldst av fyra syskon: Ellen, Gustaf Hjalmar och Hilda.",
       "Den 20 december 1900 gifte hon sig med Karl Ludvig Andersson i Getinge i Halland. Karl var maskinist på tegelbruket. De fick tre barn: Gustav (1901), som blev elektriker, Anna (1903) och Elin ”Thea” (1905).",
+      "Familjen bodde i Hörsås i Getinge, där Anna föddes den 20 juli 1903 och Thea den 20 november 1905. Gustav föddes den 28 februari 1901.",
       "Frida drev ett eget mejeri i Getinge – ovanligt för en kvinna på den tiden. Under första världskriget var det familjens livlina, men under spanska sjukan 1918 tvingades hon stänga.",
-      "Karl dog 1935. Dottern Anna gifte sig med Hugo Björck och flyttade till Stockholm. Frida själv blev 101 år och dog i Getinge 1979, några månader efter sonen Gustav."
+      "Föräldrarna slutade sina dagar i Grevbäck i Skaraborg – Johan Ludvig 1928 och Mathilda 1936. Karl Ludvig dog i Getinge den 29 september 1935. Dottern Anna gifte sig med Hugo Björck och flyttade till Stockholm.",
+      "Frida dog i Getinge den 12 december 1979, elva dagar före sin 102-årsdag – samma år som sonen Gustav. Hon föddes när telefonen var ny och levde tills människan hade gått på månen."
     ],
     personer: ["frida","karll","annaa","gustav","thea","johanl","mathilda"],
+    bilder: [["frida-portratt.jpg","Frida på äldre dagar. (Ur Ancestry – har du en bättre kopia? Skicka gärna!)"]],
+    lankar: [["Frida på Ancestry (kräver konto)","https://www.ancestry.se/"]],
     historia: [["Spanska sjukan","Spanska sjukan"],["Hungerkravallerna 1917","Hungerkravallerna 1917"],["Kvinnlig rösträtt i Sverige","Kvinnlig rösträtt i Sverige"],["Torpare","Torpare"],["Mejerier i Sverige","Mejeri"]]
   },
   {
@@ -341,6 +345,9 @@ const PLATSER = {
   lonneberga: { n: "Lönneberga kyrka", lat: 57.546, lng: 15.700, t: "Karl Björcks kulturgrav", wp: "Lönneberga kyrka", q: "Lönneberga kyrka" },
   getinge:   { n: "Getinge, Halland", lat: 56.822, lng: 12.735, t: "Fridas mejeri och tegelbruket där Karl Ludvig var maskinist", wp: "Getinge" },
   hjello:    { n: "Södra Fågelås", lat: 58.21, lng: 14.15, t: "Frida föddes i byn Hjellö 1877", wp: "Södra Fågelås socken", q: "Fågelås Hjo" },
+  hors:      { n: "Hörsås, Getinge", lat: 56.83, lng: 12.75, t: "Här bodde Frida och Karl Ludvig. Anna och Thea föddes här", wp: "Getinge", q: "Hörsås Getinge Halland" },
+  grevback:  { n: "Grevbäck", lat: 58.14, lng: 14.18, t: "Fridas föräldrar dog här 1928 och 1936", wp: "Grevbäcks socken", q: "Grevbäcks kyrka" },
+  fridene:   { n: "Fridene", lat: 58.09, lng: 13.84, t: "Fridas bror Gustaf Hjalmar dog här 1959", wp: "Fridene socken", q: "Fridene kyrka" },
   varsas:    { n: "Värsås", lat: 58.36, lng: 14.03, t: "Fridas föräldrars torp Hästhagen under Djurström", wp: "Värsås socken", q: "Värsås kyrka" },
   stockholm: { n: "Stockholm", lat: 59.334, lng: 18.063, t: "Hugo och Anna, Henrik och Eva, Oscar Swahn", wp: "Stockholm" },
   djurgarden: { n: "Listonhill, Djurgården", lat: 59.329, lng: 18.123, t: "Platsen för Oscar Swahns olycka 1961", wp: "Listonhill", q: "Listonhill Djurgården" },
@@ -400,7 +407,7 @@ const TIDSLINJE = [
   [1966, "Maria Björck föds", "maria"],
   [1969, "Månlandningen", null, "Apollo 11"],
   [1971, "Henrik Berglind renskriver släktförteckningen ”Fädernet”", "henrik"],
-  [1979, "Frida dör i Getinge, 101 år gammal", "frida"],
+  [1979, "Frida dör i Getinge den 12 december, nästan 102 år gammal", "frida"],
   [2014, "Karin Henry ger ut ”Syskonen Jonsson från Simnatorp”", "karinh"],
   [2026, "Den här släktsajten skapas", "martin"]
 ];
@@ -411,6 +418,7 @@ const KALLOR = [
   "Annalisa Sjöberg: Simnatorpssläkten (släktkrönika).",
   "Karin Henry: Syskonen Jonsson från Simnatorp och deras ättlingar, 2014.",
   "Fridas liv och historiska händelser (familjens sammanställning).",
+  "Ancestry Family Trees: Maria Gottfrida Frida Johansdotter (1877–1979).",
   "Martin Björck: Oscar C:son Swahn – artikel, november 2026. Bygger bl.a. på KAK Magasin nr 3/2020, 500race.org och Svensk Motortidning 1962.",
   "Martin Björck: Simnatorpssläkten – stort släktträd, november 2026.",
   "Biografi över Lars-Erik Kängström (familjens sammanställning, 2025)."
