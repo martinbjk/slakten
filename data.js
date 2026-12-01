@@ -49,17 +49,17 @@ const PERSONER = {
   evab:   { n: "Eva Birgitta Björck, f. Berglind", b: 1937, p: ["henrik","evak"], sp: ["ake"], g: "ber", liv: true, st: ["moten"] },
 
   /* ---------- Farfars sida: Björck ---------- */
-  hugo:   { n: "Karl Jonas Hugo Björck", b: 1904, d: 1987, p: ["karlb","annamj"], sp: ["annaa"], g: "sim", t: "Gifte sig 1930 med Anna från Getinge", st: ["hugo-anna"], pl: ["stockholm"] },
+  hugo:   { n: "Karl Jonas Hugo Björck", b: 1904, d: 1987, p: ["karlb","annamj"], sp: ["annaa"], g: "sim", t: "Verksam i bussbranschen. Köpte sommarstugan Lillarp utanför Halmstad 1964", h: [["1930","Gifter sig med Anna från Getinge"],["1964","Köper Lillarp av Georg Larsson, sin tidigare chef i bussbranschen"]], l: [["Lillarp – familjens sommarstuga","https://martinbjk.github.io/LILLARP1/"]], st: ["hugo-anna","lillarp"], pl: ["stockholm","lillarp"] },
   karlb:  { n: "Karl Björck", b: 1866, d: 1923, sp: ["annamj"], g: "sim", h: [["26 juni 1896","Gifter sig med Anna Maria Jonsson – bröllopsbild med släkt och orkester"]], img: "brollop-karl-bjorck-anna-jonsson-1896.jpg", t: "Köpman. Vilar i en kulturgrav på Lönneberga kyrkogård", st: ["karl-bjorck"], pl: ["lonneberga"] },
   gotte:  { n: "Karl Gottfrid ”Gotte” Björck", b: 1893, d: 1981, p: ["karlb","annamj"], sp: ["irma"], g: "sim", img: "gottfrid-bjorck-farglagd.jpg", t: "Generalmajor. Inspektör för trängtrupperna 1946–1949 och transportchef för Vita bussarna 1945", h: [["31 maj 1893","Född"],["1945","Transportchef för Vita bussarna, som räddade fångar ur koncentrationslägren"],["1946–1949","Inspektör för trängtrupperna"],["8 juli 1981","Död"]], st: ["gotte-irma","karl-bjorck"] },
   irma:   { n: "Irma Björck, f. Krook", sp: ["gotte"], g: "sim", img: "irma-bjorck-1940-farglagd.jpg", t: "Operasångerska. Sjöng Griegs ”Jeg elsker Dej” på Oscar Swahns bröllop 1941", st: ["gotte-irma","oscar"] },
   flory:  { n: "Flory Björck", b: 1919, d: 1995, p: ["gotte"], g: "sim" },
   svenb:  { n: "Sven Björck", b: 1923, p: ["gotte"], spx: "1) Mona (d. 1988), 2) 2010 Agneta", g: "sim", kids: "Göran, Gunnar" },
   annmarieb: { n: "Ann-Marie", b: 1931, p: ["hugo","annaa"], spx: "Sven", g: "sim", liv: true, t: "Åkes syster" },
-  gunilla: { n: "Gunilla", p: ["annmarieb"], g: "sim", liv: true },
-  evaam:   { n: "Eva", p: ["annmarieb"], g: "sim", liv: true },
-  larsam:  { n: "Lars", p: ["annmarieb"], g: "sim", liv: true },
-  lennart: { n: "Karl Erik Lennart Björck", b: 1945, d: 2011, p: ["hugo","annaa"], spx: "Eva", g: "sim", t: "Professor i mjölkproduktlära vid SLU och grundare av Institutionen för livsmedelsvetenskap", h: [["4 juni 1945","Född på Södermalm, Stockholm"],["1972","Agronomexamen (husdjurslinjen)"],["1976","Börjar bygga upp livsmedelsforskningen vid SLU"],["1977","Doktor – avhandling om laktoperoxidassystemet i mjölk"],["1987","Professor i mjölkproduktlära, SLU"],["1990","Förste prefekt för Institutionen för livsmedelsvetenskap"],["2001","Invald i Kungl. Skogs- och Lantbruksakademien"],["8 september 2011","Död i Uppsala, 66 år"]], l: [["Lennart Björck på Wikipedia","https://sv.wikipedia.org/wiki/Lennart_Bj%C3%B6rck"],["Minnesord, Kungl. Skogs- och Lantbruksakademien (PDF)","https://www.ksla.se/wp-content/uploads/2016/01/Minnesord-2011-2012.pdf"]], st: ["professorerna"], pl: ["uppsala","halmstad"] },
+  gunilla: { n: "Gunilla Malmqvist", p: ["annmarieb"], g: "sim", liv: true },
+  evaam:   { n: "Eva Malmqvist", p: ["annmarieb"], g: "sim", liv: true },
+  larsam:  { n: "Lars Malmqvist", p: ["annmarieb"], g: "sim", liv: true },
+  lennart: { n: "Karl Erik Lennart Björck", b: 1945, d: 2011, p: ["hugo","annaa"], spx: "Eva", g: "sim", t: "Professor i mjölkproduktlära vid SLU och grundare av Institutionen för livsmedelsvetenskap", h: [["4 juni 1945","Född på Södermalm, Stockholm"],["1972","Agronomexamen (husdjurslinjen)"],["1976","Börjar bygga upp livsmedelsforskningen vid SLU"],["1977","Doktor – avhandling om laktoperoxidassystemet i mjölk"],["1987","Professor i mjölkproduktlära, SLU"],["1990","Förste prefekt för Institutionen för livsmedelsvetenskap"],["2001","Invald i Kungl. Skogs- och Lantbruksakademien"],["8 september 2011","Död i Uppsala, 66 år"]], l: [["Lennart Björck på Wikipedia","https://sv.wikipedia.org/wiki/Lennart_Bj%C3%B6rck"],["Minnesord, Kungl. Skogs- och Lantbruksakademien (PDF)","https://www.ksla.se/wp-content/uploads/2016/01/Minnesord-2011-2012.pdf"]], st: ["professorerna","lillarp"], pl: ["uppsala","lillarp"] },
   karinh: { n: "Karin Henry, f. Björck", p: ["lennart"], g: "sim", liv: true, t: "Släktforskare – skrev ”Syskonen Jonsson från Simnatorp och deras ättlingar” (2014)" },
   helena: { n: "Helena", p: ["lennart"], g: "sim", liv: true },
 
@@ -266,11 +266,25 @@ const BERATTELSER = [
       "Åke Björck föddes 1934 i S:t Görans församling i Stockholm. Han disputerade i matematik vid KTH 1968 och blev professor i numerisk analys vid Linköpings universitet, där han var verksam till pensionen 2003. Tillsammans med Germund Dahlquist skrev han ”Numerical Methods” (1974), en klassiker med tusentals citeringar som översatts till flera språk. Han skrev också boken ”Numerical Methods for Least Squares Problems” (1996) och är ledamot av Kungl. Ingenjörsvetenskapsakademien.",
       "Lillebror Karl Erik Lennart Björck föddes den 4 juni 1945 på Södermalm. Efter Sjökrigsskolan blev han reservofficer i kustartilleriet och tog sedan agronomexamen 1972. Hans doktorsavhandling 1977 handlade om hur mjölkens eget försvar, laktoperoxidassystemet, kan hålla bakterier borta – kunskap som användes för att mjölk skulle hålla längre utan kylning, till exempel i Kenya.",
       "Från 1976 byggde Lennart upp livsmedelsforskningen vid SLU i Uppsala. Han blev professor i mjölkproduktlära 1987 och förste prefekt för Institutionen för livsmedelsvetenskap 1990. Han var med och startade livsmedelsutbildningar i Uppsala och Skara och ledde en kommission i Internationella mejerifederationen 1992–1996.",
-      "Lennart seglade, åkte motorcykel och älskade familjens sommarhus utanför Halmstad – inte långt från Getinge, där hans mormor Frida drev sitt mejeri. Han dog i Uppsala den 8 september 2011. Hans dotter Karin Henry blev släktens forskare."
+      "Lennart seglade, åkte motorcykel och älskade familjens sommarhus utanför Halmstad – Lillarp, som hans far Hugo köpte 1964, inte långt från Getinge där hans mormor Frida drev sitt mejeri. Han dog i Uppsala den 8 september 2011. Hans dotter Karin Henry blev släktens forskare."
     ],
     personer: ["ake","lennart","hugo","annaa","karinh","frida"],
     lankar: [["Åke Björck på Wikipedia","https://sv.wikipedia.org/wiki/%C3%85ke_Bj%C3%B6rck"],["Lennart Björck på Wikipedia","https://sv.wikipedia.org/wiki/Lennart_Bj%C3%B6rck"],["Minnesord över Lennart Björck, KSLA (PDF)","https://www.ksla.se/wp-content/uploads/2016/01/Minnesord-2011-2012.pdf"]],
     historia: [["Numerisk analys","Numerisk analys"],["Germund Dahlquist","Germund Dahlquist"],["Sveriges lantbruksuniversitet","Sveriges lantbruksuniversitet"],["Linköpings universitet","Linköpings universitet"]]
+  },
+  {
+    id: "lillarp", titel: "Lillarp – sommarstugan sedan 1964", ar: "1948–idag", g: "get", img: "lillarp-huset.jpg",
+    ingress: "Ett hus byggt av två små hus, en stor bok på gräsmattan och sextio somrar i familjen.",
+    text: [
+      "Lillarp ligger strax norr om Halmstad, nära kusten vid Ringenäs. Huset stod färdigt 1948 och byggdes av Georg Larsson, grundaren av Björknäsbolagets busstrafik i Nacka. Det var efterkrigstid med ransonering och materialbrist, och man fick inte bygga hur stort som helst – så två mindre hus byggdes ihop till ett.",
+      "På 1950-talet planterades den stora boken på gräsmattan framför huset. Den står kvar än i dag.",
+      "1964 köpte Hugo Björck huset. Hugo hade själv arbetat i bussbranschen, och Georg Larsson hade varit hans chef. Sedan dess har Lillarp varit familjens sommarställe – drygt en mil söder om Getinge, där Hugos svärmor Frida en gång drev sitt mejeri.",
+      "I dag förvaltar Hugos barn och deras familjer stugan tillsammans, och somrarna delas upp i perioder mellan dem. Huset har knappt förändrats sedan 1948."
+    ],
+    bilder: [["lillarp-huset.jpg","Lillarp i dag."],["lillarp-tradgarden.jpg","Trädgården vid Lillarp."]],
+    personer: ["hugo","annaa","ake","lennart","annmarieb","gunilla","evaam","larsam","martin"],
+    lankar: [["Lillarps egen sida – historia, karta, väder och bilder","https://martinbjk.github.io/LILLARP1/"]],
+    historia: [["Björknäs (Nacka)","Björknäs"],["Ransoneringen i Sverige","Ransonering i Sverige"],["Halmstad","Halmstad"]]
   },
   {
     id: "frida", titel: "Frida – mejeristen i Getinge", ar: "1877–1979", g: "get", img: "frida-portratt.jpg",
@@ -292,7 +306,8 @@ const BERATTELSER = [
     id: "hugo-anna", titel: "Hugo och Anna i Stockholm", ar: "1930–1988", g: "get",
     ingress: "Sonen till köpmannen och dottern till mejeristen.",
     text: [
-      "Hugo Björck (1904–1987) och Anna Andersson från Getinge (1903–1988) gifte sig 1930 och bodde i Stockholm. De fick tre barn: Ann-Marie (1931), Åke (1934) och Lennart (1945). Ann-Marie fick barnen Gunilla, Eva och Lars.",
+      "Hugo Björck (1904–1987) och Anna Andersson från Getinge (1903–1988) gifte sig 1930 och bodde i Stockholm. De fick tre barn: Ann-Marie (1931), Åke (1934) och Lennart (1945). Ann-Marie fick barnen Gunilla, Eva och Lars Malmqvist.",
+      "Hugo arbetade i bussbranschen. 1964 köpte han sommarstugan Lillarp utanför Halmstad av Georg Larsson, som hade varit hans chef – läs mer i berättelsen om Lillarp.",
       "Åke blev professor i numerisk analys vid Linköpings universitet. Lennarts dotter Karin Henry blev släktens forskare och har samlat mycket av det som finns på den här sajten.",
       "Här saknas mycket – vet du något om Hugos yrke, var familjen bodde eller har du bilder? Tipsa gärna!"
     ],
@@ -383,7 +398,7 @@ const PLATSER = {
   djurgarden: { n: "Listonhill, Djurgården", lat: 59.329, lng: 18.123, t: "Platsen för Oscar Swahns olycka 1961", wp: "Listonhill", q: "Listonhill Djurgården" },
   skarpnack: { n: "Skarpnäck", lat: 59.27, lng: 18.13, t: "Oscar vann Skarpnäcksloppet 1953", wp: "Skarpnäcks flygfält", q: "Skarpnäck Stockholm" },
   uppsala:   { n: "Uppsala – SLU", lat: 59.817, lng: 17.66, t: "Lennart Björck byggde upp livsmedelsforskningen här", wp: "Sveriges lantbruksuniversitet", q: "SLU Ultuna Uppsala" },
-  halmstad:  { n: "Halmstad", lat: 56.674, lng: 12.857, t: "Lennart Björcks familj hade sommarhus utanför Halmstad", wp: "Halmstad" },
+  lillarp:   { n: "Lillarp, Halmstad", lat: 56.688361, lng: 12.737528, t: "Familjens sommarstuga sedan 1964, byggd 1948", wp: "Halmstad", q: "56.688361,12.737528" },
   linkoping: { n: "Linköpings universitet", lat: 58.398, lng: 15.576, t: "Där Åke Björck var professor", wp: "Linköpings universitet" },
   skultuna:  { n: "Skultuna bruk", lat: 59.716, lng: 16.425, t: "Per Johan Berglind arbetade här i över 40 år", wp: "Skultuna Messingsbruk", q: "Skultuna bruk" },
   vasteras:  { n: "Västerås – Brottberga", lat: 59.61, lng: 16.55, t: "Per Persson Berglind var befallningsman på Brottberga gård", wp: "Västerås", q: "Brottberga Västerås" },
@@ -438,6 +453,8 @@ const TIDSLINJE = [
   [1953, "Oscar Swahn vinner Skarpnäcksloppet med Jaguar C-type", "oscar"],
   [1961, "Oscar Swahns krasch på Djurgården", "oscar"],
   [1963, "Lars-Erik Kängström börjar som veterinär på Agria", "larserik"],
+  [1948, "Lillarp byggs utanför Halmstad", "hugo"],
+  [1964, "Hugo Björck köper sommarstugan Lillarp", "hugo"],
   [1964, "Martin Björck föds", "martin"],
   [1968, "Åke Björck disputerar i matematik vid KTH", "ake"],
   [1974, "”Numerical Methods” av Dahlquist och Björck ges ut", "ake"],
@@ -461,6 +478,7 @@ const KALLOR = [
   "Martin Björck: Oscar C:son Swahn – artikel, november 2026. Bygger bl.a. på KAK Magasin nr 3/2020, 500race.org och Svensk Motortidning 1962.",
   "Martin Björck: Simnatorpssläkten – stort släktträd, november 2026.",
   "Biografi över Lars-Erik Kängström (familjens sammanställning, 2025).",
+  "Lillarp – Vår Sommarstuga (martinbjk.github.io/LILLARP1).",
   "Wikipedia: Åke Björck och Lennart Björck. Kungl. Skogs- och Lantbruksakademien: Minnesord 2011–2012 (Lennart Björck).",
   "Wikipedia: Gottfrid Björck. Färglagda porträtt gjorda med Palette.fm."
 ];
