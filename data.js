@@ -50,7 +50,7 @@ const PERSONER = {
 
   /* ---------- Farfars sida: Björck ---------- */
   hugo:   { n: "Karl Jonas Hugo Björck", b: 1904, d: 1987, p: ["karlb","annamj"], sp: ["annaa"], g: "sim", t: "Gifte sig 1930 med Anna från Getinge", st: ["hugo-anna"], pl: ["stockholm"] },
-  karlb:  { n: "Karl Björck", b: 1866, d: 1923, sp: ["annamj"], g: "sim", t: "Köpman. Vilar i en kulturgrav på Lönneberga kyrkogård", st: ["karl-bjorck"], pl: ["lonneberga"] },
+  karlb:  { n: "Karl Björck", b: 1866, d: 1923, sp: ["annamj"], g: "sim", img: "brollop-karl-bjorck-anna-jonsson-1896.jpg", t: "Köpman. Vilar i en kulturgrav på Lönneberga kyrkogård", st: ["karl-bjorck"], pl: ["lonneberga"] },
   gotte:  { n: "Karl Gottfrid ”Gotte” Björck", b: 1893, d: 1981, p: ["karlb","annamj"], spx: "Irma Krook, operasångerska", g: "sim", t: "Generalmajor", st: ["karl-bjorck"] },
   flory:  { n: "Flory Björck", b: 1919, d: 1995, p: ["gotte"], g: "sim" },
   svenb:  { n: "Sven Björck", b: 1923, p: ["gotte"], spx: "1) Mona (d. 1988), 2) 2010 Agneta", g: "sim", kids: "Göran, Gunnar" },
@@ -127,7 +127,7 @@ const PERSONER = {
   gosta:   { n: "Gösta", p: ["ester"], g: "sim", t: "Oscars bror – okänt öde" },
   erikg:   { n: "Erik Gustaf Emanuel", b: 1886, p: ["stina"], g: "sim", t: "Omkom ung i en olycka" },
   ebba:    { n: "Ebba Gerda Maria", b: 1888, d: 1975, p: ["stina"], spx: "1914 John J. Townsend", g: "sim", kids: "Stina Townsend? (osäkert)" },
-  doncarlos: { n: "Karl Oskar Fredrik ”Don Carlos”", b: "1891/92", d: 1961, p: ["stina"], spx: "1941 Elsa Dorothea (1900–1993)", g: "sim", t: "Estancia Samaklay, Paraguay", st: ["oscar"], pl: ["paraguay"] },
+  doncarlos: { n: "Karl Oskar Fredrik ”Don Carlos”", b: "1891/92", d: 1961, p: ["stina"], spx: "1941 Elsa Dorothea (1900–1993)", g: "sim", t: "Estancia Samaklay, Paraguay. Troligen pojken som är märkt ”Oscar Swahn” på bröllopsbilden 1896", st: ["oscar"], pl: ["paraguay"] },
 
   karin:   { n: "Amanda Carolina (Karin)", b: 1865, d: 1952, p: ["jonasp","lenak"], spx: "1) 1893 Johannes Ljungberg, 2) 1903 Axel F. Hansson (d. 1959)", g: "sim" },
   elsam:   { n: "Elsa Margaretha ”Greta”", b: 1893, d: "ca 1896", p: ["karin"], g: "sim" },
@@ -157,8 +157,8 @@ const PERSONER = {
   frida:   { n: "Maria Gottfrida ”Frida” Johansdotter", b: 1877, d: 1979, p: ["johanl","mathilda"], sp: ["karll"], g: "get", img: "frida-portratt.jpg", t: "Drev ett mejeri i Getinge. Blev nästan 102 år", h: [["23 december 1877","Född i Hjellö, Södra Fågelås, Skaraborg"],["20 december 1900","Gifter sig med Karl Ludvig Andersson i Getinge"],["28 februari 1901","Sonen Karl Gustaf föds i Getinge"],["20 juli 1903","Dottern Anna Maria föds i Hörsås, Getinge"],["20 november 1905","Dottern Elin Althea ”Thea” föds i Hörsås, Getinge"],["1918","Stänger mejeriet under spanska sjukan"],["23 juni 1928","Fadern Johan Ludvig dör i Grevbäck"],["29 september 1935","Maken Karl Ludvig dör i Getinge"],["8 augusti 1936","Modern Mathilda dör i Grevbäck"],["12 december 1979","Död i Getinge, elva dagar före sin 102-årsdag"]], st: ["frida"], pl: ["hjello","varsas","hors","getinge"] },
   gustav:  { n: "Karl Gustaf (Gustav) Andersson", b: 1901, d: 1979, p: ["karll","frida"], g: "get", h: [["28 februari 1901","Född i Getinge"]], t: "Elektriker", st: ["frida"], pl: ["getinge"] },
   thea:    { n: "Elin Althea ”Thea” Andersson", b: 1905, d: 1992, p: ["karll","frida"], g: "get", h: [["20 november 1905","Född i Hörsås, Getinge"]], pl: ["hors"], t: "Bar familjens minnen", st: ["frida"] },
-  johanl:  { n: "Johan Ludvig Larsson", b: 1849, d: 1928, sp: ["mathilda"], g: "get", t: "Torpare, Hästhagen, Djurström, Värsås", h: [["23 juni 1928","Död i Grevbäck, Skaraborg"]], st: ["frida"], pl: ["varsas","grevback"] },
-  mathilda: { n: "Mathilda Andersdotter", b: 1854, d: 1936, sp: ["johanl"], g: "get", h: [["8 augusti 1936","Död i Grevbäck, Skaraborg"]], st: ["frida"], pl: ["varsas","grevback"] },
+  johanl:  { n: "Johan Ludvig Larsson", b: 1849, d: 1928, sp: ["mathilda"], g: "get", img: "fridas-foraldrar.jpg", t: "Torpare, Hästhagen, Djurström, Värsås", h: [["23 juni 1928","Död i Grevbäck, Skaraborg"]], st: ["frida"], pl: ["varsas","grevback"] },
+  mathilda: { n: "Mathilda Andersdotter", b: 1854, d: 1936, sp: ["johanl"], g: "get", img: "fridas-foraldrar.jpg", h: [["8 augusti 1936","Död i Grevbäck, Skaraborg"]], st: ["frida"], pl: ["varsas","grevback"] },
   ellen:   { n: "Ellen Augusta Johansdotter", b: 1879, d: 1955, p: ["johanl","mathilda"], g: "get", t: "Stannade i Västergötland", h: [["7 november 1879","Född på torpet Hästhagen, Djurström, Värsås"],["27 september 1955","Död i Djurström 3:5, Fagerberg, Värsås"]], pl: ["varsas"] },
   hjalmar: { n: "Gustaf Hjalmar Johansson", b: 1883, d: 1959, p: ["johanl","mathilda"], g: "get", t: "Stannade i Västergötland", h: [["7 juni 1883","Född på torpet Hästhagen, Djurström, Värsås"],["2 juni 1959","Död i Fridene, Skaraborg"]], pl: ["varsas","fridene"] },
   hildal:  { n: "Hilda Sofia Johansdotter", b: 1887, d: 1984, p: ["johanl","mathilda"], g: "get", t: "Stannade i Västergötland", h: [["23 juli 1887","Född på torpet Hästhagen, Djurström, Värsås"]], pl: ["varsas"] },
@@ -228,18 +228,20 @@ const BERATTELSER = [
       "Albert stannade på Simnatorp. Hans son Filip köpte gården 1936, och i dag ägs den av Filips son Stig. Alberts dotter Annalisa Sjöberg skrev släktkrönikan ”Simnatorpssläkten”, och Karin Henry följde upp med ”Syskonen Jonsson från Simnatorp och deras ättlingar” (2014).",
       "Den yngsta, Anna Maria (1874–1958), gifte sig 1896 med köpmannen Karl Björck. Det är genom henne Björckarna hör till Simnatorpssläkten."
     ],
+    bilder: [["brollop-karl-bjorck-anna-jonsson-1896.jpg","Simnatorpssläkten samlad vid Karl Björcks och Anna Jonssons bröllop 1896."]],
     personer: ["samuelg","jonass","jonasp","albert","filip","stigaf","annalisa","annamj"],
     historia: [["Laga skifte","Laga skifte"],["Riksdagens bondestånd","Bondeståndet"],["Småländsk emigration","Emigrationen från Sverige till Nordamerika"]]
   },
   {
-    id: "karl-bjorck", titel: "Köpmannen Karl Björck och hans söner", ar: "1866–1981", g: "sim",
+    id: "karl-bjorck", titel: "Köpmannen Karl Björck och hans söner", ar: "1866–1981", g: "sim", img: "brollop-karl-bjorck-anna-jonsson-1896.jpg",
     ingress: "En köpman i Småland, en generalmajor och en operasångerska.",
     text: [
-      "Karl Björck (1866–1923) var köpman. Han gifte sig 1896 med Anna Maria Jonsson från Simnatorp, men de skildes efter några år. Anna Maria gifte om sig 1914 med Anders Ljungberg.",
+      "Karl Björck (1866–1923) var köpman. Han gifte sig 1896 med Anna Maria Jonsson från Simnatorp. På bröllopsbilden står nästan hela Simnatorpssläkten samlad: brudens far Jonas Petter, systrarna Hilda och Josefina, svägerskan Maria Jonsson, kusinerna Brötje och Svahn – och herr Håkansson, som tog över affären i Simnatorp. Paret skildes efter några år. Anna Maria gifte om sig 1914 med Anders Ljungberg.",
       "Karl vilar i en kulturgrav på Lönneberga kyrkogård, som församlingen numera sköter.",
       "Sönerna gick olika vägar. Karl Gottfrid ”Gotte” Björck (1893–1981) blev generalmajor och gifte sig med operasångerskan Irma Krook – det var hon som sjöng Griegs ”Jeg elsker Dej” på kusinbarnet Oscar Swahns bröllop 1941. Hugo (1904–1987) blev Martins farfar."
     ],
-    personer: ["karlb","annamj","gotte","hugo"],
+    bilder: [["brollop-karl-bjorck-anna-jonsson-1896.jpg","Karl Björcks och Anna Jonssons bröllop 1896. Pojken märkt ”Oscar Swahn” är troligen Karl Oskar ”Don Carlos” Svahn – racerföraren Oscar föddes först 1914. ”Frida Jonsson” är Frida Albertina (f. 1894), inte Frida i Getinge."]],
+    personer: ["karlb","annamj","jonasp","hilda","josefina","albert","ester","ebba","erikg","doncarlos","gerda","einar","fridaa","adina","anny","berta","gotte","hugo"],
     historia: [["Lönneberga kyrka","Lönneberga kyrka"],["Kulturgravar","Kulturgrav"]]
   },
   {
@@ -250,11 +252,11 @@ const BERATTELSER = [
       "Den 20 december 1900 gifte hon sig med Karl Ludvig Andersson i Getinge i Halland. Karl var maskinist på tegelbruket. De fick tre barn: Gustav (1901), som blev elektriker, Anna (1903) och Elin ”Thea” (1905).",
       "Familjen bodde i Hörsås i Getinge, där Anna föddes den 20 juli 1903 och Thea den 20 november 1905. Gustav föddes den 28 februari 1901.",
       "Frida drev ett eget mejeri i Getinge – ovanligt för en kvinna på den tiden. Under första världskriget var det familjens livlina, men under spanska sjukan 1918 tvingades hon stänga.",
-      "Föräldrarna slutade sina dagar i Grevbäck i Skaraborg – Johan Ludvig 1928 och Mathilda 1936. Karl Ludvig dog i Getinge den 29 september 1935. Dottern Anna gifte sig med Hugo Björck och flyttade till Stockholm.",
+      "Hemma hos Anna hängde ett inramat porträtt av ett äldre par, taget hos fotografen Hildur Sandahl i Tidaholm. Allt talar för att det är Fridas föräldrar. Föräldrarna slutade sina dagar i Grevbäck i Skaraborg, inte långt från Tidaholm – Johan Ludvig 1928 och Mathilda 1936. Karl Ludvig dog i Getinge den 29 september 1935. Dottern Anna gifte sig med Hugo Björck och flyttade till Stockholm.",
       "Frida dog i Getinge den 12 december 1979, elva dagar före sin 102-årsdag – samma år som sonen Gustav. Hon föddes när telefonen var ny och levde tills människan hade gått på månen."
     ],
     personer: ["frida","karll","annaa","gustav","thea","johanl","mathilda"],
-    bilder: [["frida-portratt.jpg","Frida på äldre dagar. (Ur Ancestry – har du en bättre kopia? Skicka gärna!)"]],
+    bilder: [["frida-portratt.jpg","Frida på äldre dagar. (Ur Ancestry – har du en bättre kopia? Skicka gärna!)"],["fridas-foraldrar.jpg","Troligen Fridas föräldrar Mathilda och Johan Ludvig. Kortet hängde inramat hemma hos farmor Anna. Fotograf: Hildur Sandahl, Tidaholm."]],
     lankar: [["Frida på Ancestry (kräver konto)","https://www.ancestry.se/"]],
     historia: [["Spanska sjukan","Spanska sjukan"],["Hungerkravallerna 1917","Hungerkravallerna 1917"],["Kvinnlig rösträtt i Sverige","Kvinnlig rösträtt i Sverige"],["Torpare","Torpare"],["Mejerier i Sverige","Mejeri"]]
   },
@@ -384,6 +386,7 @@ const TIDSLINJE = [
   [1874, "Anna Maria Jonsson föds i Simnatorp", "annamj"],
   [1877, "Frida föds i Hjellö, Södra Fågelås", "frida"],
   [1896, "Anna Maria Jonsson gifter sig med köpmannen Karl Björck", "karlb"],
+  [1896, "Bröllopsbild: Simnatorpssläkten samlad", "annamj"],
   [1897, "Henrik Berglind föds", "henrik"],
   [1900, "Frida gifter sig med Karl Ludvig Andersson i Getinge", "frida"],
   [1904, "Hugo Björck föds", "hugo"],
@@ -427,6 +430,8 @@ const KALLOR = [
 const ATT_KONTROLLERA = [
   ["Åke Björcks födelseår", "1934 i Simnatorpsträdet, 6/12 1935 i Fädernet."],
   ["Petrus Kängström och ”Åter till Kashgar”", "Biografin säger att han skildras i litteratur med den titeln – behöver kontrolleras."],
+  ["Fotot på Fridas föräldrar", "Stämpeln säger Hildur Sandahl, Tidaholm. Paret ser äldre ut än 1890 – troligen taget ca 1905–1925. Identiteten bygger på uteslutning."],
+  ["Pojken ”Oscar Swahn” på bröllopsbilden 1896", "Kan inte vara racerföraren (f. 1914). Troligen Karl Oskar ”Don Carlos” Svahn (f. 1891/92)."],
   ["Kerstin Margaretas födelseår", "Bara 30/12 står i Fädernet."],
   ["Per Johan Berglinds födelsedag", "5/12 1859 i Fädernet, 15 december i tidningsrunan."],
   ["Per Persson Berglinds far", "Troligen Per Hansson Berg – står inte uttryckligen."],
