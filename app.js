@@ -45,6 +45,9 @@
   const ANOR = new Set();
   (function walk(id) { if (!P[id] || ANOR.has(id)) return; ANOR.add(id); (P[id].p || []).forEach(walk); })(HUVUD);
 
+  // Föräldrar och far-/morföräldrar: deras barns grenar (fastrar, farbröder, mostrar m.fl.) visas utfällda
+  const NARA = new Set();
+  (P[HUVUD].p || []).forEach(f => { NARA.add(f); (P[f] && P[f].p || []).forEach(g => NARA.add(g)); });
   const farg = g => (GRENAR[g] || {}).farg || "#888";
   function plink(id, extra) {
     const p = P[id];
@@ -289,7 +292,7 @@
     const visadeRedan = barn(id).length > 0 && b.length === 0;
     const rad = `<span class="nod ${ANOR.has(id) ? "ana" : ""}" style="--g:${farg(p.g)}"><a href="#/person/${id}">${esc(p.n)}</a> <span class="ar">${yrs(p)}</span>${make ? `<span class="make">∞ ${esc(make)}</span>` : ""}${p.kids ? `<span class="make">Barn: ${esc(p.kids)}</span>` : ""}${visadeRedan ? `<span class="make">Barnen visas under maken/makan ovan</span>` : ""}</span>`;
     if (!b.length) return `<li>${rad}</li>`;
-    const öppen = djup < 2 || b.some(c => ANOR.has(c));
+    const öppen = djup < 2 || ANOR.has(id) || b.some(c => ANOR.has(c)) || (P[id].p || []).some(x => NARA.has(x));
     return `<li><details ${öppen ? "open" : ""}><summary>${rad}</summary><ul>${b.map(c => nod(c, djup + 1, sett)).join("")}</ul></details></li>`;
   }
 
