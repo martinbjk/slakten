@@ -331,3 +331,6 @@ main { max-width: 1100px; margin: 0 auto; padding: 1.5rem clamp(1rem, 4vw, 2.5re
 .tabell-wrap { overflow-x: auto; margin-bottom: 1rem; }
 
 @media (max-width: 760px) { .tabell { font-size: .82rem; } .tabell th, .tabell td { padding: .4rem .45rem; } }
+
+.anor-gen { display: grid; gap: .8rem; }
+.anor-gen > .pkort { justify-self: start; }

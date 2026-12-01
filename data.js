@@ -38,6 +38,7 @@ const GRENAR = {
   sim: { namn: "Simnatorp & Björck", farg: "#b8860b", text: "Farfars sida – Jonssons från Simnatorp i Småland och köpmannen Karl Björck" },
   get: { namn: "Getinge", farg: "#5d8a4e", text: "Farmors sida – Frida och familjen Andersson i Halland" },
   ber: { namn: "Berglind & Bergmark", farg: "#3f6c99", text: "Mors sida – bergsmän, bönder och brukets folk i Västmanland" },
+  mal: { namn: "Malmqvist", farg: "#9a5b3c", text: "Gunillas, Evas och Lars far Sven Malmqvists släkt – småländska bönder från Malmbäck och Norra Ljunga sedan 1700-talet" },
   us:  { namn: "I Amerika", farg: "#8a5a83", text: "Berglindarna som utvandrade till Minneapolis och Chicago" }
 };
 
@@ -48,6 +49,37 @@ const PERSONER = {
   ake:    { n: "Åke Björck", b: 1934, p: ["hugo","annaa"], sp: ["evab"], img: "ake-bjorck-student.jpg", g: "sim", liv: true, t: "Professor emeritus i numerisk analys vid Linköpings universitet. Medförfattare till klassikern ”Numerical Methods” med Germund Dahlquist", h: [["26 december 1934","Född i S:t Görans församling, Stockholm"],["1968","Disputerar vid KTH – avhandling om minstakvadratproblem, handledare Germund Dahlquist"],["1969","”Numeriska metoder” med Germund Dahlquist"],["1970- och 80-talen","Gästprofessor vid Stanford, samarbete med Gene H. Golub"],["1973","Riddare av Nordstjärneorden"],["1974","”Numerical Methods” – en klassiker översatt till flera språk"],["1980–2003","Redaktör och sedan chefredaktör för tidskriften BIT Numerical Mathematics"],["1996","”Numerical Methods for Least Squares Problems” (andra upplagan 2024)"],["2003","Pension – professor emeritus i Linköping"],["2014","Fellow of SIAM"],["2015","”Numerical Methods in Matrix Computations”"]], l: [["Åke Björck på Wikipedia","https://sv.wikipedia.org/wiki/%C3%85ke_Bj%C3%B6rck"],["Åke Björcks hemsida, Linköpings universitet","https://users.mai.liu.se/akebj63/"],["Mathematics Genealogy Project – Åke Björck","https://www.mathgenealogy.org/id.php?id=8493"]], st: ["moten","professorerna"], pl: ["linkoping","stockholm"] },
   evab:   { n: "Eva Birgitta Björck, f. Berglind", b: 1937, p: ["henrik","evak"], sp: ["ake"], g: "ber", liv: true, st: ["moten"] },
 
+  /* ---------- Malmqvist (Gunillas, Evas och Lars farssida) ---------- */
+  svenm:    { n: "Sven Malmqvist", p: ["axel"], sp: ["annmarieb"], g: "mal", liv: true, t: "Gift med Ann-Marie Björck. Far till Gunilla, Eva och Lars", st: ["malmqvist"] },
+  axel:     { n: "Axel Ruben Malmqvist", b: 1896, d: 1985, p: ["sgt","emmab"], g: "mal", t: "Svens far – farfar till Gunilla, Eva och Lars", st: ["malmqvist"] },
+  sgt:      { n: "Sven Gabriel Teodor Malmqvist", b: 1856, d: 1933, p: ["ottom","christinag"], sp: ["emmab"], g: "mal", st: ["malmqvist"] },
+  emmab:    { n: "Emma Mathilda Björklund", b: 1854, d: 1958, p: ["gustafb","hjertsall"], sp: ["sgt"], g: "mal", t: "Blev 103–104 år gammal", st: ["malmqvist"] },
+  gustafb:  { n: "Gustaf Björklund, f. Hansson", b: 1815, d: 1892, p: ["hansq","britastina"], sp: ["hjertsall"], g: "mal" },
+  hjertsall: { n: "… Hjertsäll", b: "1816?", d: 1907, sp: ["gustafb"], g: "mal", t: "Förnamnet är avskuret på bilden från MyHeritage" },
+  hansq:    { n: "Hans? (osäker)", sp: ["britastina"], g: "mal", t: "Osäker i Gunillas släktträd" },
+  britastina: { n: "Brita Stina Petersdotter", b: 1790, d: 1856, sp: ["hansq"], g: "mal" },
+  ottom:    { n: "Otto Svensson Malmqvist", b: 1822, p: ["svenpm","sarab"], sp: ["christinag"], g: "mal", st: ["malmqvist"] },
+  christinag: { n: "Christina Gabrielsdotter", b: 1822, d: 1902, p: ["gabrielj","christinai"], sp: ["ottom"], g: "mal" },
+  jacobfm:  { n: "Jacob Fredrik Malmqvist", p: ["svenpm","sarab"], g: "mal", t: "Ottos bror. Årtalen (1801?–1875?) är svårlästa på bilden" },
+  svenpm:   { n: "Sven Pehrsson Malmqvist", b: 1767, d: 1835, p: ["pehrj","kerstinsv"], sp: ["sarab"], g: "mal", t: "Den äldste kände Malmqvist", h: [["12 april 1767","Född på Slätteryd Norregård, Malmbäck, Jönköpings län"],["17 april 1835","Död i Norra Ljunga, 68 år"]], st: ["malmqvist"], pl: ["malmback","norraljunga"] },
+  sarab:    { n: "Sara Jacobsdotter Bergström", b: 1782, d: 1854, p: ["jacobokand","elisabetht"], sp: ["svenpm"], g: "mal" },
+  gabrielj: { n: "Gabriel Jacobsson", b: 1780, d: 1851, p: ["jacobj","brittas"], sp: ["christinai"], g: "mal" },
+  christinai: { n: "Christina Israelsdotter", b: 1795, d: 1880, p: ["israelp","ingridj"], sp: ["gabrielj"], g: "mal" },
+  pehrj:    { n: "Pehr Jacobsson", sp: ["kerstinsv"], g: "mal" },
+  kerstinsv: { n: "Kerstin Svensdotter", sp: ["pehrj"], g: "mal" },
+  jacobokand: { n: "Jacob (efternamn okänt)", sp: ["elisabetht"], g: "mal" },
+  elisabetht: { n: "Elisabeth Thorsdotter", sp: ["jacobokand"], g: "mal" },
+  jacobj:   { n: "Jacob Jacobsson", sp: ["brittas"], g: "mal" },
+  brittas:  { n: "Britta Svensdotter", p: ["svena","marian"], sp: ["jacobj"], g: "mal" },
+  svena:    { n: "Sven Andersson", sp: ["marian"], g: "mal" },
+  marian:   { n: "Maria Nilsdotter", sp: ["svena"], g: "mal" },
+  israelp:  { n: "Israel Pehrsson", p: ["pehrp","gunnels"], sp: ["ingridj"], g: "mal" },
+  ingridj:  { n: "Ingrid Jönsdotter", p: ["jonsj","csvensd"], sp: ["israelp"], g: "mal" },
+  pehrp:    { n: "Pehr Pehrsson", sp: ["gunnels"], g: "mal" },
+  gunnels:  { n: "Gunnel Svensdotter", sp: ["pehrp"], g: "mal" },
+  jonsj:    { n: "Jöns Jönsson", sp: ["csvensd"], g: "mal" },
+  csvensd:  { n: "C. Svensdotter", sp: ["jonsj"], g: "mal", t: "Förnamnet förkortat i trädet" },
+
   /* ---------- Farfars sida: Björck ---------- */
   hugo:   { n: "Karl Jonas Hugo Björck", b: 1904, d: 1987, p: ["karlb","annamj"], sp: ["annaa"], g: "sim", img: "hugo-bjorck-korkortsbild.jpg", t: "Maskiningenjör och företagsledare inom busstrafiken. Anses ha lanserat ordet ”trådbuss” på svenska. Köpte sommarstugan Lillarp 1964", h: [["19 februari 1904", "Född i Lönneberga församling, Kalmar län"], ["1914", "Flyttar med modern till Ystad"], ["1923", "Studentexamen i Ystad"], ["1928", "Examen från KTH, maskinbyggnad och mekanisk teknologi. Anställs vid AB Pentaverken i Skövde"], ["31 december 1930", "Gifter sig med Anna från Getinge"], ["1931", "Anställs vid AB Stockholms Spårvägars bussavdelning – engagerar sig i trådbussarna"], ["1937", "Verkstadschef för busstrafiken Stockholm–Björknäs–Värmdö och Stockholm–Södertörn"], ["Andra världskriget", "Placerad vid gränsen; hem 1944"], ["1949", "Skriver avsnittet om bussar och busstrafik i Handbok i samfärdselteknik"], ["1956–1969", "VD för Mälaröarnas Omnibuss AB"], ["1964", "Köper Lillarp av Georg Larsson, sin tidigare chef"], ["3 november 1987", "Död på Stora Sköndal"]], l: [["Hugo Björck på Wikipedia","https://sv.wikipedia.org/wiki/Hugo_Bj%C3%B6rck"],["Trådbussen gör entré – Spårvägsmuseet (PDF)","https://web.archive.org/web/20210710081608/http://media.sparvagsmuseet.se/Skannade_texter/tradbussen.pdf"],["Vem är vem inom handel och industri 1944–45 (Projekt Runeberg)","https://runeberg.org/vemindu/0070.html"],["Vem är Vem? Stor-Stockholm 1962 (Projekt Runeberg)","https://runeberg.org/vemarvem/sthlm62/0176.html"],["Lillarp – familjens sommarstuga","https://martinbjk.github.io/LILLARP1/"]], st: ["hugo-anna","lillarp"], pl: ["lonneberga", "ystad", "skovde", "stockholm", "bjorknas", "malaroarna", "lillarp"] },
   karlb:  { n: "Karl Björck", b: 1866, d: 1923, sp: ["annamj"], g: "sim", l: [["Nämns som ”handlanden K.A.A. Björck” i Wikipedia-artikeln om sonen Hugo","https://sv.wikipedia.org/wiki/Hugo_Bj%C3%B6rck"]], h: [["1866", "Född"], ["26 juni 1896", "Gifter sig med Anna Maria Jonsson – bröllopsbild med släkt och orkester"], ["1904", "Sonen Hugo föds"], ["1909", "Gottfrid legaliseras som hans son"], ["1910", "Skilsmässa"], ["1923", "Död"]], img: "karl-bjorck-kulturgrav.jpg", t: "Diversehandlare i Haddarp, Lönneberga. Vilar i en kulturgrav på Lönneberga kyrkogård", st: ["karl-bjorck"], pl: ["lonneberga"] },
@@ -55,10 +87,10 @@ const PERSONER = {
   irma:   { n: "Irma Björck, f. Krook", sp: ["gotte"], g: "sim", img: "irma-bjorck-1940-farglagd.jpg", t: "Operasångerska. Sjöng Griegs ”Jeg elsker Dej” på Oscar Swahns bröllop 1941", st: ["gotte-irma","oscar"] },
   flory:  { n: "Flory Björck", b: 1919, d: 1995, p: ["gotte"], img: "flory-bjorck.jpg", t: "Född i Skövde. Ogift, bodde på Östermalm. Vid begravningen 1995 sjöngs opera", st: ["gotte-irma"], g: "sim" },
   svenb:  { n: "Sven Björck", b: 1923, p: ["gotte"], spx: "1) Mona (d. 1988), 2) 2010 Agneta", t: "Överste, en tid militärattaché i Oslo. Gifte sig med Agneta 2010 i Spanien, 87 år gammal. Hjälpte Karin Henry med foton", img: "sven-och-mona-bjorck-1970.jpg", st: ["gotte-irma"], g: "sim", kids: "Göran, Gunnar" },
-  annmarieb: { n: "Ann-Marie Malmqvist, f. Björck", b: 1931, p: ["hugo","annaa"], spx: "Sven Malmqvist", img: "ann-marie-bjorck-student.jpg", g: "sim", liv: true, t: "Åkes syster. Civilingenjör på SAAB. Bodde 2014 i Linköping" },
-  gunilla: { n: "Gunilla Malmqvist", p: ["annmarieb"], g: "sim", liv: true },
-  evaam:   { n: "Eva Malmqvist", p: ["annmarieb"], g: "sim", liv: true },
-  larsam:  { n: "Lars Malmqvist", p: ["annmarieb"], g: "sim", liv: true },
+  annmarieb: { n: "Ann-Marie Malmqvist, f. Björck", b: 1931, p: ["hugo","annaa"], sp: ["svenm"], img: "ann-marie-bjorck-student.jpg", g: "sim", liv: true, t: "Åkes syster. Civilingenjör på SAAB. Bodde 2014 i Linköping" },
+  gunilla: { n: "Gunilla Malmqvist", p: ["svenm","annmarieb"], g: "sim", liv: true },
+  evaam:   { n: "Eva Malmqvist", p: ["svenm","annmarieb"], g: "sim", liv: true },
+  larsam:  { n: "Lars Malmqvist", p: ["svenm","annmarieb"], g: "sim", liv: true },
   lennart: { n: "Karl Erik Lennart Björck", b: 1945, d: 2011, p: ["hugo","annaa"], spx: "Eva", img: "lennart-och-eva-bjorck-brollop.jpg", g: "sim", t: "Professor i mjölkproduktlära vid SLU och grundare av Institutionen för livsmedelsvetenskap. Arbetade med mjölkhygien i bl.a. Kenya och Kina. Växte upp på Katarinabangatan på Söder", h: [["4 juni 1945","Född på Södermalm, Stockholm"],["1972","Agronomexamen (husdjurslinjen)"],["1976","Börjar bygga upp livsmedelsforskningen vid SLU"],["1977","Disputerar vid Lantbrukshögskolan: ”Studies of the antibacterial effect of the lactoperoxidase system on some gram-negative bacteria”"],["1987","Professor i mjölkproduktlära, SLU"],["1990","Förste prefekt för Institutionen för livsmedelsvetenskap"],["2001","Invald i Kungl. Skogs- och Lantbruksakademien"],["8 september 2011","Död i Uppsala, 66 år"]], l: [["Lennart Björck på Wikipedia","https://sv.wikipedia.org/wiki/Lennart_Bj%C3%B6rck"],["Minnesord, Kungl. Skogs- och Lantbruksakademien (PDF)","https://www.ksla.se/wp-content/uploads/2016/01/Minnesord-2011-2012.pdf"]], st: ["professorerna","lillarp"], pl: ["uppsala","lillarp"] },
   karinh: { n: "Karin Henry, f. Björck", p: ["lennart"], g: "sim", liv: true, t: "Släktforskare – skrev ”Syskonen Jonsson från Simnatorp och deras ättlingar” (2014)" },
   helena: { n: "Helena Björck", p: ["lennart"], g: "sim", liv: true },
@@ -438,6 +470,17 @@ const BERATTELSER = [
     historia: [["Släktforskning","Släktforskning"],["Landsarkivet i Uppsala","Landsarkivet i Uppsala"],["Bergsman","Bergsman"],["Indelta soldater","Indelningsverket"]]
   },
   {
+    id: "malmqvist",
+    titel: "Malmqvist – kusinernas farssida",
+    ar: "1767–idag",
+    g: "mal",
+    ingress: "Gunilla, Eva och Lars Malmqvist har en egen släkt bakåt i Småland – från Slätteryd i Malmbäck 1767 till Sven, som gifte sig med Ann-Marie Björck.",
+    text: ["När Ann-Marie Björck gifte sig med Sven Malmqvist knöts en ny släkt till Björckarna. Svens far var Axel Ruben Malmqvist (1896–1985), och Gunilla Malmqvist har byggt ett släktträd på MyHeritage med över 800 personer bakåt i hans släkt.", "Axels mor Emma Mathilda Björklund föddes 1854 och dog 1958 – hon blev alltså 103 eller 104 år, ännu äldre än Frida i Getinge. Hennes far Gustaf Björklund (1815–1892) var född Hansson men tog namnet Björklund. Modern hette … Hjertsäll och dog 1907.", "Axels far Sven Gabriel Teodor Malmqvist (1856–1933) var son till Otto Svensson Malmqvist (född 1822) och Christina Gabrielsdotter (1822–1902).", "Den äldste som bär namnet Malmqvist är Ottos far Sven Pehrsson Malmqvist. Han föddes den 12 april 1767 på Slätteryd Norregård i Malmbäck socken i Jönköpings län och dog den 17 april 1835 i Norra Ljunga, 68 år gammal. Hans far hette Pehr Jacobsson – namnet Malmqvist kommer troligen av Malmbäck, som var vanligt när bondsöner tog släktnamn. Sven var gift med Sara Jacobsdotter Bergström (1782–1854).", "Malmbäck och Norra Ljunga ligger bara några mil från Simnatorp i Bäckseda. Släkterna Malmqvist och Jonsson levde alltså i samma småländska bygd under 1700- och 1800-talen – långt innan Ann-Marie och Sven möttes.", "## Osäkra uppgifter", "Uppgifterna kommer från en skärmbild av Gunillas solfjäderträd. Förnamnet på Emma Björklunds mor (… Hjertsäll) är avskuret, Gustaf Björklunds far står som ”Hans?”, och årtalen för Ottos bror Jacob Fredrik är svårlästa. Gunilla kan säkert fylla i!"],
+    personer: ["svenm", "axel", "emmab", "sgt", "gustafb", "ottom", "christinag", "svenpm", "sarab", "gunilla", "evaam", "larsam", "annmarieb"],
+    lankar: [["MyHeritage – Malmqvist Family Tree (kräver inloggning)", "https://www.myheritage.se/"]],
+    historia: [["Malmbäcks socken", "Malmbäcks socken"], ["Norra Ljunga socken", "Norra Ljunga socken"], ["Svenska släktnamn", "Svenska efternamn"]]
+  },
+  {
     id: "amerika", titel: "Berglindarna i Amerika", ar: "1900-talet", g: "us",
     ingress: "Två syskon lämnade Oxelösund för Minneapolis och Chicago – och deras ättlingar bad om släktförteckningen.",
     text: [
@@ -476,6 +519,8 @@ const PLATSER = {
   backseda:  { n: "Bäckseda kyrka", lat: 57.40, lng: 15.03, t: "Familjegraven där Jonas Petter, Lena Katarina och lille Ludvig vilar", wp: "Bäckseda kyrka", q: "Bäckseda kyrka" },
   brottjehaga: { n: "Bröttjehaga, Flisby", lat: 57.70, lng: 14.85, t: "Josefina och Esaias Svenssons gård", wp: "Flisby socken", q: "Flisby" },
   samaklay:  { n: "Estancia Samaklay, Chaco (ungefärligt läge)", lat: -23.2, lng: -60.0, t: "Don Carlos estancia norr om Pilcomayofloden – 17 000 hektar, 1 500 nötkreatur", wp: "Gran Chaco", q: "Pilcomayo Chaco Paraguay" },
+  malmback:  { n: "Slätteryd, Malmbäck", lat: 57.58, lng: 14.47, t: "Sven Pehrsson Malmqvist föddes på Slätteryd Norregård 1767", wp: "Malmbäcks socken", q: "Slätteryd Malmbäck" },
+  norraljunga: { n: "Norra Ljunga", lat: 57.40, lng: 14.66, t: "Sven Pehrsson Malmqvist dog här 1835", wp: "Norra Ljunga socken", q: "Norra Ljunga kyrka" },
   uppsala:   { n: "Uppsala – SLU", lat: 59.817, lng: 17.66, t: "Lennart Björck byggde upp livsmedelsforskningen här", wp: "Sveriges lantbruksuniversitet", q: "SLU Ultuna Uppsala" },
   lillarp:   { n: "Lillarp, Halmstad", lat: 56.688361, lng: 12.737528, t: "Familjens sommarstuga sedan 1964, byggd 1948", wp: "Halmstad", q: "56.688361,12.737528" },
   linkoping: { n: "Linköpings universitet", lat: 58.398, lng: 15.576, t: "Där Åke Björck var professor", wp: "Linköpings universitet" },
@@ -501,6 +546,7 @@ const PLATSER = {
 const TIDSLINJE = [
   [1678, "Lars Anders Berg föds – äldsta kända ana på mors sida", "larsanders"],
   [1743, "Samuel Gudmundsson föds – Simnatorpssläktens stamfar", "samuelg"],
+  [1767, "Sven Pehrsson Malmqvist föds på Slätteryd i Malmbäck", "svenpm"],
   [1780, "Hans Johan Berg flyttar från Bergslagen till Dingtuna", "hansjohan"],
   [1809, "Sverige förlorar Finland", null, "Finska kriget"],
   [1832, "Tvillingarna Jonas Petter och Daniel August föds i Simnatorp", "jonasp"],
@@ -592,6 +638,7 @@ const ATT_KONTROLLERA = [
   ["Stinas andra äktenskap", "Simnatorpsträdet säger gift 1916 med Per Fosselius, men hon kallades Stina Svahn-Lidell. Vem var Lidell?"],
   ["Ebbas dotter", "Fick Ebba och John J. Townsend en dotter Stina? Osäkert i källorna."],
   ["Björknäsbolagets historia", "Att Georg Larsson startade bolaget är bekräftat av släkten. Karl Gustav Blom som medgrundare, starten 1920 och köpet av Björknäs gård 1925 kommer från en bildsammanställning – kan bekräftas via Nacka lokalhistoriska arkiv."],
+  ["Malmqvist-grenen", "Förnamnet på Emma Björklunds mor (… Hjertsäll), Gustaf Björklunds far (”Hans?”) och Jacob Fredrik Malmqvists årtal är otydliga på bilden från MyHeritage."],
   ["Kerstin Margaretas födelseår", "Bara 30/12 står i Fädernet."],
   ["Per Johan Berglinds födelsedag", "5/12 1859 i Fädernet, 15 december i tidningsrunan."],
   ["Per Persson Berglinds far", "Troligen Per Hansson Berg – står inte uttryckligen."],

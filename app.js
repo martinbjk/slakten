@@ -113,6 +113,19 @@
       const rs = blodsband(s);
       if (rs) return `Ingift – gift med ${plink(s, false)} (${esc(namn)}s ${esc(rs.text === "huvudperson" ? "själv" : rs.text)})`;
     }
+    // Ana till en släkting (t.ex. kusinernas farfar)
+    const ko = [[id, 0]], sett = new Set([id]);
+    while (ko.length) {
+      const [x, d] = ko.shift();
+      if (d > 0) {
+        const rb = blodsband(x);
+        if (rb) {
+          const ord = d === 1 ? "förälder" : d === 2 ? "far- eller morförälder" : "ana i " + d + ":e led";
+          return `${ord.charAt(0).toUpperCase() + ord.slice(1)} till ${plink(x, false)} (${esc(namn)}s ${esc(rb.text)})`;
+        }
+      }
+      barn(x).forEach(c => { if (!sett.has(c)) { sett.add(c); ko.push([c, d + 1]); } });
+    }
     return "Ingen känd släktskap ännu – vet du hur? Tipsa!";
   }
 
@@ -211,6 +224,26 @@
       </section>`;
   }
 
+  // Anor generation för generation, med far-/mor-etiketter
+  function anorLista(id, led) {
+    const rubrik = ["", "Föräldrar", "Far- och morföräldrar", "Tredje ledet", "Fjärde ledet", "Femte ledet"];
+    let gen = [[id, ""]];
+    const rader = [];
+    for (let g = 1; g <= led; g++) {
+      gen = gen.flatMap(([x, väg]) => {
+        const f = (P[x] && P[x].p) || [];
+        return [[f[0] || null, väg + "far"], [f[1] || null, väg + "mor"]].filter(y => y[0]);
+      });
+      if (!gen.length) break;
+      rader.push(`<div class="anor-sida"><h3>${rubrik[g] || g + ":e led"}</h3><div class="anled">${gen.map(([x, väg]) => {
+        const del = []; for (let i = 0; i < väg.length; i += 6) del.push(väg.slice(i, i + 6));
+        const etikett = anord(väg.match(/far|mor/g));
+        return `<a class="anor-kort" href="#/person/${x}" style="--g:${farg(P[x].g)}"><span class="anor-rel">${esc(etikett)}</span><span class="pnamn">${esc(P[x].n)}</span><span class="ar">${yrs(P[x])}</span></a>`;
+      }).join("")}</div></div>`);
+    }
+    return `<div class="anor-gen">${pcard(id, "jag")}${rader.join("")}</div>`;
+  }
+
   // Kusiner grupperade efter förälder (fars och mors syskon)
   function kusiner() {
     const f = P[HUVUD].p || [];
@@ -268,15 +301,16 @@
   }
 
   function tradsida(gren) {
-    const rotter = { sim: ["samuelg"], get: ["johanl"], ber: ["larsanders"], us: ["andersg", "hannah"] };
+    const rotter = { sim: ["samuelg"], get: ["johanl"], ber: ["larsanders"], mal: ["svenpm"], us: ["andersg", "hannah"] };
     const g = rotter[gren] ? gren : "sim";
     const flikar = Object.keys(GRENAR).map(k => `<a class="flik ${k === g ? "aktiv" : ""}" href="#/trad/${k}" style="--g:${GRENAR[k].farg}">${esc(GRENAR[k].namn)}</a>`).join("");
+    const malAnor = g === "mal" ? `<h2>Axel Malmqvists anor</h2><p class="hjalp">Svens far Axel och hans anor i fem led, enligt Gunilla Malmqvists släktträd.</p>${anorLista("axel", 4)}<h2>Malmqvist-linjen</h2>` : "";
     const extra = g === "sim" ? `<p class="hjalp">Köpmannen Karl Björck kommer in i Simnatorpssläkten genom Anna Maria Jonsson. <a href="#/person/karlb">Se Karl Björck →</a></p>` : "";
     return `
       <h1>Släktträd</h1>
       <div class="flikar">${flikar}</div>
       <p class="ingress">${esc(GRENAR[g].text)}.</p>
-      ${extra}
+      ${extra}${malAnor}
       <p class="hjalp">Guldmarkerade namn är Martins raka linje. Tryck på ▸ för att fälla ihop eller ut en gren.</p>
       <div class="trad">${rotter[g].map(r => `<ul>${nod(r, 0)}</ul>`).join("")}</div>
       ${g === "sim" ? `<p><a href="bilder/simnatorpsslakten-stort-slakttrad.jpg" target="_blank">Öppna det stora släktträdet över Simnatorpssläkten som bild ↗</a></p>` : ""}`;
