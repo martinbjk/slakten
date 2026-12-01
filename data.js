@@ -50,8 +50,9 @@ const PERSONER = {
 
   /* ---------- Farfars sida: Björck ---------- */
   hugo:   { n: "Karl Jonas Hugo Björck", b: 1904, d: 1987, p: ["karlb","annamj"], sp: ["annaa"], g: "sim", t: "Gifte sig 1930 med Anna från Getinge", st: ["hugo-anna"], pl: ["stockholm"] },
-  karlb:  { n: "Karl Björck", b: 1866, d: 1923, sp: ["annamj"], g: "sim", img: "brollop-karl-bjorck-anna-jonsson-1896.jpg", t: "Köpman. Vilar i en kulturgrav på Lönneberga kyrkogård", st: ["karl-bjorck"], pl: ["lonneberga"] },
-  gotte:  { n: "Karl Gottfrid ”Gotte” Björck", b: 1893, d: 1981, p: ["karlb","annamj"], spx: "Irma Krook, operasångerska", g: "sim", t: "Generalmajor", st: ["karl-bjorck"] },
+  karlb:  { n: "Karl Björck", b: 1866, d: 1923, sp: ["annamj"], g: "sim", h: [["26 juni 1896","Gifter sig med Anna Maria Jonsson – bröllopsbild med släkt och orkester"]], img: "brollop-karl-bjorck-anna-jonsson-1896.jpg", t: "Köpman. Vilar i en kulturgrav på Lönneberga kyrkogård", st: ["karl-bjorck"], pl: ["lonneberga"] },
+  gotte:  { n: "Karl Gottfrid ”Gotte” Björck", b: 1893, d: 1981, p: ["karlb","annamj"], sp: ["irma"], g: "sim", img: "gottfrid-bjorck-farglagd.jpg", t: "Generalmajor. Inspektör för trängtrupperna 1946–1949 och transportchef för Vita bussarna 1945", h: [["31 maj 1893","Född"],["1945","Transportchef för Vita bussarna, som räddade fångar ur koncentrationslägren"],["1946–1949","Inspektör för trängtrupperna"],["8 juli 1981","Död"]], st: ["gotte-irma","karl-bjorck"] },
+  irma:   { n: "Irma Björck, f. Krook", sp: ["gotte"], g: "sim", img: "irma-bjorck-1940-farglagd.jpg", t: "Operasångerska. Sjöng Griegs ”Jeg elsker Dej” på Oscar Swahns bröllop 1941", st: ["gotte-irma","oscar"] },
   flory:  { n: "Flory Björck", b: 1919, d: 1995, p: ["gotte"], g: "sim" },
   svenb:  { n: "Sven Björck", b: 1923, p: ["gotte"], spx: "1) Mona (d. 1988), 2) 2010 Agneta", g: "sim", kids: "Göran, Gunnar" },
   annmarieb: { n: "Ann-Marie", b: 1931, p: ["hugo","annaa"], spx: "Sven", g: "sim", liv: true, t: "Åkes syster" },
@@ -149,7 +150,7 @@ const PERSONER = {
   olof:    { n: "Olof Folke Valdemar", b: 1898, d: 1978, p: ["lova"], spx: "1925 Edit Ljungdal", g: "sim", kids: "Bo (barn: Mikael, Katarina, Lotta), Britta (barn: Anna, Peter, Lisa), Lena (barn: Rickard m.fl.)" },
   melker:  { n: "Albert Melker Heribert", b: 1903, d: 1990, p: ["lova"], spx: "1945 Friedel", g: "sim", kids: "Finn (tre barn), Hun" },
 
-  annamj:  { n: "Anna Maria Jonsson", b: 1874, d: 1958, p: ["jonasp","lenak"], sp: ["karlb"], spx: "2) 1914 Anders Ljungberg (d. 1943)", g: "sim", t: "Gifte sig 1896 med köpmannen Karl Björck. Martins farfars mor", st: ["simnatorp","karl-bjorck"], pl: ["simnatorp"] },
+  annamj:  { n: "Anna Maria Jonsson", b: 1874, d: 1958, h: [["26 juni 1896","Gifter sig med Karl Björck"],["1914","Gifter om sig med Anders Ljungberg"]], p: ["jonasp","lenak"], sp: ["karlb"], spx: "2) 1914 Anders Ljungberg (d. 1943)", g: "sim", t: "Gifte sig 1896 med köpmannen Karl Björck. Martins farfars mor", st: ["simnatorp","karl-bjorck"], pl: ["simnatorp"] },
 
   /* ---------- Farmors sida: Getinge ---------- */
   annaa:   { n: "Anna Maria Björck, f. Andersson", b: 1903, d: 1988, p: ["karll","frida"], sp: ["hugo"], g: "get", h: [["20 juli 1903","Född i Hörsås, Getinge, Halland"],["1930","Gifter sig med Hugo Björck"],["1988","Död i Stockholm"]], t: "Född i Hörsås i Getinge. Gifte sig med Hugo Björck och flyttade till Stockholm. Martins farmor", st: ["frida","hugo-anna"], pl: ["getinge","stockholm"] },
@@ -236,13 +237,27 @@ const BERATTELSER = [
     id: "karl-bjorck", titel: "Köpmannen Karl Björck och hans söner", ar: "1866–1981", g: "sim", img: "brollop-karl-bjorck-anna-jonsson-1896.jpg",
     ingress: "En köpman i Småland, en generalmajor och en operasångerska.",
     text: [
-      "Karl Björck (1866–1923) var köpman. Han gifte sig 1896 med Anna Maria Jonsson från Simnatorp. På bröllopsbilden står nästan hela Simnatorpssläkten samlad: brudens far Jonas Petter, systrarna Hilda och Josefina, svägerskan Maria Jonsson, kusinerna Brötje och Svahn – och herr Håkansson, som tog över affären i Simnatorp. Paret skildes efter några år. Anna Maria gifte om sig 1914 med Anders Ljungberg.",
+      "Karl Björck (1866–1923) var köpman. Han gifte sig den 26 juni 1896 med Anna Maria Jonsson från Simnatorp. På bröllopsbilden står nästan hela Simnatorpssläkten samlad: brudens far Jonas Petter, systrarna Hilda och Josefina, svägerskan Maria Jonsson, kusinerna Brötje och Svahn – och herr Håkansson, som tog över affären i Simnatorp. På den fullständiga bilden syns också en blåsorkester med kornett och tuba till vänster. Paret skildes efter några år. Anna Maria gifte om sig 1914 med Anders Ljungberg.",
       "Karl vilar i en kulturgrav på Lönneberga kyrkogård, som församlingen numera sköter.",
-      "Sönerna gick olika vägar. Karl Gottfrid ”Gotte” Björck (1893–1981) blev generalmajor och gifte sig med operasångerskan Irma Krook – det var hon som sjöng Griegs ”Jeg elsker Dej” på kusinbarnet Oscar Swahns bröllop 1941. Hugo (1904–1987) blev Martins farfar."
+      "Sönerna gick olika vägar. Karl Gottfrid ”Gotte” Björck (1893–1981) blev generalmajor och gifte sig med operasångerskan Irma Krook – läs mer i berättelsen om Gotte och Irma. Hugo (1904–1987) blev Martins farfar."
     ],
-    bilder: [["brollop-karl-bjorck-anna-jonsson-1896.jpg","Karl Björcks och Anna Jonssons bröllop 1896. Pojken märkt ”Oscar Swahn” är troligen Karl Oskar ”Don Carlos” Svahn – racerföraren Oscar föddes först 1914. ”Frida Jonsson” är Frida Albertina (f. 1894), inte Frida i Getinge."]],
+    bilder: [["brollop-1896-hela-bilden.jpg","Bröllopet den 26 juni 1896 – hela bilden, med musikanterna till vänster."],["brollop-karl-bjorck-anna-jonsson-1896.jpg","Karl Björcks och Anna Jonssons bröllop 1896. Pojken märkt ”Oscar Swahn” är troligen Karl Oskar ”Don Carlos” Svahn – racerföraren Oscar föddes först 1914. ”Frida Jonsson” är Frida Albertina (f. 1894), inte Frida i Getinge."]],
     personer: ["karlb","annamj","jonasp","hilda","josefina","albert","ester","ebba","erikg","doncarlos","gerda","einar","fridaa","adina","anny","berta","gotte","hugo"],
     historia: [["Lönneberga kyrka","Lönneberga kyrka"],["Kulturgravar","Kulturgrav"]]
+  },
+  {
+    id: "gotte-irma", titel: "Gotte och Irma – generalen och operasångerskan", ar: "1893–1981", g: "sim", img: "gottfrid-bjorck-farglagd.jpg",
+    ingress: "Farfars storebror ledde transporterna när Vita bussarna hämtade fångar ur Nazitysklands läger 1945.",
+    text: [
+      "Karl Gottfrid Björck – i släkten kallad Gotte – föddes den 31 maj 1893, som son till köpmannen Karl Björck och Anna Maria Jonsson från Simnatorp. Han var storebror till Martins farfar Hugo.",
+      "Gotte blev officer i armén. Våren 1945 var han transportchef för Vita bussarna, den svenska räddningsaktionen som hämtade tusentals fångar ur koncentrationsläger i Tyskland och förde dem till Sverige. 1946–1949 var han inspektör för trängtrupperna, och han slutade som generalmajor. Han dog den 8 juli 1981.",
+      "Gotte var gift med operasångerskan Irma Björck, född Krook. Det signerade porträttet av henne är daterat 15 september 1940. Året därpå sjöng hon Griegs ”Jeg elsker Dej” vid Oscar Swahns bröllop i Adolf Fredriks kyrka.",
+      "Gotte hade barnen Flory (1919–1995) och Sven (f. 1923). Vet du mer om Irma – var hon sjöng, vilka roller hon hade? Tipsa gärna!"
+    ],
+    bilder: [["gottfrid-bjorck-major.jpg","Gottfrid Björck som major. (Wikipedia)"],["gottfrid-bjorck-farglagd.jpg","Samma porträtt, färglagt."],["irma-bjorck-1940-farglagd.jpg","Irma Björck, signerat 15 september 1940. Färglagt."]],
+    personer: ["gotte","irma","karlb","annamj","hugo","flory","svenb","oscar"],
+    lankar: [["Gottfrid Björck på Wikipedia","https://sv.wikipedia.org/w/index.php?search=Gottfrid+Bj%C3%B6rck&go=G%C3%A5"]],
+    historia: [["Vita bussarna","Vita bussarna"],["Trängtrupperna","Trängtrupperna"],["Folke Bernadotte","Folke Bernadotte"],["Kungliga Operan","Kungliga Operan"]]
   },
   {
     id: "frida", titel: "Frida – mejeristen i Getinge", ar: "1877–1979", g: "get", img: "frida-portratt.jpg",
@@ -386,7 +401,7 @@ const TIDSLINJE = [
   [1874, "Anna Maria Jonsson föds i Simnatorp", "annamj"],
   [1877, "Frida föds i Hjellö, Södra Fågelås", "frida"],
   [1896, "Anna Maria Jonsson gifter sig med köpmannen Karl Björck", "karlb"],
-  [1896, "Bröllopsbild: Simnatorpssläkten samlad", "annamj"],
+  [1896, "26 juni: Karl Björck och Anna Maria Jonsson gifter sig", "annamj"],
   [1897, "Henrik Berglind föds", "henrik"],
   [1900, "Frida gifter sig med Karl Ludvig Andersson i Getinge", "frida"],
   [1904, "Hugo Björck föds", "hugo"],
@@ -402,6 +417,7 @@ const TIDSLINJE = [
   [1936, "Filip Jonsson köper Simnatorp", "filip"],
   [1937, "Eva Birgitta Berglind föds", "evab"],
   [1939, "Andra världskriget bryter ut", null, "Sverige under andra världskriget"],
+  [1945, "Gotte Björck är transportchef för Vita bussarna", "gotte", "Vita bussarna"],
   [1949, "Per Johan Berglind dör i Skultuna, 89 år gammal", "perjohan"],
   [1953, "Oscar Swahn vinner Skarpnäcksloppet med Jaguar C-type", "oscar"],
   [1961, "Oscar Swahns krasch på Djurgården", "oscar"],
@@ -424,7 +440,8 @@ const KALLOR = [
   "Ancestry Family Trees: Maria Gottfrida Frida Johansdotter (1877–1979).",
   "Martin Björck: Oscar C:son Swahn – artikel, november 2026. Bygger bl.a. på KAK Magasin nr 3/2020, 500race.org och Svensk Motortidning 1962.",
   "Martin Björck: Simnatorpssläkten – stort släktträd, november 2026.",
-  "Biografi över Lars-Erik Kängström (familjens sammanställning, 2025)."
+  "Biografi över Lars-Erik Kängström (familjens sammanställning, 2025).",
+  "Wikipedia: Gottfrid Björck. Färglagda porträtt gjorda med Palette.fm."
 ];
 
 const ATT_KONTROLLERA = [
@@ -437,7 +454,7 @@ const ATT_KONTROLLERA = [
   ["Per Persson Berglinds far", "Troligen Per Hansson Berg – står inte uttryckligen."],
   ["Namnbytet till Berglind", "1837 eller 1857 – troligen 1857."],
   ["Jonas Petters barns mor", "Lena Katarina Carlsdotter, enligt barnens födelseår (1858–1874)."],
-  ["Gotte Björcks födelseår", "1893 – före föräldrarnas giftermål 1896?"],
+  ["Gotte Björcks födelse", "Född 31 maj 1893 – tre år före föräldrarnas bröllop 26 juni 1896. Född före äktenskapet, eller fel i någon källa?"],
   ["Oscar Swahns dödsår", "Okänt. Sök i Sveriges dödbok."],
   ["”Tant Rosa och Eva”", "Vilka är de på fotot?"],
   ["Släkten Boberg", "Finns i Fädernet men kopplingen till Berglind saknas (generation XIV)."]
