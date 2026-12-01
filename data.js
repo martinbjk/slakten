@@ -61,7 +61,7 @@ const PERSONER = {
   larsam:  { n: "Lars Malmqvist", p: ["annmarieb"], g: "sim", liv: true },
   lennart: { n: "Karl Erik Lennart Björck", b: 1945, d: 2011, p: ["hugo","annaa"], spx: "Eva", g: "sim", t: "Professor i mjölkproduktlära vid SLU och grundare av Institutionen för livsmedelsvetenskap", h: [["4 juni 1945","Född på Södermalm, Stockholm"],["1972","Agronomexamen (husdjurslinjen)"],["1976","Börjar bygga upp livsmedelsforskningen vid SLU"],["1977","Disputerar vid Lantbrukshögskolan: ”Studies of the antibacterial effect of the lactoperoxidase system on some gram-negative bacteria”"],["1987","Professor i mjölkproduktlära, SLU"],["1990","Förste prefekt för Institutionen för livsmedelsvetenskap"],["2001","Invald i Kungl. Skogs- och Lantbruksakademien"],["8 september 2011","Död i Uppsala, 66 år"]], l: [["Lennart Björck på Wikipedia","https://sv.wikipedia.org/wiki/Lennart_Bj%C3%B6rck"],["Minnesord, Kungl. Skogs- och Lantbruksakademien (PDF)","https://www.ksla.se/wp-content/uploads/2016/01/Minnesord-2011-2012.pdf"]], st: ["professorerna","lillarp"], pl: ["uppsala","lillarp"] },
   karinh: { n: "Karin Henry, f. Björck", p: ["lennart"], g: "sim", liv: true, t: "Släktforskare – skrev ”Syskonen Jonsson från Simnatorp och deras ättlingar” (2014)" },
-  helena: { n: "Helena", p: ["lennart"], g: "sim", liv: true },
+  helena: { n: "Helena Björck", p: ["lennart"], g: "sim", liv: true },
 
   /* ---------- Simnatorpssläkten ---------- */
   samuelg: { n: "Samuel Gudmundsson", b: 1743, d: 1805, sp: ["annika"], g: "sim", t: "Simnatorp, Bäckseda", st: ["simnatorp"], pl: ["simnatorp"] },
