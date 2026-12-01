@@ -55,7 +55,7 @@ const PERSONER = {
   irma:   { n: "Irma Björck, f. Krook", sp: ["gotte"], g: "sim", img: "irma-bjorck-1940-farglagd.jpg", t: "Operasångerska. Sjöng Griegs ”Jeg elsker Dej” på Oscar Swahns bröllop 1941", st: ["gotte-irma","oscar"] },
   flory:  { n: "Flory Björck", b: 1919, d: 1995, p: ["gotte"], g: "sim" },
   svenb:  { n: "Sven Björck", b: 1923, p: ["gotte"], spx: "1) Mona (d. 1988), 2) 2010 Agneta", g: "sim", kids: "Göran, Gunnar" },
-  annmarieb: { n: "Ann-Marie Björck", b: 1931, p: ["hugo","annaa"], spx: "Sven", g: "sim", liv: true, t: "Åkes syster" },
+  annmarieb: { n: "Ann-Marie Malmqvist, f. Björck", b: 1931, p: ["hugo","annaa"], spx: "Sven Malmqvist", g: "sim", liv: true, t: "Åkes syster" },
   gunilla: { n: "Gunilla Malmqvist", p: ["annmarieb"], g: "sim", liv: true },
   evaam:   { n: "Eva Malmqvist", p: ["annmarieb"], g: "sim", liv: true },
   larsam:  { n: "Lars Malmqvist", p: ["annmarieb"], g: "sim", liv: true },
@@ -311,7 +311,7 @@ const BERATTELSER = [
       "Karl Jonas Hugo Björck föddes den 19 februari 1904 i Lönneberga i Småland – samma socken där fadern, handlanden Karl Björck, ligger begravd. Han tog studenten i Ystad 1923 och blev maskiningenjör vid KTH 1928.",
       "Hugo började på Pentaverken i Skövde 1928 och kom 1931 till Stockholms Spårvägars bussavdelning. Där blev han särskilt intresserad av trådbussar – elektriska bussar som drevs från luftledningar – och han anses vara den som lanserade ordet ”trådbuss” på svenska.",
       "1937 blev han verkstadschef för busstrafiken Stockholm–Björknäs–Värmdö och Stockholm–Södertörn. Där var Georg Larsson, Björknäsbussarnas grundare, hans chef – samme Georg som byggde Lillarp. 1956–1969 var Hugo VD för Mälaröarnas Omnibuss AB. Han satt i styrelser för bussbranschens organisationer och skrev om bussar och motorteknik i facktidskrifter.",
-      "Hugo gifte sig 1930 med Anna Andersson från Getinge (1903–1988). De fick tre barn: Ann-Marie (1931), Åke (1934) och Lennart (1945). Ann-Marie fick barnen Gunilla, Eva och Lars Malmqvist.",
+      "Hugo gifte sig 1930 med Anna Andersson från Getinge (1903–1988). De fick tre barn: Ann-Marie (1931), Åke (1934) och Lennart (1945). Ann-Marie gifte sig med Sven Malmqvist och fick barnen Gunilla, Eva och Lars.",
       "1964 köpte Hugo sommarstugan Lillarp utanför Halmstad av sin gamle chef – läs mer i berättelsen om Lillarp. Hugo dog den 3 november 1987 på Stora Sköndal, Anna året därpå."
     ],
 
