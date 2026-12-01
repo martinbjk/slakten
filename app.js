@@ -385,6 +385,7 @@
       const x = PLATSER[k];
       const pp = personerPa(k);
       return `<div class="plats ${k === vald ? "vald" : ""}" id="plats-${k}">
+        ${x.img ? `<img class="plats-bild" src="bilder/${esc(x.img)}" alt="${esc(x.n)}" loading="lazy">` : ""}
         <h3>${esc(x.n)}</h3><p>${esc(x.t)}</p>
         <p class="smalankar">${ext(gmaps(x.q || x.n), "Google Maps")} ${ext(osm(x.lat, x.lng), "OpenStreetMap")} ${ext(wp(x.wp || x.n), "Wikipedia")}</p>
         ${pp.length ? `<p class="lankrad">${pp.map(id => plink(id, false)).join("")}</p>` : ""}</div>`;
