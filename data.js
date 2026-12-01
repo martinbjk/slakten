@@ -153,7 +153,7 @@ const PERSONER = {
   annamj:  { n: "Anna Maria Jonsson", b: 1874, d: 1958, h: [["26 juni 1896","Gifter sig med Karl Björck"],["1914","Gifter om sig med Anders Ljungberg"]], p: ["jonasp","lenak"], sp: ["karlb"], spx: "2) 1914 Anders Ljungberg (d. 1943)", g: "sim", t: "Gifte sig 1896 med köpmannen Karl Björck. Martins farfars mor", st: ["simnatorp","karl-bjorck"], pl: ["simnatorp"] },
 
   /* ---------- Farmors sida: Getinge ---------- */
-  annaa:   { n: "Anna Maria Björck, f. Andersson", b: 1903, d: 1988, p: ["karll","frida"], sp: ["hugo"], g: "get", h: [["20 juli 1903","Född i Hörsås, Getinge, Halland"],["1930","Gifter sig med Hugo Björck"],["1988","Död i Stockholm"]], t: "Född i Hörsås i Getinge. Gifte sig med Hugo Björck och flyttade till Stockholm. Martins farmor", st: ["frida","hugo-anna"], pl: ["getinge","stockholm"] },
+  annaa:   { n: "Anna Maria Björck, f. Andersson", b: 1903, d: 1988, p: ["karll","frida"], sp: ["hugo"], g: "get", img: "anna-bjorck-portratt.jpg", h: [["20 juli 1903","Född i Hörsås, Getinge, Halland"],["1930","Gifter sig med Hugo Björck"],["1988","Död i Stockholm"]], t: "Född i Hörsås i Getinge. Gifte sig med Hugo Björck och flyttade till Stockholm. Martins farmor", st: ["frida","hugo-anna"], pl: ["getinge","stockholm"] },
   karll:   { n: "Karl Ludvig Andersson", b: 1870, d: 1935, sp: ["frida"], g: "get", h: [["20 december 1900","Gifter sig med Frida i Getinge"],["29 september 1935","Död i Getinge"]], t: "Maskinist på tegelbruket i Getinge", st: ["frida"], pl: ["getinge"] },
   frida:   { n: "Maria Gottfrida ”Frida” Johansdotter", b: 1877, d: 1979, p: ["johanl","mathilda"], sp: ["karll"], g: "get", img: "frida-portratt.jpg", t: "Drev ett mejeri i Getinge. Blev nästan 102 år", h: [["23 december 1877","Född i Hjellö, Södra Fågelås, Skaraborg"],["20 december 1900","Gifter sig med Karl Ludvig Andersson i Getinge"],["28 februari 1901","Sonen Karl Gustaf föds i Getinge"],["20 juli 1903","Dottern Anna Maria föds i Hörsås, Getinge"],["20 november 1905","Dottern Elin Althea ”Thea” föds i Hörsås, Getinge"],["1918","Stänger mejeriet under spanska sjukan"],["23 juni 1928","Fadern Johan Ludvig dör i Grevbäck"],["29 september 1935","Maken Karl Ludvig dör i Getinge"],["8 augusti 1936","Modern Mathilda dör i Grevbäck"],["12 december 1979","Död i Getinge, elva dagar före sin 102-årsdag"]], st: ["frida"], pl: ["hjello","varsas","hors","getinge"] },
   gustav:  { n: "Karl Gustaf (Gustav) Andersson", b: 1901, d: 1979, p: ["karll","frida"], g: "get", h: [["28 februari 1901","Född i Getinge"]], t: "Elektriker", st: ["frida"], pl: ["getinge"] },
@@ -288,7 +288,7 @@ const BERATTELSER = [
     historia: [["Björknäs (Nacka)","Björknäs"],["Ransoneringen i Sverige","Ransonering i Sverige"],["Halmstad","Halmstad"]]
   },
   {
-    id: "frida", titel: "Frida – mejeristen i Getinge", ar: "1877–1979", g: "get", img: "frida-portratt.jpg",
+    id: "frida", titel: "Frida – mejeristen i Getinge", ar: "1877–1979", g: "get", img: "frida-med-barnen.jpg",
     ingress: "Från torpet i Västergötland till eget mejeri i Halland – ett liv som sträckte sig från fotogenlampan till månlandningen.",
     text: [
       "Maria Gottfrida ”Frida” Johansdotter föddes den 23 december 1877 i Hjellö i Södra Fågelås, Skaraborg. Föräldrarna Johan Ludvig Larsson och Mathilda Andersdotter var torpare i Hästhagen under Djurström i Värsås. Frida var äldst av fyra syskon: Ellen, Gustaf Hjalmar och Hilda.",
@@ -299,7 +299,7 @@ const BERATTELSER = [
       "Frida dog i Getinge den 12 december 1979, elva dagar före sin 102-årsdag – samma år som sonen Gustav. Hon föddes när telefonen var ny och levde tills människan hade gått på månen."
     ],
     personer: ["frida","karll","annaa","gustav","thea","johanl","mathilda"],
-    bilder: [["frida-portratt.jpg","Frida på äldre dagar. (Ur Ancestry – har du en bättre kopia? Skicka gärna!)"],["fridas-foraldrar.jpg","Troligen Fridas föräldrar Mathilda och Johan Ludvig. Kortet hängde inramat hemma hos farmor Anna. Fotograf: Hildur Sandahl, Tidaholm."]],
+    bilder: [["frida-med-barnen.jpg","Frida med barnen Gustav, Anna och Thea, omkring 1914–1916. Den äldre flickan till höger är troligen Anna, den yngre Thea. Fotograf: Eder Frick, Östersund."],["frida-portratt.jpg","Frida på äldre dagar. (Ur Ancestry – har du en bättre kopia? Skicka gärna!)"],["fridas-foraldrar.jpg","Troligen Fridas föräldrar Mathilda och Johan Ludvig. Kortet hängde inramat hemma hos farmor Anna. Fotograf: Hildur Sandahl, Tidaholm."]],
     lankar: [["Frida på Ancestry (kräver konto)","https://www.ancestry.se/"]],
     historia: [["Spanska sjukan","Spanska sjukan"],["Hungerkravallerna 1917","Hungerkravallerna 1917"],["Kvinnlig rösträtt i Sverige","Kvinnlig rösträtt i Sverige"],["Torpare","Torpare"],["Mejerier i Sverige","Mejeri"]]
   },
@@ -315,7 +315,7 @@ const BERATTELSER = [
       "1964 köpte Hugo sommarstugan Lillarp utanför Halmstad av sin gamle chef – läs mer i berättelsen om Lillarp. Hugo dog den 3 november 1987 på Stora Sköndal, Anna året därpå."
     ],
 
-    bilder: [["hugo-bjorck-korkortsbild.jpg","Hugo Björck som ung – bilden från hans körkort."]],
+    bilder: [["hugo-bjorck-korkortsbild.jpg","Hugo Björck som ung – bilden från hans körkort."],["anna-bjorck-portratt.jpg","Anna Björck, f. Andersson, från Getinge – Hugos hustru. Färglagd."]],
     personer: ["hugo","annaa","annmarieb","ake","lennart","karinh"],
     historia: [["Trådbussar i Sverige","Trådbuss"],["Stockholms Spårvägar","AB Stockholms Spårvägar"],["Saltsjöbanan (Järnvägs AB Stockholm–Saltsjön)","Saltsjöbanan"],["Pentaverken","Pentaverken"]]
   },
@@ -502,6 +502,7 @@ const ATT_KONTROLLERA = [
   ["Petrus Kängström och ”Åter till Kashgar”", "Biografin säger att han skildras i litteratur med den titeln – behöver kontrolleras."],
   ["Fotot på Fridas föräldrar", "Stämpeln säger Hildur Sandahl, Tidaholm. Paret ser äldre ut än 1890 – troligen taget ca 1905–1925. Identiteten bygger på uteslutning."],
   ["Pojken ”Oscar Swahn” på bröllopsbilden 1896", "Kan inte vara racerföraren (f. 1914). Troligen Karl Oskar ”Don Carlos” Svahn (f. 1891/92)."],
+  ["Gruppbilden med Frida och barnen", "Fotografens stämpel säger Eder Frick, Östersund – långt från Getinge. Var familjen på resa, eller är det en annan familj?"],
   ["Kerstin Margaretas födelseår", "Bara 30/12 står i Fädernet."],
   ["Per Johan Berglinds födelsedag", "5/12 1859 i Fädernet, 15 december i tidningsrunan."],
   ["Per Persson Berglinds far", "Troligen Per Hansson Berg – står inte uttryckligen."],
