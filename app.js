@@ -196,11 +196,35 @@
         ${anorSidor()}
       </section>
 
+      <section>
+        <h2 class="rubrik-liten">Martins kusiner</h2>
+        ${kusiner()}
+      </section>
+
       <section class="bidra-band">
         <h2>Hjälp till att bevara släktens historia</h2>
         <p>Har du gamla fotografier, brev, minnen eller rättelser? Allt är värdefullt – även vem som står på en bild.</p>
         <a class="knapp" href="#/bidra">Så bidrar du</a>
       </section>`;
+  }
+
+  // Kusiner grupperade efter förälder (fars och mors syskon)
+  function kusiner() {
+    const f = P[HUVUD].p || [];
+    const grupper = [];
+    f.forEach((foralder, i) => {
+      syskon(foralder).forEach(s => {
+        const b = barn(s);
+        if (b.length) grupper.push({ s, b, sida: i === 0 ? "Fars sida" : "Mors sida" });
+      });
+    });
+    if (!grupper.length) return "";
+    return `<div class="kusin-grid">${grupper.map(gr => `
+      <div class="kusin-grupp" style="--g:${farg(P[gr.s].g)}">
+        <span class="anor-rel">${gr.sida} · barn till</span>
+        <a class="kusin-foralder" href="#/person/${gr.s}">${esc(P[gr.s].n)}</a>
+        <div class="lankrad">${gr.b.map(x => plink(x, false)).join("")}</div>
+      </div>`).join("")}</div>`;
   }
 
   // Anor uppdelade på fars och mors sida, med släktskapsnamn

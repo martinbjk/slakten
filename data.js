@@ -55,7 +55,7 @@ const PERSONER = {
   irma:   { n: "Irma Björck, f. Krook", sp: ["gotte"], g: "sim", img: "irma-bjorck-1940-farglagd.jpg", t: "Operasångerska. Sjöng Griegs ”Jeg elsker Dej” på Oscar Swahns bröllop 1941", st: ["gotte-irma","oscar"] },
   flory:  { n: "Flory Björck", b: 1919, d: 1995, p: ["gotte"], g: "sim" },
   svenb:  { n: "Sven Björck", b: 1923, p: ["gotte"], spx: "1) Mona (d. 1988), 2) 2010 Agneta", g: "sim", kids: "Göran, Gunnar" },
-  annmarieb: { n: "Ann-Marie", b: 1931, p: ["hugo","annaa"], spx: "Sven", g: "sim", liv: true, t: "Åkes syster" },
+  annmarieb: { n: "Ann-Marie Björck", b: 1931, p: ["hugo","annaa"], spx: "Sven", g: "sim", liv: true, t: "Åkes syster" },
   gunilla: { n: "Gunilla Malmqvist", p: ["annmarieb"], g: "sim", liv: true },
   evaam:   { n: "Eva Malmqvist", p: ["annmarieb"], g: "sim", liv: true },
   larsam:  { n: "Lars Malmqvist", p: ["annmarieb"], g: "sim", liv: true },
