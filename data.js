@@ -1,0 +1,440 @@
+/* =========================================================
+   SLÄKTEN BJÖRCK · BERGLIND — all data för sajten
+   ---------------------------------------------------------
+   Här ändrar du allt innehåll. Ingen programmering behövs:
+   lägg till en person genom att kopiera en rad och ändra den.
+
+   Fält för personer:
+     n    = namn
+     b, d = född, död (år eller text)
+     p    = föräldrar (lista med id)
+     sp   = make/maka som finns i listan (lista med id)
+     spx  = make/maka som text (om personen inte har egen post)
+     g    = gren: sim (Simnatorp/Björck), get (Getinge),
+            ber (Berglind), us (Amerika)
+     t    = kort beskrivning (yrke, gård m.m.)
+     kids = barn som bara är kända till namnet (text)
+     img  = bild i mappen bilder/
+     st   = berättelser personen hör till (id)
+     pl   = platser personen hör till (id)
+     liv  = true för levande personer (bara födelseår visas)
+   ========================================================= */
+
+const CONFIG = {
+  titel: "Släkten Björck · Berglind",
+  undertitel: "Simnatorp, Getinge och Bergslagen – tre rötter, en släkt",
+  // Ändra till din egen e-post. Tips från släkten kommer hit.
+  kontaktEpost: "martinbjk@gmail.com",
+  // Ditt GitHub-användarnamn/repo, t.ex. "martinbjk/slakten"
+  githubRepo: "martinbjk/slakten",
+  // Valfritt: länk till en delad mapp (Google Drive/Dropbox) där släkten kan ladda upp bilder.
+  // Lämna tom "" om du bara vill ta emot bilder via e-post.
+  bildmapp: "",
+  huvudperson: "martin",
+  sammanstallt: "Sammanställt av Martin Björck, december 2026"
+};
+
+const GRENAR = {
+  sim: { namn: "Simnatorp & Björck", farg: "#b8860b", text: "Farfars sida – Jonssons från Simnatorp i Småland och köpmannen Karl Björck" },
+  get: { namn: "Getinge", farg: "#5d8a4e", text: "Farmors sida – Frida och familjen Andersson i Halland" },
+  ber: { namn: "Berglind & Bergmark", farg: "#3f6c99", text: "Mors sida – bergsmän, bönder och brukets folk i Västmanland" },
+  us:  { namn: "I Amerika", farg: "#8a5a83", text: "Berglindarna som utvandrade till Minneapolis och Chicago" }
+};
+
+const PERSONER = {
+  /* ---------- Du och dina närmaste ---------- */
+  martin: { n: "Martin Björck", b: 1964, p: ["ake","evab"], g: "sim", liv: true, t: "Sammanställde den här sajten", pl: ["helsingborg"] },
+  maria:  { n: "Maria Björck", b: 1966, p: ["ake","evab"], g: "sim", liv: true, t: "Martins syster" },
+  ake:    { n: "Åke Björck", b: 1934, p: ["hugo","annaa"], sp: ["evab"], g: "sim", liv: true, t: "Professor i numerisk analys vid Linköpings universitet", st: ["moten"], pl: ["linkoping","stockholm"] },
+  evab:   { n: "Eva Birgitta Björck, f. Berglind", b: 1937, p: ["henrik","evak"], sp: ["ake"], g: "ber", liv: true, st: ["moten"] },
+
+  /* ---------- Farfars sida: Björck ---------- */
+  hugo:   { n: "Karl Jonas Hugo Björck", b: 1904, d: 1987, p: ["karlb","annamj"], sp: ["annaa"], g: "sim", t: "Gifte sig 1930 med Anna från Getinge", st: ["hugo-anna"], pl: ["stockholm"] },
+  karlb:  { n: "Karl Björck", b: 1866, d: 1923, sp: ["annamj"], g: "sim", t: "Köpman. Vilar i en kulturgrav på Lönneberga kyrkogård", st: ["karl-bjorck"], pl: ["lonneberga"] },
+  gotte:  { n: "Karl Gottfrid ”Gotte” Björck", b: 1893, d: 1981, p: ["karlb","annamj"], spx: "Irma Krook, operasångerska", g: "sim", t: "Generalmajor", st: ["karl-bjorck"] },
+  flory:  { n: "Flory Björck", b: 1919, d: 1995, p: ["gotte"], g: "sim" },
+  svenb:  { n: "Sven Björck", b: 1923, p: ["gotte"], spx: "1) Mona (d. 1988), 2) 2010 Agneta", g: "sim", kids: "Göran, Gunnar" },
+  annmarieb: { n: "Ann-Marie", b: 1931, p: ["hugo","annaa"], spx: "Sven", g: "sim", liv: true, t: "Åkes syster" },
+  gunilla: { n: "Gunilla", p: ["annmarieb"], g: "sim", liv: true },
+  evaam:   { n: "Eva", p: ["annmarieb"], g: "sim", liv: true },
+  larsam:  { n: "Lars", p: ["annmarieb"], g: "sim", liv: true },
+  lennart: { n: "Lennart Björck", b: 1945, p: ["hugo","annaa"], spx: "Eva", g: "sim", liv: true },
+  karinh: { n: "Karin Henry", p: ["lennart"], g: "sim", liv: true, t: "Släktforskare – skrev ”Syskonen Jonsson från Simnatorp och deras ättlingar” (2014)" },
+  helena: { n: "Helena", p: ["lennart"], g: "sim", liv: true },
+
+  /* ---------- Simnatorpssläkten ---------- */
+  samuelg: { n: "Samuel Gudmundsson", b: 1743, d: 1805, sp: ["annika"], g: "sim", t: "Simnatorp, Bäckseda", st: ["simnatorp"], pl: ["simnatorp"] },
+  annika:  { n: "Annika Johansdotter", b: 1757, sp: ["samuelg"], g: "sim", pl: ["simnatorp"] },
+  jonass:  { n: "Jonas Samuelsson", b: 1785, d: "1859/69", p: ["samuelg","annika"], sp: ["kristinad"], spx: "1) okänd hustru", g: "sim", st: ["simnatorp"], pl: ["simnatorp"] },
+  kristinad: { n: "Kristina Katarina Danielsdotter", b: 1811, d: 1877, sp: ["jonass"], g: "sim", t: "Gift 1829 med Jonas Samuelsson" },
+  samuelj: { n: "Samuel Jonsson", p: ["jonass"], g: "sim", t: "Halvbror. Riksdagsman, Målaregården" },
+  halvbror: { n: "Ytterligare en halvbror", p: ["jonass"], g: "sim", t: "Gård utanför Vetlanda", pl: ["vetlanda"] },
+  jonasp:  { n: "Jonas Petter Jonsson ”Petter-Gryn”", b: 1832, d: 1911, p: ["jonass","kristinad"], sp: ["lenak"], spx: "2) 1882 Elisabet Hyltengren (1827–1900)", g: "sim", t: "Bonde i Simnatorp. Far till de sju syskonen Jonsson", st: ["simnatorp"], pl: ["simnatorp"] },
+  lenak:   { n: "Lena Katarina Carlsdotter", b: 1835, d: 1874, sp: ["jonasp"], g: "sim", t: "Gift 1857 med Jonas Petter. Mor till barnen födda 1858–1874" },
+  daniela: { n: "Daniel August Jonsson", b: 1832, d: 1894, p: ["jonass","kristinad"], spx: "Lovisa Söderström (1823–1905)", g: "sim", t: "Tvilling till Jonas Petter. Stensåkra", pl: ["stensakra"] },
+  magnusj: { n: "Magnus Jonsson", d: "nära 86 år", p: ["jonass","kristinad"], spx: "1) 1864 Matilda Sofia Danielsdotter, 2) en änka", g: "sim" },
+  dotter1: { n: "Dotter (namn okänt)", p: ["jonass","kristinad"], spx: "Söderström, Nävelsjö", g: "sim" },
+  dotter2: { n: "Dotter (namn okänt)", p: ["jonass","kristinad"], spx: "Carlsson, Dagsås", g: "sim" },
+  ida:     { n: "Ida", p: ["daniela"], spx: "Albin Johansson, Getinge", g: "sim", kids: "August Carlander, Frida Carlander" },
+  emilj:   { n: "Emil Jonsson", p: ["daniela"], sp: ["hilda"], g: "sim", t: "Gifte sig 1898 med kusinen Hilda. Stensåkra", pl: ["stensakra"] },
+  alfred:  { n: "Alfred", p: ["daniela"], spx: "Matilda Andersson, Nygård", g: "sim" },
+  enson:   { n: "En son", p: ["daniela"], g: "sim", t: "Omkom i Stockholm" },
+  tvill1:  { n: "Tvillingdotter", p: ["magnusj"], g: "sim", t: "Dog 12 år" },
+  tvill2:  { n: "Tvillingdotter", p: ["magnusj"], spx: "Albin Johansson, Getinge", g: "sim", kids: "Axel, Josef och Astrid Albinsson" },
+
+  /* De sju syskonen Jonsson – barn till Jonas Petter */
+  josefina: { n: "Josefina Katrina Charlotta", b: 1858, d: 1932, p: ["jonasp","lenak"], spx: "1881 Esaias Svensson, Bröttjehaga (d. 1914)", g: "sim", st: ["simnatorp"] },
+  johnb:   { n: "John Gustaf Paulus Brötje", b: 1882, d: 1945, p: ["josefina"], spx: "Hildur Östergren", g: "sim", kids: "Ann-Marie" },
+  adina:   { n: "Adina (Karin) Brötje", b: 1884, d: 1970, p: ["josefina"], g: "sim", t: "Lärarinna, ogift" },
+  anny:    { n: "Anny Maria Salome Brötje", b: 1887, d: 1966, p: ["josefina"], g: "sim", t: "Husmor, ogift" },
+  edit:    { n: "Edit Naemi Sophia Brötje", b: 1889, d: 1970, p: ["josefina"], g: "sim", t: "Skolkökslärarinna, ogift" },
+  berta:   { n: "Berta Margaretha Linnea Brötje", b: 1892, d: 1982, p: ["josefina"], g: "sim", t: "Ogift" },
+  rut:     { n: "Rut Aina Rebecka Brötje", b: 1894, d: 1953, p: ["josefina"], g: "sim", t: "Lärarinna, ogift" },
+  david:   { n: "David Pedro Nathanael Brötje", b: 1898, d: 1957, p: ["josefina"], spx: "Gerd Gunborg (Agelin)", g: "sim", kids: "två döttrar" },
+
+  albert:  { n: "Johan Albert Jonsson", b: 1860, d: 1929, p: ["jonasp","lenak"], spx: "1890 Maria Svahn (f. 1869)", g: "sim", t: "Simnatorp", st: ["simnatorp"], pl: ["simnatorp"] },
+  gerda:   { n: "Gerda Helena Maria", b: 1891, d: 1990, p: ["albert"], spx: "1914 Sigfrid Norlén", g: "sim" },
+  maj:     { n: "Maj", b: 1916, p: ["gerda"], spx: "Alf Jonsson (f. 1906)", g: "sim", kids: "Gerd, Ann" },
+  einar:   { n: "Johan Einar", b: 1893, d: 1967, p: ["albert"], spx: "Eva Ströberg", g: "sim", t: "Barnlös" },
+  fridaa:  { n: "Frida Albertina", b: 1894, d: 1981, p: ["albert"], spx: "1919 Rudolf Dahl (d. 1927)", g: "sim" },
+  akedahl: { n: "Åke Dahl", p: ["fridaa"], spx: "Dagny", g: "sim", liv: true, kids: "Anneli, Ryno" },
+  margit:  { n: "Margit", p: ["fridaa"], spx: "Verner Freij", g: "sim", liv: true, kids: "Anders" },
+  hilma:   { n: "Hilma Katarina (Karin)", b: 1896, d: 1973, p: ["albert"], spx: "1919 Gustaf Adolf Dahn", g: "sim" },
+  annagreta: { n: "Anna-Greta", p: ["hilma"], spx: "2) Gunnar Grandin", g: "sim", liv: true, t: "Inga barn" },
+  stigdahn: { n: "Stig Dahn", p: ["hilma"], g: "sim", liv: true, kids: "två döttrar" },
+  ullabritta: { n: "Ulla-Britta", p: ["hilma"], spx: "tandläkare Böcker", g: "sim", liv: true, kids: "två döttrar" },
+  annalisa: { n: "Anna-Lisa (Annalisa) Sjöberg", b: 1899, d: 1992, p: ["albert"], spx: "1920 John Sjöberg (1892–1964)", g: "sim", t: "Skrev släktkrönikan ”Simnatorpssläkten”", st: ["simnatorp","kallor"] },
+  svens:   { n: "Sven Sjöberg", b: 1921, d: 2005, p: ["annalisa"], spx: "Christiane Boehnke", g: "sim", kids: "Raimund (f. 1955)" },
+  hakans:  { n: "Håkan Sjöberg", b: 1923, p: ["annalisa"], spx: "Wic (f. 1924)", g: "sim", kids: "Per, Lena, Magnus" },
+  kerstins: { n: "Kerstin Sjöberg", b: 1924, p: ["annalisa"], spx: "Kaje Gottfries", g: "sim", kids: "Kristina, Cecilia, Johan" },
+  olles:   { n: "Olle Sjöberg", b: 1926, p: ["annalisa"], spx: "Gertrud Lindström", g: "sim", t: "Inga barn" },
+  valle:   { n: "Valdemar (Valle) Sjöberg", b: 1928, p: ["annalisa"], spx: "2) Mary Ellen", g: "sim", t: "Ohio, USA", kids: "Sven-Erik, Kerstin Elisabet" },
+  larss:   { n: "Lars Sjöberg", b: 1935, p: ["annalisa"], spx: "Kerstin Andersson", g: "sim", liv: true, kids: "Anders, Henrik, Magnus" },
+  lilly:   { n: "Lilly (Lillie) Margaretha", b: 1901, d: 2000, p: ["albert"], spx: "1925 Hjalmar Roos", g: "sim", t: "Inga barn" },
+  bertac:  { n: "Berta Charlotta", b: 1903, d: 1990, p: ["albert"], spx: "Karl Gustaf Roos", g: "sim" },
+  annmarier: { n: "Ann-Marie Roos", b: 1930, p: ["bertac"], spx: "Gösta Beskow", g: "sim", liv: true, kids: "Göran" },
+  karljohanr: { n: "Karl-Johan Roos", b: 1932, p: ["bertac"], spx: "Mona", g: "sim", liv: true, kids: "Anna" },
+  filip:   { n: "Filip Jonas", b: 1906, d: 1993, p: ["albert"], spx: "1936 Eva Ingrid Johansson", g: "sim", t: "Köpte Simnatorp 1936", st: ["simnatorp"], pl: ["simnatorp"] },
+  gerdi:   { n: "Gerd Ingrid Maria", b: 1933, p: ["filip"], spx: "Lidbom", g: "sim", liv: true },
+  stigaf:  { n: "Stig Albert Filip", b: 1936, p: ["filip"], spx: "Birgit", g: "sim", liv: true, t: "Äger Simnatorp", kids: "Ulf, Mikael", pl: ["simnatorp"] },
+  lisbeth: { n: "Lisbeth Lillie Margit", b: 1938, p: ["filip"], spx: "Kronberg", g: "sim", liv: true },
+  barbro:  { n: "Barbro och Gunnel", p: ["filip"], g: "sim", liv: true },
+
+  stina:   { n: "Kristina Ottilia (Stina) Svahn-Lidell", b: 1863, d: 1950, p: ["jonasp","lenak"], spx: "1) 1884 Gustaf Svahn, 2) 1916 Per Fosselius", g: "sim", t: "Dog i sitt hem i Stockholm 26 november 1950", st: ["oscar"], pl: ["stockholm"] },
+  ester:   { n: "Ester Kristina Katarina Svahn", b: 1885, d: 1957, p: ["stina"], spx: "Albert Karlsson, affärsman", g: "sim", t: "Reste till Devils Lake i USA och sedan till Sydamerika", st: ["oscar"], pl: ["devilslake","argentina"] },
+  oscar:   { n: "Oscar C:son Swahn", b: 1914, p: ["ester"], spx: "1941 Gerd-Gunnel Sjöström", g: "sim", t: "Direktör och racerförare. Född i Argentina", img: "oscar-swahn-portratt.jpg", st: ["oscar"], pl: ["argentina","stockholm","skarpnack","djurgarden"], kids: "en dotter (f. 1942)" },
+  stinak:  { n: "Stina", p: ["ester"], g: "sim", t: "Dog ca 14 år gammal" },
+  gosta:   { n: "Gösta", p: ["ester"], g: "sim", t: "Oscars bror – okänt öde" },
+  erikg:   { n: "Erik Gustaf Emanuel", b: 1886, p: ["stina"], g: "sim", t: "Omkom ung i en olycka" },
+  ebba:    { n: "Ebba Gerda Maria", b: 1888, d: 1975, p: ["stina"], spx: "1914 John J. Townsend", g: "sim", kids: "Stina Townsend? (osäkert)" },
+  doncarlos: { n: "Karl Oskar Fredrik ”Don Carlos”", b: "1891/92", d: 1961, p: ["stina"], spx: "1941 Elsa Dorothea (1900–1993)", g: "sim", t: "Estancia Samaklay, Paraguay", st: ["oscar"], pl: ["paraguay"] },
+
+  karin:   { n: "Amanda Carolina (Karin)", b: 1865, d: 1952, p: ["jonasp","lenak"], spx: "1) 1893 Johannes Ljungberg, 2) 1903 Axel F. Hansson (d. 1959)", g: "sim" },
+  elsam:   { n: "Elsa Margaretha ”Greta”", b: 1893, d: "ca 1896", p: ["karin"], g: "sim" },
+  ingeborg: { n: "Ingeborg Karolina", b: 1905, d: 2000, p: ["karin"], spx: "1) Bengt Brusewitz, 2) Fogelström", g: "sim", kids: "Ingeborg Gunilla (dog 25 år)" },
+  gostat:  { n: "Gösta Tollius (Hansson)", b: 1907, d: 1978, p: ["karin"], spx: "1) Karin, 2) Elsie Saltus, 3) Margareta (Maggie)", g: "sim", kids: "Margareta, Ingrid (f. 1939), Georg Axel (f. 1947), Thomas Gösta (f. 1949)" },
+  gullan:  { n: "Gunhild Sofia (Gullan)", b: 1910, d: 2002, p: ["karin"], spx: "Axel Ericsson, läkare", g: "sim" },
+
+  hilda:   { n: "Hilda Sofia Eugenia", b: 1868, d: 1932, p: ["jonasp","lenak"], sp: ["emilj"], g: "sim", t: "Gifte sig 1898 med kusinen Emil Jonsson, Stensåkra", pl: ["stensakra"] },
+  annah:   { n: "Anna", p: ["emilj","hilda"], g: "sim", t: "Dog späd (enligt Annalisa)" },
+  elsah:   { n: "Elsa Hildur Margareta ”Greta”", b: 1899, d: 1944, p: ["emilj","hilda"], g: "sim" },
+  gustafs: { n: "Gustaf August Gottfrid (Stensåkra)", b: 1903, d: 1994, p: ["emilj","hilda"], spx: "1937 Astrid Noréen", g: "sim", pl: ["stensakra"] },
+  dagmar:  { n: "Dagmar Lovisa Katarina", b: 1905, d: 1989, p: ["emilj","hilda"], g: "sim" },
+  nilse:   { n: "Nils Ernst Emil", b: 1910, d: 1990, p: ["emilj","hilda"], spx: "1933 Maj Flodin", g: "sim" },
+  nilso:   { n: "Nils Ove Lennart", b: 1935, d: 2008, p: ["nilse"], g: "sim" },
+
+  lova:    { n: "Helena Lovisa (Lova)", b: 1871, d: 1946, p: ["jonasp","lenak"], spx: "1893 Gustaf Adolf Johnsson", g: "sim" },
+  ludvig:  { n: "Ludvig Gustaf Adolf", b: 1894, d: 1898, p: ["lova"], g: "sim" },
+  vera:    { n: "Vera Maria Helena", b: 1896, d: 1992, p: ["lova"], g: "sim", t: "Läkare, ogift" },
+  olof:    { n: "Olof Folke Valdemar", b: 1898, d: 1978, p: ["lova"], spx: "1925 Edit Ljungdal", g: "sim", kids: "Bo (barn: Mikael, Katarina, Lotta), Britta (barn: Anna, Peter, Lisa), Lena (barn: Rickard m.fl.)" },
+  melker:  { n: "Albert Melker Heribert", b: 1903, d: 1990, p: ["lova"], spx: "1945 Friedel", g: "sim", kids: "Finn (tre barn), Hun" },
+
+  annamj:  { n: "Anna Maria Jonsson", b: 1874, d: 1958, p: ["jonasp","lenak"], sp: ["karlb"], spx: "2) 1914 Anders Ljungberg (d. 1943)", g: "sim", t: "Gifte sig 1896 med köpmannen Karl Björck. Martins farfars mor", st: ["simnatorp","karl-bjorck"], pl: ["simnatorp"] },
+
+  /* ---------- Farmors sida: Getinge ---------- */
+  annaa:   { n: "Anna Maria Björck, f. Andersson", b: 1903, d: 1988, p: ["karll","frida"], sp: ["hugo"], g: "get", t: "Född i Getinge. Gifte sig med Hugo Björck och flyttade till Stockholm. Martins farmor", st: ["frida","hugo-anna"], pl: ["getinge","stockholm"] },
+  karll:   { n: "Karl Ludvig Andersson", b: 1870, d: 1935, sp: ["frida"], g: "get", t: "Maskinist på tegelbruket i Getinge", st: ["frida"], pl: ["getinge"] },
+  frida:   { n: "Maria Gottfrida ”Frida” Johansdotter", b: 1877, d: 1979, p: ["johanl","mathilda"], sp: ["karll"], g: "get", t: "Drev ett mejeri i Getinge. Blev 101 år", st: ["frida"], pl: ["hjello","getinge"] },
+  gustav:  { n: "Karl Gustaf (Gustav) Andersson", b: 1901, d: 1979, p: ["karll","frida"], g: "get", t: "Elektriker", st: ["frida"], pl: ["getinge"] },
+  thea:    { n: "Elin Althea ”Thea” Andersson", b: 1905, d: 1992, p: ["karll","frida"], g: "get", t: "Bar familjens minnen", st: ["frida"] },
+  johanl:  { n: "Johan Ludvig Larsson", b: 1849, d: 1928, sp: ["mathilda"], g: "get", t: "Torpare, Hästhagen, Djurström, Värsås", st: ["frida"], pl: ["varsas"] },
+  mathilda: { n: "Mathilda Andersdotter", b: 1854, d: 1936, sp: ["johanl"], g: "get", st: ["frida"], pl: ["varsas"] },
+  ellen:   { n: "Ellen Augusta", b: 1879, d: 1955, p: ["johanl","mathilda"], g: "get", t: "Stannade i Västergötland" },
+  hjalmar: { n: "Gustaf Hjalmar", b: 1883, d: 1959, p: ["johanl","mathilda"], g: "get", t: "Stannade i Västergötland" },
+  hildal:  { n: "Hilda Sofia", b: 1887, d: 1984, p: ["johanl","mathilda"], g: "get", t: "Stannade i Västergötland" },
+
+  /* ---------- Mors sida: Berglind & Bergmark ---------- */
+  henrik:  { n: "Johan Henrik Berglind", b: 1897, d: 1977, p: ["perjohan","tekla"], sp: ["evak"], g: "ber", t: "Intendent vid Sveriges Radio 1933–1949, rektor vid Hedvig Eleonora skola 1949–1963. Skrev släktförteckningen ”Fädernet” 1971", img: "henrik-berglind.jpg", st: ["henrik","berglind"], pl: ["stockholm","skultuna"] },
+  evak:    { n: "Eva Matilda Berglind, f. Kardell", b: 1900, sp: ["henrik"], g: "ber", t: "Lärarinna vid Stockholms folkskolor", img: "eva-kardell.jpg", st: ["henrik"], pl: ["stockholm"] },
+  kerstin: { n: "Kerstin Margareta Kängström, f. Berglind", p: ["henrik","evak"], sp: ["larserik"], g: "ber", liv: true, t: "Lärarinna. Henriks barn – Evas syster" },
+  larserik: { n: "Lars-Erik Petrus Kängström", b: 1934, p: ["petrus"], sp: ["kerstin"], g: "ber", liv: true, t: "Legitimerad veterinär, framför allt för hundar och katter. Arbetade på Agria Djurförsäkring från 1963 och vidareutbildade sig i ögonsjukdomar i Cambridge", st: ["kangstrom"], pl: ["malmo","stockholm"] },
+  petrus:   { n: "Petrus Kängström", b: 1897, d: 1973, g: "ber", t: "Missionär i Östturkestan (Kashgar). Far till Lars-Erik", st: ["kangstrom"], pl: ["kashgar"] },
+  carin:   { n: "Carin Kängström", b: 1958, p: ["larserik","kerstin"], g: "ber", liv: true },
+  marianne: { n: "Marianne Kängström", b: 1965, p: ["larserik","kerstin"], g: "ber", liv: true },
+  monica:  { n: "Monica Kängström", b: 1969, p: ["larserik","kerstin"], g: "ber", liv: true },
+
+  perjohan: { n: "Per Johan Berglind", b: 1859, d: 1949, p: ["perpersson","katarina"], sp: ["tekla"], g: "ber", t: "Valsverksförman och förrådsförman vid Skultuna bruk i över fyrtio år", img: "per-johan-berglind-runa-1949.jpg", st: ["berglind"], pl: ["skultuna"] },
+  tekla:   { n: "Tekla Amanda Wallin", b: 1865, d: 1902, sp: ["perjohan"], g: "ber", pl: ["skultuna"] },
+  signe:   { n: "Signe Amanda Berglind", b: 1891, d: 1981, p: ["perjohan","tekla"], g: "ber", t: "Lärarinna i Dingtuna 1912, Tillinge 1915 och Lillhärad 1924–1943", pl: ["lillharad","dingtuna"] },
+  mina:    { n: "Christina Wilhelmina ”faster Mina” Berglind", b: 1864, d: 1959, p: ["perpersson","katarina"], g: "ber", t: "Skötte Per Johans hem i Skultuna 1902–1949", st: ["berglind"], pl: ["skultuna"] },
+  andersg: { n: "Anders Gustaf Berglind", b: 1862, d: 1937, p: ["perpersson","katarina"], spx: "1) Matilda Bergqvist (d. 1890), 2) 1891 Alida Arvidsson (1869–1951)", g: "us", t: "Utvandrade från Oxelösund till Minneapolis", st: ["amerika"], pl: ["oxelosund","minneapolis"] },
+  hannah:  { n: "Hannah Katarina Berglind", b: 1875, d: 1960, p: ["perpersson","katarina"], spx: "Carl Otto Mellquist (1869–1934)", g: "us", t: "Utvandrade från Oxelösund till Chicago", st: ["amerika"], pl: ["oxelosund","chicago"] },
+
+  perpersson: { n: "Per Persson Berglind", b: 1823, d: 1905, p: ["perhansson","annamats"], sp: ["katarina"], g: "ber", t: "Befallningsman på Brottberga gård vid Västerås, på äldre dagar brevbärare. Tog namnet Berglind", st: ["berglind"], pl: ["vasteras","skerike"] },
+  katarina: { n: "Katarina Kristina Bergmark", b: 1839, d: 1928, p: ["andersjohan","sarastina"], sp: ["perpersson"], g: "ber", t: "Bodde på vintrarna hos sonen Per Johan i Skultuna", st: ["berglind"], pl: ["skultuna","svedvi"] },
+  andersjohan: { n: "Anders Johan Bergmark", b: 1811, d: 1889, p: ["karljohan","christinaj"], sp: ["sarastina"], g: "ber", t: "Hemmansägare i Svedvi socken", pl: ["svedvi"] },
+  sarastina: { n: "Sara Stina Wahlström", b: 1815, d: 1900, sp: ["andersjohan"], g: "ber" },
+  johang:  { n: "Johan Gustaf Bergmark", b: 1838, d: 1884, p: ["andersjohan","sarastina"], spx: "Maria Eriksdotter (1840–1892)", g: "ber", t: "Hemmansägare, Fastön, Svedvi", pl: ["svedvi"] },
+  andersp: { n: "Anders Petter Bergmark", b: 1841, d: 1890, p: ["andersjohan","sarastina"], spx: "Lotta Karlsdotter från Munktorp (1844–1896)", g: "ber", t: "Hemmansägare, Svedvi", pl: ["svedvi"] },
+  brita:   { n: "Brita Bergmark", b: 1836, d: 1912, p: ["andersjohan","sarastina"], g: "ber", t: "Bodde i en liten stuga i Tunkarlsby och vårdade släktingar" },
+  karljohan: { n: "Karl Johan Bergmark", b: 1784, d: 1852, p: ["hansjohan","karinbrita"], sp: ["christinaj"], g: "ber", t: "Gård i Fastön, Svedvi socken", pl: ["svedvi"] },
+  christinaj: { n: "Christina Jonsdotter", b: 1789, d: 1849, sp: ["karljohan"], g: "ber" },
+  perhansson: { n: "Per Hansson Berg", b: 1790, d: 1867, p: ["hansjohan","karinbrita"], sp: ["annamats"], g: "ber", t: "Arrendegård i Svedvi socken. (Troligen far till Per Persson Berglind)", pl: ["svedvi"] },
+  annamats: { n: "Anna Matsdotter", b: 1795, d: 1860, sp: ["perhansson"], g: "ber" },
+  hansjohan: { n: "Hans Johan Berg", b: 1733, d: 1805, p: ["larsanders","stinabrita"], sp: ["karinbrita"], g: "ber", t: "Bergsman i Tunkarlsbo. Flyttade till Dingtuna 1780 på grund av dåliga tider i Bergslagen", st: ["berglind"], pl: ["dingtuna"] },
+  karinbrita: { n: "Karin Brita Jonsdotter", b: 1744, d: 1800, sp: ["hansjohan"], g: "ber" },
+  larsanders: { n: "Lars Anders Berg", b: 1678, d: 1749, sp: ["stinabrita"], g: "ber", t: "Bergsman, Västerbyhytta. Äldsta kända led på mors sida", st: ["berglind"], pl: ["bergslagen"] },
+  stinabrita: { n: "Stina Brita Karlsdotter", b: 1680, d: 1749, sp: ["larsanders"], g: "ber" },
+
+  /* ---------- Berglindarna i Amerika ---------- */
+  gustafh: { n: "Gustaf Henry Berglind", b: 1890, d: 1969, p: ["andersg"], spx: "Alice Ruth Andersson (1889–1965)", g: "us", t: "Baptistpastor", pl: ["minneapolis"], kids: "Virgie Marie (f. 1918), Elmo Henry (f. 1921), Frances Estelle (f. 1923)" },
+  elisabeth: { n: "Elisabeth Alida Challberg, f. Berglind", b: 1892, d: 1982, p: ["andersg"], spx: "Elmer Nathanael Challberg (1886–1948)", g: "us", t: "Familjen Challberg lämnade uppgifter till Fädernet", pl: ["minneapolis"], kids: "Theodore Elmer (1920–1972)" },
+  elfrida: { n: "Elfrida Kopperud, f. Berglind", b: 1894, p: ["andersg"], spx: "Melvin Kopperud (1890–1964)", g: "us", pl: ["minneapolis"], kids: "Burton Lyman (f. 1918), Dwight Lauriz (f. 1921), troligen Elisabeth Ann (f. 1932)" },
+  walborg: { n: "Walborg Kathryn Berthel", b: 1898, d: 1977, p: ["hannah"], spx: "Gust. Albert Berthel (1898–1976)", g: "us", pl: ["chicago"], kids: "La Vone Kathryn (f. 1923), Jarvis Carl (f. 1928)" },
+  naomi:   { n: "Naomi Olive Dahlin", b: 1901, p: ["hannah"], spx: "Arthur Viktor Dahlin (f. 1900)", g: "us", t: "Beställde släktförteckningen tillsammans med Elisabeth Challberg", pl: ["chicago"], kids: "Lois Naomi (f. 1927)" },
+  corinne: { n: "Corinne Violet Dahlin", b: 1906, p: ["hannah"], spx: "Carl Axel Dahlin (f. 1904)", g: "us", pl: ["chicago"], kids: "Rodney Carl (f. 1943), David Victor (f. 1948)" }
+};
+
+/* ---------- BERÄTTELSER ---------- */
+const BERATTELSER = [
+  {
+    id: "moten", titel: "Två släkter möts", ar: "1678–idag", g: "sim",
+    ingress: "Tre rötter – Simnatorp i Småland, Getinge i Halland och Bergslagen i Västmanland – möts i en familj i Stockholm.",
+    text: [
+      "På farfars sida går släkten tillbaka till Samuel Gudmundsson (1743–1805) på gården Simnatorp i Bäckseda socken utanför Vetlanda. Hans barnbarnsbarn Anna Maria Jonsson gifte sig 1896 med köpmannen Karl Björck. Deras son Hugo blev Martins farfar.",
+      "På farmors sida finns Frida i Getinge – en torpardotter från Västergötland som drev eget mejeri i Halland och levde till 101 år. Hennes dotter Anna gifte sig med Hugo Björck och flyttade till Stockholm.",
+      "På mors sida finns bergsmannen Lars Anders Berg, född 1678, och efter honom sex generationer bergsmän, bönder och brukets folk i Västmanland. Morfar Henrik Berglind samlade allt i släktförteckningen ”Fädernet” 1971.",
+      "Linjerna möts när Åke Björck och Eva Birgitta Berglind gifter sig. Deras barn är Martin (f. 1964) och Maria (f. 1966)."
+    ],
+    personer: ["martin","maria","ake","evab","hugo","annaa","henrik","evak"],
+    historia: [["Emigrationen från Sverige","Emigrationen från Sverige till Nordamerika"],["Industrialiseringen i Sverige","Industrialiseringen i Sverige"]]
+  },
+  {
+    id: "simnatorp", titel: "Simnatorpssläkten", ar: "1743–idag", g: "sim", img: "simnatorpsslakten-stort-slakttrad.jpg",
+    ingress: "En småländsk gård, en far kallad Petter-Gryn och sju syskon som spred sig från Småland till Stockholm, Amerika och Sydamerika.",
+    text: [
+      "Simnatorp ligger i Bäckseda socken i Vetlanda kommun. Där bodde Samuel Gudmundsson och Annika Johansdotter på 1700-talet. Deras son Jonas Samuelsson (1785–1859/69) fick flera barn i två äktenskap – bland dem halvbrodern Samuel Jonsson, som blev riksdagsman, och tvillingarna Jonas Petter och Daniel August, födda 1832.",
+      "Jonas Petter Jonsson (1832–1911) kallades ”Petter-Gryn”. Med Lena Katarina Carlsdotter fick han sju barn som har gett namn åt släktens grenar: Josefina, Albert, Stina, Karin, Hilda, Lovisa och Anna Maria.",
+      "Albert stannade på Simnatorp. Hans son Filip köpte gården 1936, och i dag ägs den av Filips son Stig. Alberts dotter Annalisa Sjöberg skrev släktkrönikan ”Simnatorpssläkten”, och Karin Henry följde upp med ”Syskonen Jonsson från Simnatorp och deras ättlingar” (2014).",
+      "Den yngsta, Anna Maria (1874–1958), gifte sig 1896 med köpmannen Karl Björck. Det är genom henne Björckarna hör till Simnatorpssläkten."
+    ],
+    personer: ["samuelg","jonass","jonasp","albert","filip","stigaf","annalisa","annamj"],
+    historia: [["Laga skifte","Laga skifte"],["Riksdagens bondestånd","Bondeståndet"],["Småländsk emigration","Emigrationen från Sverige till Nordamerika"]]
+  },
+  {
+    id: "karl-bjorck", titel: "Köpmannen Karl Björck och hans söner", ar: "1866–1981", g: "sim",
+    ingress: "En köpman i Småland, en generalmajor och en operasångerska.",
+    text: [
+      "Karl Björck (1866–1923) var köpman. Han gifte sig 1896 med Anna Maria Jonsson från Simnatorp, men de skildes efter några år. Anna Maria gifte om sig 1914 med Anders Ljungberg.",
+      "Karl vilar i en kulturgrav på Lönneberga kyrkogård, som församlingen numera sköter.",
+      "Sönerna gick olika vägar. Karl Gottfrid ”Gotte” Björck (1893–1981) blev generalmajor och gifte sig med operasångerskan Irma Krook – det var hon som sjöng Griegs ”Jeg elsker Dej” på kusinbarnet Oscar Swahns bröllop 1941. Hugo (1904–1987) blev Martins farfar."
+    ],
+    personer: ["karlb","annamj","gotte","hugo"],
+    historia: [["Lönneberga kyrka","Lönneberga kyrka"],["Kulturgravar","Kulturgrav"]]
+  },
+  {
+    id: "frida", titel: "Frida – mejeristen i Getinge", ar: "1877–1979", g: "get",
+    ingress: "Från torpet i Västergötland till eget mejeri i Halland – ett liv som sträckte sig från fotogenlampan till månlandningen.",
+    text: [
+      "Maria Gottfrida ”Frida” Johansdotter föddes den 23 december 1877 i Hjellö i Södra Fågelås, Skaraborg. Föräldrarna Johan Ludvig Larsson och Mathilda Andersdotter var torpare i Hästhagen under Djurström i Värsås. Frida var äldst av fyra syskon: Ellen, Gustaf Hjalmar och Hilda.",
+      "Den 20 december 1900 gifte hon sig med Karl Ludvig Andersson i Getinge i Halland. Karl var maskinist på tegelbruket. De fick tre barn: Gustav (1901), som blev elektriker, Anna (1903) och Elin ”Thea” (1905).",
+      "Frida drev ett eget mejeri i Getinge – ovanligt för en kvinna på den tiden. Under första världskriget var det familjens livlina, men under spanska sjukan 1918 tvingades hon stänga.",
+      "Karl dog 1935. Dottern Anna gifte sig med Hugo Björck och flyttade till Stockholm. Frida själv blev 101 år och dog i Getinge 1979, några månader efter sonen Gustav."
+    ],
+    personer: ["frida","karll","annaa","gustav","thea","johanl","mathilda"],
+    historia: [["Spanska sjukan","Spanska sjukan"],["Hungerkravallerna 1917","Hungerkravallerna 1917"],["Kvinnlig rösträtt i Sverige","Kvinnlig rösträtt i Sverige"],["Torpare","Torpare"],["Mejerier i Sverige","Mejeri"]]
+  },
+  {
+    id: "hugo-anna", titel: "Hugo och Anna i Stockholm", ar: "1930–1988", g: "get",
+    ingress: "Sonen till köpmannen och dottern till mejeristen.",
+    text: [
+      "Hugo Björck (1904–1987) och Anna Andersson från Getinge (1903–1988) gifte sig 1930 och bodde i Stockholm. De fick tre barn: Ann-Marie (1931), Åke (1934) och Lennart (1945). Ann-Marie fick barnen Gunilla, Eva och Lars.",
+      "Åke blev professor i numerisk analys vid Linköpings universitet. Lennarts dotter Karin Henry blev släktens forskare och har samlat mycket av det som finns på den här sajten.",
+      "Här saknas mycket – vet du något om Hugos yrke, var familjen bodde eller har du bilder? Tipsa gärna!"
+    ],
+    personer: ["hugo","annaa","annmarieb","ake","lennart","karinh"],
+    historia: [["Folkhemmet","Folkhemmet"],["Sverige under andra världskriget","Sverige under andra världskriget"]]
+  },
+  {
+    id: "oscar", titel: "Oscar Swahn – racerföraren", ar: "1914–1961", g: "sim", img: "oscar-swahn-jaguar-c-type-1953.jpg",
+    ingress: "Född i Argentina, uppvuxen i Stockholm och en av Sveriges främsta racerförare efter kriget. Åkes syssling.",
+    text: [
+      "Oscar Herbert Alberto Swahn föddes 1914 i Argentina. Mamma Ester Svahn var dotter till Stina från Simnatorp – syster till Anna Maria Jonsson. Oscar och Åke Björck var alltså sysslingar.",
+      "Släkten hade långa band till Amerika. Ester reste som 17-åring till sin far i Devils Lake, North Dakota, och 1910 vidare till Sydamerika där hon gifte sig med affärsmannen Albert Karlsson. Hennes bror Karl blev ”Don Carlos” på en estancia i Paraguay.",
+      "Efter kriget var Oscar en av de första i Skandinavien med en Cooper i den nya formel 3-klassen – 1948 vann han fyra lopp. Han körde sedan Jaguar XK120 och vann Skarpnäcksloppet 1953 med en Jaguar C-type inför omkring 40 000 åskådare.",
+      "Natten till den 3 juli 1961 kraschade han med sin nya Aston Martin DB4 mot ett träd vid Listonhill på Djurgården. Han åtalades, men KAK:s tekniker visade att kopplingskåpan hade brustit och åtalet lades ned. Bilen är i dag renoverad och rullar igen.",
+      "Oscar gifte sig 1941 i Adolf Fredriks kyrka med Gerd-Gunnel Sjöström. Det finns öppna frågor: när dog han, och vad gjorde företaget AB Licenssystem?"
+    ],
+    bilder: [["oscar-swahn-portratt.jpg","Oscar Swahn i racinghjälm, omkring 1948–49. Ur Karin Henrys släktforskning."],["oscar-swahn-cooper-500.jpg","Oscar i sin Cooper 500 (formel 3), omkring 1948–49."],["oscar-swahn-brollop-1941.jpg","Bröllopsannonsen i Svenska Dagbladet, 30 november 1941."]],
+    personer: ["oscar","ester","stina","doncarlos","ebba"],
+    lankar: [["500race.org – Oscar Swahn","https://www.500race.org/"],["Svenska tidningar (KB) – sök ”Oscar Swahn”","https://tidningar.kb.se/search?q=%22Oscar%20Swahn%22"]],
+    historia: [["Formel 3","Formel 3"],["Jaguar C-type","Jaguar C-Type"],["Aston Martin DB4","Aston Martin DB4"],["Skarpnäcksloppet","Skarpnäcks flygfält"],["Oscar Swahn (sportskytten – ej släkt)","Oscar Swahn"]]
+  },
+  {
+    id: "berglind", titel: "Från bergsman till brukets folk", ar: "1678–1949", g: "ber",
+    ingress: "Mors sida: sju generationer i Västmanland, från hyttan i Bergslagen till valsverket i Skultuna.",
+    text: [
+      "Äldst kända är bergsmannen Lars Anders Berg (1678–1749) vid Västerbyhytta. Sonen Hans Johan Berg var bergsman i Tunkarlsbo men flyttade 1780 till Dingtuna – det var dåliga tider i Bergslagen.",
+      "Hans söner blev bönder i Svedvi socken: Karl Johan, som tog namnet Bergmark och hade gård i Fastön, och Per Hansson Berg. Släkten delade sig i två grenar som möttes igen när Katarina Kristina Bergmark (1839–1928) gifte sig med Per Persson, som tog namnet Berglind.",
+      "Per Persson Berglind var befallningsman på Brottberga gård utanför Västerås och på äldre dagar brevbärare. Deras son Per Johan Berglind (1859–1949) arbetade i över fyrtio år vid Skultuna bruk – i valsverket och sedan som förman på verkstädernas förråd. Han var aktiv i missionsförsamlingen, sjukkassan och nykterhetsrörelsen.",
+      "När hustrun Tekla dog 1902 skötte systern ”faster Mina” hemmet i Skultuna i nästan femtio år. Två andra syskon, Anders Gustaf och Hannah, utvandrade till Amerika."
+    ],
+    bilder: [["per-johan-berglind-runa-1949.jpg","Tidningsrunan över Per Johan Berglind, 1949."],["tant-rosa-och-eva.jpg","”Tant Rosa och Eva” – fotografi ur Fädernet. Vilka är de? Tipsa gärna!"]],
+    personer: ["larsanders","hansjohan","karljohan","perhansson","katarina","perpersson","perjohan","mina"],
+    lankar: [["Skultuna Messingsbruk – historia","https://www.skultuna.com/"]],
+    historia: [["Bergslagen","Bergslagen"],["Bergsman","Bergsman"],["Skultuna messingsbruk","Skultuna Messingsbruk"],["Väckelserörelsen","Väckelserörelsen"],["Nykterhetsrörelsen","Nykterhetsrörelsen i Sverige"]]
+  },
+  {
+    id: "henrik", titel: "Morfar Henrik – radioman och rektor", ar: "1897–1977", g: "ber", img: "henrik-berglind.jpg",
+    ingress: "Mannen som samlade släkten på papper.",
+    text: [
+      "Johan Henrik Berglind (1897–1977) var son till Per Johan Berglind i Skultuna. Han var intendent vid Sveriges Radio 1933–1949, under radions stora genombrott, och sedan rektor vid Hedvig Eleonora skola i Stockholm 1949–1963.",
+      "Han var gift med Eva Matilda Kardell (f. 1900), lärarinna vid Stockholms folkskolor. De fick döttrarna Kerstin och Eva Birgitta. Kerstin gifte sig med veterinären Lars-Erik Kängström, son till missionären Petrus Kängström, och fick döttrarna Carin, Marianne och Monica. Eva Birgitta gifte sig med Åke Björck.",
+      "Redan 1914, som 17-åring, fick Henrik uppgifter om släkten från 1600-talet via Landsarkivet i Uppsala. 1970–71 sammanställde han allt i ”Fädernet” på uppdrag av släktingar i USA. Förteckningen är grunden för hela mors sida på den här sajten."
+    ],
+    bilder: [["henrik-berglind.jpg","Johan Henrik Berglind."],["eva-kardell.jpg","Eva Matilda Berglind, f. Kardell."]],
+    personer: ["henrik","evak","kerstin","evab","signe"],
+    historia: [["Sveriges Radio – historia","Radiotjänst"],["Hedvig Eleonora skola","Hedvig Eleonora församling"],["Folkskolan","Folkskola"]]
+  },
+  {
+    id: "kangstrom", titel: "Lars-Erik – veterinären med rötter i Kashgar", ar: "1897–idag", g: "ber",
+    ingress: "Mostern Kerstins man: son till en missionär i Centralasien och veterinär i över sextio år.",
+    text: [
+      "Lars-Erik Petrus Kängström föddes 1934. Hans far Petrus Kängström (1897–1973) var missionär i Östturkestan – i dag Xinjiang i västra Kina – med staden Kashgar som centrum. Svenska missionärer verkade där från 1890-talet fram till 1930-talet.",
+      "Lars-Erik valde djuren i stället. Han blev legitimerad veterinär och arbetade på Agria Djurförsäkring från 1963, senare som biträdande chefveterinär. Han har också arbetat kliniskt på bland annat Albano, Bagarmossens djursjukhus och Strömsholms regiondjursjukhus, med både smådjur och hästar.",
+      "Han vidareutbildade sig i ögonsjukdomar vid veterinärskolan i Cambridge. Därifrån kommer också hans kåseri ”En ovanlig djurägare” i Svensk Veterinärtidning 2018 – om när han undersökte ögonen på en häst på Sandringham, som tillhörde den brittiska kungafamiljen.",
+      "Lars-Erik gifte sig med Kerstin Margareta Berglind, Henrik Berglinds dotter. De har döttrarna Carin, Marianne och Monica. Enligt Fädernet bodde familjen i Malmö 1971."
+    ],
+    personer: ["larserik","petrus","kerstin","carin","marianne","monica"],
+    lankar: [["Svensk Veterinärtidning","https://www.svf.se/"]],
+    historia: [["Missionsförbundets mission i Östturkestan","Svenska missionen i Östturkestan"],["Kashgar","Kashgar"],["Östturkestan","Östturkestan"],["Strömsholm","Strömsholms slott"]]
+  },
+  {
+    id: "amerika", titel: "Berglindarna i Amerika", ar: "1900-talet", g: "us",
+    ingress: "Två syskon lämnade Oxelösund för Minneapolis och Chicago – och deras ättlingar bad om släktförteckningen.",
+    text: [
+      "Anders Gustaf Berglind (1862–1937) och hans syster Hannah Katarina (1875–1960) utvandrade från Oxelösund i början av 1900-talet. Anders Gustaf slog sig ner i Minneapolis, Hannah i Chicago.",
+      "Anders Gustafs son Gustaf Henry blev baptistpastor. Hans döttrar gifte in sig i familjerna Challberg och Kopperud. Hannahs döttrar gifte sig Berthel och Dahlin.",
+      "Det var Naomi Dahlin i Chicago och Elisabeth Challberg i Minneapolis som 1970 bad Henrik Berglind sammanställa släkten. Fädernet innehåller många fler namn på amerikanska ättlingar – de finns i originalet."
+    ],
+    personer: ["andersg","hannah","gustafh","elisabeth","elfrida","walborg","naomi","corinne"],
+    lankar: [["Utvandrarnas hus, Växjö","https://www.utvandrarnashus.se/"]],
+    historia: [["Svenskamerikaner","Svenskamerikaner"],["Emigrationen till Nordamerika","Emigrationen från Sverige till Nordamerika"],["Minneapolis","Minneapolis"]]
+  }
+];
+
+/* ---------- PLATSER (koordinaterna är ungefärliga) ---------- */
+const PLATSER = {
+  simnatorp: { n: "Simnatorp, Bäckseda", lat: 57.38, lng: 15.00, t: "Släktgården i Småland sedan 1700-talet", wp: "Bäckseda socken", q: "Simnatorp Bäckseda Vetlanda" },
+  vetlanda:  { n: "Vetlanda", lat: 57.428, lng: 15.078, t: "Staden närmast Simnatorp", wp: "Vetlanda" },
+  stensakra: { n: "Stensåkra", lat: 57.42, lng: 15.05, t: "Daniel Augusts och Hilda & Emils gård", wp: "Stensåkra", q: "Stensåkra Vetlanda" },
+  lonneberga: { n: "Lönneberga kyrka", lat: 57.546, lng: 15.700, t: "Karl Björcks kulturgrav", wp: "Lönneberga kyrka", q: "Lönneberga kyrka" },
+  getinge:   { n: "Getinge, Halland", lat: 56.822, lng: 12.735, t: "Fridas mejeri och tegelbruket där Karl Ludvig var maskinist", wp: "Getinge" },
+  hjello:    { n: "Södra Fågelås", lat: 58.21, lng: 14.15, t: "Frida föddes i byn Hjellö 1877", wp: "Södra Fågelås socken", q: "Fågelås Hjo" },
+  varsas:    { n: "Värsås", lat: 58.36, lng: 14.03, t: "Fridas föräldrars torp Hästhagen under Djurström", wp: "Värsås socken", q: "Värsås kyrka" },
+  stockholm: { n: "Stockholm", lat: 59.334, lng: 18.063, t: "Hugo och Anna, Henrik och Eva, Oscar Swahn", wp: "Stockholm" },
+  djurgarden: { n: "Listonhill, Djurgården", lat: 59.329, lng: 18.123, t: "Platsen för Oscar Swahns olycka 1961", wp: "Listonhill", q: "Listonhill Djurgården" },
+  skarpnack: { n: "Skarpnäck", lat: 59.27, lng: 18.13, t: "Oscar vann Skarpnäcksloppet 1953", wp: "Skarpnäcks flygfält", q: "Skarpnäck Stockholm" },
+  linkoping: { n: "Linköpings universitet", lat: 58.398, lng: 15.576, t: "Där Åke Björck var professor", wp: "Linköpings universitet" },
+  skultuna:  { n: "Skultuna bruk", lat: 59.716, lng: 16.425, t: "Per Johan Berglind arbetade här i över 40 år", wp: "Skultuna Messingsbruk", q: "Skultuna bruk" },
+  vasteras:  { n: "Västerås – Brottberga", lat: 59.61, lng: 16.55, t: "Per Persson Berglind var befallningsman på Brottberga gård", wp: "Västerås", q: "Brottberga Västerås" },
+  skerike:   { n: "Skerike kyrka", lat: 59.66, lng: 16.66, t: "Per Persson bodde i en stuga vid kyrkan", wp: "Skerike kyrka", q: "Skerike kyrka" },
+  svedvi:    { n: "Svedvi socken & Fastön", lat: 59.57, lng: 16.14, t: "Bergmarks gårdar under 1800-talet", wp: "Svedvi socken", q: "Svedvi kyrka" },
+  dingtuna:  { n: "Dingtuna", lat: 59.57, lng: 16.37, t: "Hans Johan Berg flyttade hit 1780", wp: "Dingtuna" },
+  lillharad: { n: "Lillhärad", lat: 59.70, lng: 16.36, t: "Signe Berglind var lärarinna här 1924–1943", wp: "Lillhärad" },
+  bergslagen: { n: "Bergslagen – Västerbyhytta", lat: 59.95, lng: 15.80, t: "Lars Anders Berg var bergsman här på 1600–1700-talet", wp: "Bergslagen", q: "Västerbyhyttan" },
+  oxelosund: { n: "Oxelösund", lat: 58.670, lng: 17.100, t: "Härifrån utvandrade Anders Gustaf och Hannah", wp: "Oxelösund" },
+  malmo:     { n: "Malmö", lat: 55.605, lng: 13.003, t: "Kerstin och Lars-Erik Kängström bodde här 1971", wp: "Malmö" },
+  kashgar:   { n: "Kashgar, Östturkestan", lat: 39.47, lng: 75.99, t: "Petrus Kängström var missionär här", wp: "Kashgar" },
+  helsingborg: { n: "Helsingborg", lat: 56.046, lng: 12.694, t: "Martin bor här", wp: "Helsingborg" },
+  minneapolis: { n: "Minneapolis, USA", lat: 44.978, lng: -93.265, t: "Anders Gustaf Berglinds familj", wp: "Minneapolis" },
+  chicago:   { n: "Chicago, USA", lat: 41.878, lng: -87.630, t: "Hannah Mellquists familj", wp: "Chicago" },
+  devilslake: { n: "Devils Lake, North Dakota", lat: 48.113, lng: -98.865, t: "Ester och Ebba Svahn hos sin far Gustaf 1902–1906", wp: "Devils Lake, North Dakota" },
+  argentina: { n: "Argentina", lat: -34.60, lng: -58.38, t: "Oscar Swahn föddes här 1914", wp: "Argentina" },
+  paraguay:  { n: "Paraguay", lat: -25.26, lng: -57.58, t: "”Don Carlos” Svahns estancia Samaklay", wp: "Paraguay" }
+};
+
+/* ---------- TIDSLINJE: släkt + historia ---------- */
+const TIDSLINJE = [
+  [1678, "Lars Anders Berg föds – äldsta kända ana på mors sida", "larsanders"],
+  [1743, "Samuel Gudmundsson föds – Simnatorpssläktens stamfar", "samuelg"],
+  [1780, "Hans Johan Berg flyttar från Bergslagen till Dingtuna", "hansjohan"],
+  [1809, "Sverige förlorar Finland", null, "Finska kriget"],
+  [1832, "Tvillingarna Jonas Petter och Daniel August föds i Simnatorp", "jonasp"],
+  [1842, "Folkskolestadgan – allmän skolplikt införs", null, "Folkskolestadgan"],
+  [1859, "Per Johan Berglind föds i Skultuna", "perjohan"],
+  [1867, "Nödåren börjar – massemigrationen till Amerika tar fart", null, "Nödåren 1867–1869"],
+  [1874, "Anna Maria Jonsson föds i Simnatorp", "annamj"],
+  [1877, "Frida föds i Hjellö, Södra Fågelås", "frida"],
+  [1896, "Anna Maria Jonsson gifter sig med köpmannen Karl Björck", "karlb"],
+  [1897, "Henrik Berglind föds", "henrik"],
+  [1900, "Frida gifter sig med Karl Ludvig Andersson i Getinge", "frida"],
+  [1904, "Hugo Björck föds", "hugo"],
+  [1914, "Oscar Swahn föds i Argentina", "oscar"],
+  [1914, "Första världskriget bryter ut", null, "Första världskriget"],
+  [1917, "Hungerkravaller i Sverige", null, "Hungerkravallerna 1917"],
+  [1918, "Spanska sjukan – Frida tvingas stänga mejeriet", "frida", "Spanska sjukan"],
+  [1921, "Kvinnor röstar för första gången i riksdagsval", null, "Kvinnlig rösträtt i Sverige"],
+  [1925, "Radiotjänst börjar sända", null, "Radiotjänst"],
+  [1930, "Hugo Björck gifter sig med Anna från Getinge", "hugo"],
+  [1933, "Henrik Berglind blir intendent vid Sveriges Radio", "henrik"],
+  [1934, "Åke Björck föds", "ake"],
+  [1936, "Filip Jonsson köper Simnatorp", "filip"],
+  [1937, "Eva Birgitta Berglind föds", "evab"],
+  [1939, "Andra världskriget bryter ut", null, "Sverige under andra världskriget"],
+  [1949, "Per Johan Berglind dör i Skultuna, 89 år gammal", "perjohan"],
+  [1953, "Oscar Swahn vinner Skarpnäcksloppet med Jaguar C-type", "oscar"],
+  [1961, "Oscar Swahns krasch på Djurgården", "oscar"],
+  [1963, "Lars-Erik Kängström börjar som veterinär på Agria", "larserik"],
+  [1964, "Martin Björck föds", "martin"],
+  [1966, "Maria Björck föds", "maria"],
+  [1969, "Månlandningen", null, "Apollo 11"],
+  [1971, "Henrik Berglind renskriver släktförteckningen ”Fädernet”", "henrik"],
+  [1979, "Frida dör i Getinge, 101 år gammal", "frida"],
+  [2014, "Karin Henry ger ut ”Syskonen Jonsson från Simnatorp”", "karinh"],
+  [2026, "Den här släktsajten skapas", "martin"]
+];
+
+/* ---------- KÄLLOR ---------- */
+const KALLOR = [
+  "Henrik Berglind: Fädernet – en släktförteckning, Stockholm 1971 (maskinskriven, med handskrivna tillägg).",
+  "Annalisa Sjöberg: Simnatorpssläkten (släktkrönika).",
+  "Karin Henry: Syskonen Jonsson från Simnatorp och deras ättlingar, 2014.",
+  "Fridas liv och historiska händelser (familjens sammanställning).",
+  "Martin Björck: Oscar C:son Swahn – artikel, november 2026. Bygger bl.a. på KAK Magasin nr 3/2020, 500race.org och Svensk Motortidning 1962.",
+  "Martin Björck: Simnatorpssläkten – stort släktträd, november 2026.",
+  "Biografi över Lars-Erik Kängström (familjens sammanställning, 2025)."
+];
+
+const ATT_KONTROLLERA = [
+  ["Åke Björcks födelseår", "1934 i Simnatorpsträdet, 6/12 1935 i Fädernet."],
+  ["Petrus Kängström och ”Åter till Kashgar”", "Biografin säger att han skildras i litteratur med den titeln – behöver kontrolleras."],
+  ["Kerstin Margaretas födelseår", "Bara 30/12 står i Fädernet."],
+  ["Per Johan Berglinds födelsedag", "5/12 1859 i Fädernet, 15 december i tidningsrunan."],
+  ["Per Persson Berglinds far", "Troligen Per Hansson Berg – står inte uttryckligen."],
+  ["Namnbytet till Berglind", "1837 eller 1857 – troligen 1857."],
+  ["Jonas Petters barns mor", "Lena Katarina Carlsdotter, enligt barnens födelseår (1858–1874)."],
+  ["Gotte Björcks födelseår", "1893 – före föräldrarnas giftermål 1896?"],
+  ["Oscar Swahns dödsår", "Okänt. Sök i Sveriges dödbok."],
+  ["”Tant Rosa och Eva”", "Vilka är de på fotot?"],
+  ["Släkten Boberg", "Finns i Fädernet men kopplingen till Berglind saknas (generation XIV)."]
+];
+
+const HISTORISKA_LANKAR = [
+  ["Riksarkivet – sök i arkiven", "https://sok.riksarkivet.se/"],
+  ["Svenska dagstidningar (KB)", "https://tidningar.kb.se/"],
+  ["ArkivDigital – kyrkböcker", "https://www.arkivdigital.se/"],
+  ["Svenska gravar", "https://www.svenskagravar.se/"],
+  ["Rötter – Sveriges släktforskarförbund", "https://www.rotter.se/"],
+  ["Utvandrarnas hus", "https://www.utvandrarnashus.se/"]
+];

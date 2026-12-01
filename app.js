@@ -1,0 +1,467 @@
+/* Släkten Björck · Berglind – sajtens logik. Innehållet finns i data.js. */
+(function () {
+  "use strict";
+
+  const P = PERSONER;
+  const app = document.getElementById("app");
+  const HUVUD = CONFIG.huvudperson;
+
+  /* ---------- Hjälpfunktioner ---------- */
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const wp = term => "https://sv.wikipedia.org/w/index.php?search=" + encodeURIComponent(term) + "&go=G%C3%A5";
+  const gmaps = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+  const osm = (lat, lng) => `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=12/${lat}/${lng}`;
+  const ext = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)} ↗</a>`;
+
+  function yrs(p) {
+    if (!p) return "";
+    if (p.liv) return p.b ? "f. " + p.b : "";
+    if (p.b && p.d) return p.b + "–" + p.d;
+    if (p.b) return "f. " + p.b;
+    if (p.d) return "d. " + p.d;
+    return "";
+  }
+
+  // Barn och makar räknas fram ur föräldra- och make-fälten
+  const BARN = {};
+  const MAKAR = {};
+  Object.keys(P).forEach(id => {
+    (P[id].p || []).forEach(f => { (BARN[f] = BARN[f] || []).push(id); });
+    (P[id].sp || []).forEach(s => {
+      (MAKAR[id] = MAKAR[id] || new Set()).add(s);
+      (MAKAR[s] = MAKAR[s] || new Set()).add(id);
+    });
+  });
+  const barn = id => (BARN[id] || []).slice().sort((a, b) => (parseInt(P[a].b) || 9999) - (parseInt(P[b].b) || 9999));
+  const makar = id => Array.from(MAKAR[id] || []).filter(s => P[s]);
+  const syskon = id => {
+    const f = P[id].p || [];
+    const s = new Set();
+    f.forEach(x => barn(x).forEach(c => c !== id && s.add(c)));
+    return Array.from(s);
+  };
+
+  // Martins raka linje (alla anor)
+  const ANOR = new Set();
+  (function walk(id) { if (!P[id] || ANOR.has(id)) return; ANOR.add(id); (P[id].p || []).forEach(walk); })(HUVUD);
+
+  const farg = g => (GRENAR[g] || {}).farg || "#888";
+  function plink(id, extra) {
+    const p = P[id];
+    if (!p) return esc(id);
+    return `<a class="plank" href="#/person/${id}" style="--g:${farg(p.g)}">${esc(p.n)}${extra !== false && yrs(p) ? ` <span class="ar">${yrs(p)}</span>` : ""}</a>`;
+  }
+  function pcard(id, cls) {
+    const p = P[id];
+    if (!p) return `<div class="pkort tom">okänd</div>`;
+    return `<a class="pkort ${cls || ""} ${ANOR.has(id) ? "ana" : ""}" href="#/person/${id}" style="--g:${farg(p.g)}">
+      <span class="pnamn">${esc(p.n)}</span><span class="ar">${yrs(p)}</span></a>`;
+  }
+
+  /* ---------- Släktskap till huvudpersonen ---------- */
+  function uppat(start) {
+    const dist = new Map([[start, { g: 0, väg: [] }]]);
+    const kö = [start];
+    while (kö.length) {
+      const id = kö.shift();
+      const d = dist.get(id);
+      (P[id] && P[id].p || []).forEach((f, i) => {
+        if (!dist.has(f)) { dist.set(f, { g: d.g + 1, väg: d.väg.concat(i === 0 ? "far" : "mor") }); kö.push(f); }
+      });
+    }
+    return dist;
+  }
+  function anord(väg) {
+    const delar = [];
+    for (let i = 0; i < väg.length; i += 2) delar.push(väg.slice(i, i + 2).join(""));
+    return delar.join("s ");
+  }
+  function term(n) { return ["", "syskon", "kusin", "syssling", "brylling", "pyssling"][n] || (n - 1) + "-männing"; }
+  function nedat(n) { return n === 1 ? "barn" : n === 2 ? "barnbarn" : n === 3 ? "barnbarnsbarn" : "ättling i " + n + ":e led"; }
+
+  function blodsband(id) {
+    if (id === HUVUD) return { text: "huvudperson" };
+    const a = uppat(HUVUD), b = uppat(id);
+    let bäst = null;
+    a.forEach((da, anc) => {
+      if (b.has(anc)) {
+        const db = b.get(anc);
+        if (!bäst || da.g + db.g < bäst.ga + bäst.gb) bäst = { anc, ga: da.g, gb: db.g, väg: da.väg };
+      }
+    });
+    if (!bäst) return null;
+    const { ga, gb, väg, anc } = bäst;
+    let text;
+    if (gb === 0) text = anord(väg);
+    else if (ga === 0) text = nedat(gb);
+    else {
+      text = term(Math.min(ga, gb));
+      if (ga > gb) text = anord(väg.slice(0, ga - gb)) + "s " + text;
+      if (gb > ga) text = text + "s " + nedat(gb - ga);
+    }
+    return { text, anc };
+  }
+  function slaktskap(id) {
+    const r = blodsband(id);
+    const namn = P[HUVUD].n.split(" ")[0];
+    if (r && r.text === "huvudperson") return `Det här är ${esc(P[HUVUD].n)}, som sammanställt sajten.`;
+    if (r) return `<strong>${esc(namn)}s ${esc(r.text)}</strong>${r.anc !== id ? ` · gemensam ana: ${plink(r.anc, false)}` : ""}`;
+    for (const s of makar(id)) {
+      const rs = blodsband(s);
+      if (rs) return `Ingift – gift med ${plink(s, false)} (${esc(namn)}s ${esc(rs.text === "huvudperson" ? "själv" : rs.text)})`;
+    }
+    return "Ingen känd släktskap ännu – vet du hur? Tipsa!";
+  }
+
+  /* ---------- Tips-länkar ---------- */
+  function tipsUrl(amne, text) {
+    const body = (text || "") + "\n\nSkriv ditt tips här:\n\n\nDitt namn och hur du är släkt:\n";
+    return {
+      mail: `mailto:${CONFIG.kontaktEpost}?subject=${encodeURIComponent("Släktsajten: " + amne)}&body=${encodeURIComponent(body)}`,
+      gh: `https://github.com/${CONFIG.githubRepo}/issues/new?title=${encodeURIComponent(amne)}&labels=tips&body=${encodeURIComponent(body)}`
+    };
+  }
+  function tipsRuta(amne) {
+    const u = tipsUrl(amne, "Gäller: " + amne);
+    return `<div class="tipsruta"><span>Vet du mer, eller har du bilder?</span>
+      <a class="knapp" href="${u.mail}">✉ Tipsa via e-post</a>
+      <a class="knapp sek" href="${u.gh}" target="_blank" rel="noopener">Tipsa via GitHub</a></div>`;
+  }
+
+  /* ---------- Sidor ---------- */
+  function startsida() {
+    const grenar = Object.keys(GRENAR).map(g => `
+      <a class="gren" href="#/trad/${g}" style="--g:${GRENAR[g].farg}">
+        <span class="gren-namn">${esc(GRENAR[g].namn)}</span>
+        <span>${esc(GRENAR[g].text)}</span></a>`).join("");
+    const ber = BERATTELSER.slice(0, 4).map(berKort).join("");
+    return `
+      <section class="hero">
+        <p class="overrubrik">Sparat för framtida generationer</p>
+        <h1>${esc(CONFIG.titel)}</h1>
+        <p class="ingress">${esc(CONFIG.undertitel)}. Från bergsmannen Lars Anders Berg, född 1678, och bonden Samuel Gudmundsson på Simnatorp till Martin och Maria Björck.</p>
+        <div class="hero-knappar">
+          <a class="knapp" href="#/trad">Utforska släktträdet</a>
+          <a class="knapp sek" href="#/berattelser">Läs berättelserna</a>
+        </div>
+      </section>
+
+      <section>
+        <h2>Martins anor i fem led</h2>
+        <p class="hjalp">Klicka på ett namn för att läsa mer. Färgen visar grenen. Dra sidledes på mobilen.</p>
+        ${anortavla(HUVUD, 4)}
+      </section>
+
+      <section>
+        <h2>Släktens grenar</h2>
+        <div class="grenar">${grenar}</div>
+      </section>
+
+      <section>
+        <h2>Berättelser</h2>
+        <div class="kortrad">${ber}</div>
+        <p><a href="#/berattelser">Alla berättelser →</a></p>
+      </section>
+
+      <section class="bidra-band">
+        <h2>Hjälp till att bevara släktens historia</h2>
+        <p>Har du gamla fotografier, brev, minnen eller rättelser? Allt är värdefullt – även små detaljer som vem som står på en bild.</p>
+        <a class="knapp" href="#/bidra">Så bidrar du</a>
+      </section>`;
+  }
+
+  function anortavla(id, led) {
+    let kol = [[id]];
+    for (let i = 0; i < led; i++) {
+      kol.push(kol[i].flatMap(x => { const f = (x && P[x] && P[x].p) || []; return [f[0] || null, f[1] || null]; }));
+    }
+    const rubrik = ["", "Föräldrar", "Far- och morföräldrar", "Farfars & morfars föräldrar", "Femte ledet"];
+    return `<div class="anortavla">${kol.map((c, i) => `
+      <div class="ankol"><div class="ankol-rubrik">${rubrik[i] || ""}</div>
+        ${c.map(x => x ? pcard(x) : `<div class="pkort tom">okänd</div>`).join("")}</div>`).join("")}</div>`;
+  }
+
+  function tradsida(gren) {
+    const rotter = { sim: ["samuelg"], get: ["johanl"], ber: ["larsanders"], us: ["andersg", "hannah"] };
+    const g = rotter[gren] ? gren : "sim";
+    const flikar = Object.keys(GRENAR).map(k => `<a class="flik ${k === g ? "aktiv" : ""}" href="#/trad/${k}" style="--g:${GRENAR[k].farg}">${esc(GRENAR[k].namn)}</a>`).join("");
+    const extra = g === "sim" ? `<p class="hjalp">Köpmannen Karl Björck kommer in i Simnatorpssläkten genom Anna Maria Jonsson. <a href="#/person/karlb">Se Karl Björck →</a></p>` : "";
+    return `
+      <h1>Släktträd</h1>
+      <div class="flikar">${flikar}</div>
+      <p class="ingress">${esc(GRENAR[g].text)}.</p>
+      ${extra}
+      <p class="hjalp">Guldmarkerade namn är Martins raka linje. Tryck på ▸ för att fälla ihop eller ut en gren.</p>
+      <div class="trad">${rotter[g].map(r => `<ul>${nod(r, 0)}</ul>`).join("")}</div>
+      ${g === "sim" ? `<p><a href="bilder/simnatorpsslakten-stort-slakttrad.jpg" target="_blank">Öppna det stora släktträdet över Simnatorpssläkten som bild ↗</a></p>` : ""}`;
+  }
+
+  function nod(id, djup, sett) {
+    sett = sett || new Set();
+    if (sett.has(id)) return "";
+    sett.add(id);
+    const p = P[id];
+    const b = barn(id).filter(c => !sett.has(c));
+    const make = [...makar(id).map(s => P[s].n), p.spx].filter(Boolean).join(" · ");
+    const visadeRedan = barn(id).length > 0 && b.length === 0;
+    const rad = `<span class="nod ${ANOR.has(id) ? "ana" : ""}" style="--g:${farg(p.g)}"><a href="#/person/${id}">${esc(p.n)}</a> <span class="ar">${yrs(p)}</span>${make ? `<span class="make">∞ ${esc(make)}</span>` : ""}${p.kids ? `<span class="make">Barn: ${esc(p.kids)}</span>` : ""}${visadeRedan ? `<span class="make">Barnen visas under maken/makan ovan</span>` : ""}</span>`;
+    if (!b.length) return `<li>${rad}</li>`;
+    const öppen = djup < 2 || b.some(c => ANOR.has(c));
+    return `<li><details ${öppen ? "open" : ""}><summary>${rad}</summary><ul>${b.map(c => nod(c, djup + 1, sett)).join("")}</ul></details></li>`;
+  }
+
+  function personsida(id) {
+    const p = P[id];
+    if (!p) return `<h1>Personen hittades inte</h1><p><a href="#/sok">Sök i släkten</a></p>`;
+    const f = p.p || [];
+    const m = makar(id);
+    const b = barn(id);
+    const s = syskon(id);
+    const ber = BERATTELSER.filter(x => (p.st || []).includes(x.id) || x.personer.includes(id));
+    const pl = (p.pl || []).filter(k => PLATSER[k]);
+    const mini = `
+      <div class="familj">
+        <div class="frad">${f.length ? f.map(x => pcard(x)).join("") : `<div class="pkort tom">föräldrar okända</div>`}</div>
+        <div class="fpil">│</div>
+        <div class="frad mitten">${pcard(id, "jag")}${m.map(x => `<span class="gift">∞</span>${pcard(x)}`).join("")}${p.spx ? `<span class="gift">∞</span><div class="pkort text">${esc(p.spx)}</div>` : ""}</div>
+        ${b.length || p.kids ? `<div class="fpil">│</div><div class="frad">${b.map(x => pcard(x)).join("")}${p.kids ? `<div class="pkort text">${esc(p.kids)}</div>` : ""}</div>` : ""}
+      </div>`;
+    return `
+      <article class="person" style="--g:${farg(p.g)}">
+        <div class="person-huvud">
+          ${p.img ? `<img class="portratt" src="bilder/${esc(p.img)}" alt="${esc(p.n)}">` : ""}
+          <div>
+            <a class="chip" href="#/trad/${p.g}" style="--g:${farg(p.g)}">${esc((GRENAR[p.g] || {}).namn || "")}</a>
+            <h1>${esc(p.n)}</h1>
+            <p class="ar stor">${yrs(p)}</p>
+            ${p.t ? `<p class="ingress">${esc(p.t)}</p>` : ""}
+            <p class="relation">${slaktskap(id)}</p>
+          </div>
+        </div>
+        <h2>Familjen</h2>
+        ${mini}
+        ${s.length ? `<h3>Syskon</h3><p class="lankrad">${s.map(x => plink(x)).join("")}</p>` : ""}
+        ${ber.length ? `<h2>Berättelser</h2><div class="kortrad">${ber.map(berKort).join("")}</div>` : ""}
+        ${pl.length ? `<h2>Platser</h2><ul class="platslista">${pl.map(platsRad).join("")}</ul>` : ""}
+        ${p.liv ? `<p class="hjalp">Levande person – av hänsyn visas bara namn och födelseår.</p>` : ""}
+        ${tipsRuta(p.n + (yrs(p) ? " (" + yrs(p) + ")" : ""))}
+      </article>`;
+  }
+
+  function platsRad(k) {
+    const x = PLATSER[k];
+    return `<li><a href="#/platser/${k}"><strong>${esc(x.n)}</strong></a> – ${esc(x.t)}<br>
+      <span class="smalankar">${ext(gmaps(x.q || x.n), "Google Maps")} ${ext(osm(x.lat, x.lng), "OpenStreetMap")} ${ext(wp(x.wp || x.n), "Wikipedia")}</span></li>`;
+  }
+
+  function berKort(b) {
+    return `<a class="bkort" href="#/berattelse/${b.id}" style="--g:${farg(b.g)}">
+      ${b.img ? `<img src="bilder/${esc(b.img)}" alt="" loading="lazy">` : `<div class="bkort-tom">${esc(b.titel.charAt(0))}</div>`}
+      <span class="bkort-ar">${esc(b.ar)}</span>
+      <span class="bkort-titel">${esc(b.titel)}</span>
+      <span class="bkort-text">${esc(b.ingress)}</span></a>`;
+  }
+
+  function berattelserLista() {
+    return `<h1>Berättelser</h1><p class="ingress">Släktens historia, gren för gren.</p><div class="kortrad">${BERATTELSER.map(berKort).join("")}</div>`;
+  }
+
+  function berattelse(id) {
+    const b = BERATTELSER.find(x => x.id === id);
+    if (!b) return `<h1>Berättelsen hittades inte</h1>`;
+    const i = BERATTELSER.indexOf(b);
+    const platser = new Set();
+    b.personer.forEach(pid => (P[pid] && P[pid].pl || []).forEach(k => platser.add(k)));
+    const forra = BERATTELSER[i - 1], nasta = BERATTELSER[i + 1];
+    return `
+      <article class="berattelse" style="--g:${farg(b.g)}">
+        <a class="chip" href="#/berattelser" style="--g:${farg(b.g)}">${esc(b.ar)}</a>
+        <h1>${esc(b.titel)}</h1>
+        <p class="ingress">${esc(b.ingress)}</p>
+        ${b.img ? `<figure><img src="bilder/${esc(b.img)}" alt=""></figure>` : ""}
+        ${b.text.map(t => `<p>${esc(t)}</p>`).join("")}
+        ${(b.bilder || []).length ? `<div class="galleri">${b.bilder.map(([f, c]) => `<figure><a href="bilder/${esc(f)}" target="_blank"><img src="bilder/${esc(f)}" alt="${esc(c)}" loading="lazy"></a><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>` : ""}
+        <h2>Personer</h2>
+        <p class="lankrad">${b.personer.map(x => plink(x)).join("")}</p>
+        ${platser.size ? `<h2>Platser</h2><ul class="platslista">${Array.from(platser).filter(k => PLATSER[k]).map(platsRad).join("")}</ul>` : ""}
+        ${(b.historia || []).length ? `<h2>Historisk bakgrund</h2><ul class="historia">${b.historia.map(([t, w]) => `<li>${ext(wp(w), t)}</li>`).join("")}</ul>` : ""}
+        ${(b.lankar || []).length ? `<h2>Läs mer</h2><ul class="historia">${b.lankar.map(([t, u]) => `<li>${ext(u, t)}</li>`).join("")}</ul>` : ""}
+        ${tipsRuta("Berättelsen: " + b.titel)}
+        <nav class="blad">${forra ? `<a href="#/berattelse/${forra.id}">← ${esc(forra.titel)}</a>` : "<span></span>"}${nasta ? `<a href="#/berattelse/${nasta.id}">${esc(nasta.titel)} →</a>` : ""}</nav>
+      </article>`;
+  }
+
+  function platssida(vald) {
+    const personerPa = k => Object.keys(P).filter(id => (P[id].pl || []).includes(k));
+    const kort = Object.keys(PLATSER).map(k => {
+      const x = PLATSER[k];
+      const pp = personerPa(k);
+      return `<div class="plats ${k === vald ? "vald" : ""}" id="plats-${k}">
+        <h3>${esc(x.n)}</h3><p>${esc(x.t)}</p>
+        <p class="smalankar">${ext(gmaps(x.q || x.n), "Google Maps")} ${ext(osm(x.lat, x.lng), "OpenStreetMap")} ${ext(wp(x.wp || x.n), "Wikipedia")}</p>
+        ${pp.length ? `<p class="lankrad">${pp.map(id => plink(id, false)).join("")}</p>` : ""}</div>`;
+    }).join("");
+    return `<h1>Platser</h1>
+      <p class="ingress">Från Småland och Västmanland till Minneapolis och Paraguay. Markeringarna på kartan är ungefärliga – klicka för mer.</p>
+      <div id="karta"></div>
+      <div class="platser">${kort}</div>`;
+  }
+
+  function startaKarta(vald) {
+    const el = document.getElementById("karta");
+    if (!el || typeof L === "undefined") { if (el) el.innerHTML = "<p class='hjalp'>Kartan kunde inte laddas. Använd länkarna nedan.</p>"; return; }
+    const karta = L.map(el, { scrollWheelZoom: false });
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "© OpenStreetMap" }).addTo(karta);
+    const sverige = [];
+    Object.keys(PLATSER).forEach(k => {
+      const x = PLATSER[k];
+      const m = L.circleMarker([x.lat, x.lng], { radius: 8, color: "#7a4e1d", fillColor: "#d9a441", fillOpacity: .9, weight: 2 }).addTo(karta);
+      m.bindPopup(`<strong>${esc(x.n)}</strong><br>${esc(x.t)}<br><a href="#/platser/${k}">Mer om platsen</a>`);
+      if (x.lat > 54 && x.lat < 61 && x.lng > 10 && x.lng < 20) sverige.push([x.lat, x.lng]);
+      if (k === vald) setTimeout(() => { karta.setView([x.lat, x.lng], 9); m.openPopup(); }, 50);
+    });
+    if (!vald) karta.fitBounds(sverige, { padding: [20, 20] });
+  }
+
+  function tidslinje() {
+    const rader = TIDSLINJE.slice().sort((a, b) => a[0] - b[0]).map(([ar, text, pid, wiki]) => {
+      const slakt = !!pid;
+      const g = pid && P[pid] ? farg(P[pid].g) : "#999";
+      return `<li class="${slakt ? "slakt" : "hist"}" style="--g:${g}">
+        <span class="tl-ar">${ar}</span>
+        <span class="tl-text">${slakt ? `<a href="#/person/${pid}">${esc(text)}</a>` : esc(text)}${wiki ? ` ${ext(wp(wiki), "Wikipedia")}` : ""}</span></li>`;
+    }).join("");
+    return `<h1>Tidslinje</h1>
+      <p class="ingress">Släktens händelser bredvid Sveriges och världens historia.</p>
+      <p class="hjalp"><span class="prick slakt"></span> Släkten &nbsp; <span class="prick hist"></span> Historia</p>
+      <ol class="tidslinje">${rader}</ol>`;
+  }
+
+  function bildsida() {
+    const bilder = [];
+    Object.keys(P).forEach(id => P[id].img && bilder.push([P[id].img, P[id].n, "#/person/" + id]));
+    BERATTELSER.forEach(b => (b.bilder || []).forEach(([f, c]) => bilder.push([f, c, "#/berattelse/" + b.id])));
+    bilder.push(["simnatorpsslakten-stort-slakttrad.jpg", "Simnatorpssläkten – stort släktträd", "#/trad/sim"]);
+    const unika = []; const sett = new Set();
+    bilder.forEach(b => { if (!sett.has(b[0])) { sett.add(b[0]); unika.push(b); } });
+    return `<h1>Bilder</h1>
+      <p class="ingress">Fotografier och dokument ur släktens gömmor.</p>
+      <div class="galleri stort">${unika.map(([f, c, l]) => `<figure><a href="bilder/${esc(f)}" target="_blank"><img src="bilder/${esc(f)}" alt="${esc(c)}" loading="lazy"></a><figcaption><a href="${l}">${esc(c)}</a></figcaption></figure>`).join("")}</div>
+      <div class="bidra-band"><h2>Har du fler bilder?</h2><p>Skanna eller fotografera dem och skicka in – skriv gärna vilka som är med, var och när bilden togs.</p><a class="knapp" href="#/bidra">Skicka bilder</a></div>`;
+  }
+
+  function soksida() {
+    return `<h1>Sök i släkten</h1>
+      <input id="sok" class="sokfalt" type="search" placeholder="Skriv ett namn, t.ex. Frida eller Berglind" autofocus>
+      <p class="hjalp" id="antal"></p>
+      <div id="traffar" class="lankrad"></div>`;
+  }
+  function startaSok() {
+    const f = document.getElementById("sok"), ut = document.getElementById("traffar"), antal = document.getElementById("antal");
+    const alla = Object.keys(P).sort((a, b) => P[a].n.localeCompare(P[b].n, "sv"));
+    const kor = () => {
+      const q = f.value.trim().toLowerCase();
+      const t = alla.filter(id => !q || (P[id].n + " " + (P[id].t || "") + " " + (P[id].spx || "")).toLowerCase().includes(q));
+      antal.textContent = t.length + " personer";
+      ut.innerHTML = t.map(id => plink(id)).join("");
+    };
+    f.addEventListener("input", kor);
+    kor();
+  }
+
+  function bidrasida() {
+    const u = tipsUrl("Allmänt tips", "");
+    return `<h1>Bidra till släktens historia</h1>
+      <p class="ingress">Sajten blir bättre för varje minne, bild och rättelse. Du behöver inte kunna något om datorer.</p>
+
+      <div class="steg">
+        <div><span class="nr">1</span><h3>Skriv ditt tips</h3><p>Fyll i rutorna nedan och tryck på knappen. Ditt e-postprogram öppnas med texten ifylld.</p></div>
+        <div><span class="nr">2</span><h3>Bifoga bilder</h3><p>Lägg till bilderna i mejlet${CONFIG.bildmapp ? `, eller ladda upp dem i ${ext(CONFIG.bildmapp, "den delade bildmappen")}` : ""}. Skriv vilka som är med och ungefär när bilden togs.</p></div>
+        <div><span class="nr">3</span><h3>Vi lägger in det</h3><p>Martin går igenom tipsen och lägger in dem på sajten.</p></div>
+      </div>
+
+      <form id="tipsform" class="tipsform">
+        <label>Ditt namn<input name="namn" required></label>
+        <label>Hur är du släkt? (valfritt)<input name="slakt"></label>
+        <label>Vem eller vad gäller det?<input name="om" placeholder="t.ex. Frida i Getinge, eller ett fotografi"></label>
+        <label>Ditt tips, minne eller rättelse<textarea name="text" rows="6" required></textarea></label>
+        <div class="knapprad">
+          <button class="knapp" type="submit" name="via" value="mail">✉ Skicka via e-post</button>
+          <button class="knapp sek" type="submit" name="via" value="gh">Skicka via GitHub</button>
+        </div>
+        <p class="hjalp">GitHub kräver ett gratis konto. E-post fungerar för alla.</p>
+      </form>
+
+      <h2>Andra sätt</h2>
+      <ul>
+        <li><a href="${u.mail}">Skicka ett vanligt mejl</a> till ${esc(CONFIG.kontaktEpost)}</li>
+        <li>${ext(`https://github.com/${CONFIG.githubRepo}/issues`, "Se alla tips och frågor på GitHub")}</li>
+        <li>Varje person och berättelse har en egen tipsknapp längst ner.</li>
+      </ul>
+
+      <h2>Vad vi söker särskilt</h2>
+      <ul>${ATT_KONTROLLERA.slice(0, 6).map(([a, b]) => `<li><strong>${esc(a)}:</strong> ${esc(b)}</li>`).join("")}</ul>
+      <p><a href="#/kallor">Hela listan över öppna frågor →</a></p>`;
+  }
+  function startaBidra() {
+    const form = document.getElementById("tipsform");
+    if (!form) return;
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const d = new FormData(form);
+      const via = e.submitter ? e.submitter.value : "mail";
+      const amne = "Tips: " + (d.get("om") || "allmänt");
+      const text = `Från: ${d.get("namn")}\nSläktskap: ${d.get("slakt") || "-"}\nGäller: ${d.get("om") || "-"}\n\n${d.get("text")}\n\n(Bifoga gärna bilder.)`;
+      const url = via === "gh"
+        ? `https://github.com/${CONFIG.githubRepo}/issues/new?labels=tips&title=${encodeURIComponent(amne)}&body=${encodeURIComponent(text)}`
+        : `mailto:${CONFIG.kontaktEpost}?subject=${encodeURIComponent("Släktsajten – " + amne)}&body=${encodeURIComponent(text)}`;
+      if (via === "gh") window.open(url, "_blank", "noopener"); else window.location.href = url;
+    });
+  }
+
+  function kallsida() {
+    return `<h1>Källor &amp; att kontrollera</h1>
+      <h2>Källor</h2><ul>${KALLOR.map(k => `<li>${esc(k)}</li>`).join("")}</ul>
+      <h2>Att kontrollera</h2>
+      <p class="hjalp">Uppgifter som är otydliga, motsäger varandra eller bygger på tolkning.</p>
+      <table class="tabell"><thead><tr><th>Gäller</th><th>Vad det handlar om</th></tr></thead>
+      <tbody>${ATT_KONTROLLERA.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</tbody></table>
+      <h2>Forska vidare</h2><ul class="historia">${HISTORISKA_LANKAR.map(([t, u]) => `<li>${ext(u, t)}</li>`).join("")}</ul>
+      <h2>Om levande personer</h2>
+      <p>För levande personer visas bara namn och födelseår. Vill du att något om dig ändras eller tas bort? <a href="mailto:${esc(CONFIG.kontaktEpost)}">Hör av dig</a>.</p>`;
+  }
+
+  /* ---------- Router ---------- */
+  function visa() {
+    const h = (location.hash || "#/").slice(2).split("/");
+    const [sida, arg] = [h[0] || "", decodeURIComponent(h[1] || "")];
+    let html, efter;
+    switch (sida) {
+      case "trad": html = tradsida(arg); break;
+      case "person": html = personsida(arg); break;
+      case "berattelser": html = berattelserLista(); break;
+      case "berattelse": html = berattelse(arg); break;
+      case "platser": html = platssida(arg); efter = () => startaKarta(arg); break;
+      case "tidslinje": html = tidslinje(); break;
+      case "bilder": html = bildsida(); break;
+      case "sok": html = soksida(); efter = startaSok; break;
+      case "bidra": html = bidrasida(); efter = startaBidra; break;
+      case "kallor": html = kallsida(); break;
+      default: html = startsida();
+    }
+    app.innerHTML = html;
+    document.querySelectorAll("#meny a").forEach(a => a.classList.toggle("aktiv", a.getAttribute("href") === "#/" + sida));
+    document.getElementById("meny").classList.remove("oppen");
+    window.scrollTo(0, 0);
+    const titel = app.querySelector("h1");
+    document.title = (titel && sida ? titel.textContent + " – " : "") + CONFIG.titel;
+    if (efter) efter();
+  }
+
+  document.getElementById("sajt-titel").textContent = CONFIG.titel;
+  document.getElementById("sajt-under").textContent = CONFIG.undertitel;
+  document.getElementById("fot-text").textContent = CONFIG.sammanstallt;
+  document.getElementById("meny-knapp").addEventListener("click", () => document.getElementById("meny").classList.toggle("oppen"));
+  window.addEventListener("hashchange", visa);
+  visa();
+})();

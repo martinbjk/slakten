@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Släkten Björck · Berglind</title>
+  <meta name="description" content="Släkthistoria för Björck, Simnatorp, Getinge och Berglind – sparad för framtida generationer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topp">
+    <a href="#/" class="logga">
+      <span class="logga-titel" id="sajt-titel">Släkten Björck · Berglind</span>
+      <span class="logga-under" id="sajt-under"></span>
+    </a>
+    <button class="meny-knapp" id="meny-knapp" aria-label="Meny">☰</button>
+    <nav id="meny">
+      <a href="#/">Start</a>
+      <a href="#/trad">Släktträd</a>
+      <a href="#/berattelser">Berättelser</a>
+      <a href="#/platser">Platser</a>
+      <a href="#/tidslinje">Tidslinje</a>
+      <a href="#/bilder">Bilder</a>
+      <a href="#/sok">Sök</a>
+      <a href="#/bidra" class="bidra-lank">Bidra</a>
+    </nav>
+  </header>
+
+  <main id="app"></main>
+
+  <footer class="fot">
+    <p id="fot-text"></p>
+    <p><a href="#/kallor">Källor &amp; att kontrollera</a> · <a href="#/bidra">Tipsa eller skicka bilder</a></p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
