@@ -45,12 +45,12 @@ const PERSONER = {
   /* ---------- Du och dina närmaste ---------- */
   martin: { n: "Martin Björck", b: 1964, p: ["ake","evab"], g: "sim", liv: true, t: "Sammanställde den här sajten", pl: ["helsingborg"] },
   maria:  { n: "Maria Björck", b: 1966, p: ["ake","evab"], g: "sim", liv: true, t: "Martins syster" },
-  ake:    { n: "Åke Björck", b: 1934, p: ["hugo","annaa"], sp: ["evab"], g: "sim", liv: true, t: "Professor emeritus i numerisk analys vid Linköpings universitet. Skrev tillsammans med Germund Dahlquist klassikern ”Numerical Methods” (1974)", h: [["1934","Född i S:t Görans församling, Stockholm"],["1968","Disputerar i matematik vid KTH"],["1974","Ger ut ”Numerical Methods” med Germund Dahlquist"],["till 2003","Professor vid Linköpings universitet, därefter professor emeritus"]], l: [["Åke Björck på Wikipedia","https://sv.wikipedia.org/wiki/%C3%85ke_Bj%C3%B6rck"],["Linköpings universitet – Åke Björck","https://liu.se/medarbetare/akebj63"]], st: ["moten","professorerna"], pl: ["linkoping","stockholm"] },
+  ake:    { n: "Åke Björck", b: 1934, p: ["hugo","annaa"], sp: ["evab"], g: "sim", liv: true, t: "Professor emeritus i numerisk analys vid Linköpings universitet. Medförfattare till klassikern ”Numerical Methods” med Germund Dahlquist", h: [["1934","Född i S:t Görans församling, Stockholm"],["1968","Disputerar vid KTH – avhandling om minstakvadratproblem, handledare Germund Dahlquist"],["1969","”Numeriska metoder” med Germund Dahlquist"],["1970- och 80-talen","Gästprofessor vid Stanford, samarbete med Gene H. Golub"],["1973","Riddare av Nordstjärneorden"],["1974","”Numerical Methods” – en klassiker översatt till flera språk"],["1980–2003","Redaktör och sedan chefredaktör för tidskriften BIT Numerical Mathematics"],["1996","”Numerical Methods for Least Squares Problems” (andra upplagan 2024)"],["2003","Pension – professor emeritus i Linköping"],["2014","Fellow of SIAM"],["2015","”Numerical Methods in Matrix Computations”"]], l: [["Åke Björck på Wikipedia","https://sv.wikipedia.org/wiki/%C3%85ke_Bj%C3%B6rck"],["Åke Björcks hemsida, Linköpings universitet","https://users.mai.liu.se/akebj63/"],["Mathematics Genealogy Project – Åke Björck","https://www.mathgenealogy.org/id.php?id=8493"]], st: ["moten","professorerna"], pl: ["linkoping","stockholm"] },
   evab:   { n: "Eva Birgitta Björck, f. Berglind", b: 1937, p: ["henrik","evak"], sp: ["ake"], g: "ber", liv: true, st: ["moten"] },
 
   /* ---------- Farfars sida: Björck ---------- */
-  hugo:   { n: "Karl Jonas Hugo Björck", b: 1904, d: 1987, p: ["karlb","annamj"], sp: ["annaa"], g: "sim", t: "Verksam i bussbranschen. Köpte sommarstugan Lillarp utanför Halmstad 1964", h: [["1930","Gifter sig med Anna från Getinge"],["1964","Köper Lillarp av Georg Larsson, sin tidigare chef i bussbranschen"]], l: [["Lillarp – familjens sommarstuga","https://martinbjk.github.io/LILLARP1/"]], st: ["hugo-anna","lillarp"], pl: ["stockholm","lillarp"] },
-  karlb:  { n: "Karl Björck", b: 1866, d: 1923, sp: ["annamj"], g: "sim", h: [["26 juni 1896","Gifter sig med Anna Maria Jonsson – bröllopsbild med släkt och orkester"]], img: "brollop-karl-bjorck-anna-jonsson-1896.jpg", t: "Köpman. Vilar i en kulturgrav på Lönneberga kyrkogård", st: ["karl-bjorck"], pl: ["lonneberga"] },
+  hugo:   { n: "Karl Jonas Hugo Björck", b: 1904, d: 1987, p: ["karlb","annamj"], sp: ["annaa"], g: "sim", t: "Maskiningenjör och företagsledare inom busstrafiken. Anses ha lanserat ordet ”trådbuss” på svenska. Köpte sommarstugan Lillarp 1964", h: [["19 februari 1904","Född i Lönneberga församling, Kalmar län"],["1923","Studentexamen i Ystad"],["1928","Examen från KTH, maskinbyggnad och mekanisk teknologi. Anställs vid AB Pentaverken i Skövde"],["1930","Gifter sig med Anna från Getinge"],["1931","Anställs vid AB Stockholms Spårvägars bussavdelning – engagerar sig i trådbussarna"],["1937","Verkstadschef för busstrafiken Stockholm–Björknäs–Värmdö och Stockholm–Södertörn"],["1949","Skriver avsnittet om bussar och busstrafik i Handbok i samfärdselteknik"],["1956–1969","VD för Mälaröarnas Omnibuss AB"],["1964","Köper Lillarp av Georg Larsson, sin tidigare chef"],["3 november 1987","Död på Stora Sköndal"]], l: [["Hugo Björck på Wikipedia","https://sv.wikipedia.org/wiki/Hugo_Bj%C3%B6rck"],["Trådbussen gör entré – Spårvägsmuseet (PDF)","https://web.archive.org/web/20210710081608/http://media.sparvagsmuseet.se/Skannade_texter/tradbussen.pdf"],["Vem är vem inom handel och industri 1944–45 (Projekt Runeberg)","https://runeberg.org/vemindu/0070.html"],["Vem är Vem? Stor-Stockholm 1962 (Projekt Runeberg)","https://runeberg.org/vemarvem/sthlm62/0176.html"],["Lillarp – familjens sommarstuga","https://martinbjk.github.io/LILLARP1/"]], st: ["hugo-anna","lillarp"], pl: ["lonneberga","skovde","stockholm","bjorknas","malaroarna","lillarp"] },
+  karlb:  { n: "Karl Björck", b: 1866, d: 1923, sp: ["annamj"], g: "sim", l: [["Nämns som ”handlanden K.A.A. Björck” i Wikipedia-artikeln om sonen Hugo","https://sv.wikipedia.org/wiki/Hugo_Bj%C3%B6rck"]], h: [["26 juni 1896","Gifter sig med Anna Maria Jonsson – bröllopsbild med släkt och orkester"]], img: "brollop-karl-bjorck-anna-jonsson-1896.jpg", t: "Köpman. Vilar i en kulturgrav på Lönneberga kyrkogård", st: ["karl-bjorck"], pl: ["lonneberga"] },
   gotte:  { n: "Karl Gottfrid ”Gotte” Björck", b: 1893, d: 1981, p: ["karlb","annamj"], sp: ["irma"], g: "sim", img: "gottfrid-bjorck-farglagd.jpg", t: "Generalmajor. Inspektör för trängtrupperna 1946–1949 och transportchef för Vita bussarna 1945", h: [["31 maj 1893","Född"],["1945","Transportchef för Vita bussarna, som räddade fångar ur koncentrationslägren"],["1946–1949","Inspektör för trängtrupperna"],["8 juli 1981","Död"]], st: ["gotte-irma","karl-bjorck"] },
   irma:   { n: "Irma Björck, f. Krook", sp: ["gotte"], g: "sim", img: "irma-bjorck-1940-farglagd.jpg", t: "Operasångerska. Sjöng Griegs ”Jeg elsker Dej” på Oscar Swahns bröllop 1941", st: ["gotte-irma","oscar"] },
   flory:  { n: "Flory Björck", b: 1919, d: 1995, p: ["gotte"], g: "sim" },
@@ -59,7 +59,7 @@ const PERSONER = {
   gunilla: { n: "Gunilla Malmqvist", p: ["annmarieb"], g: "sim", liv: true },
   evaam:   { n: "Eva Malmqvist", p: ["annmarieb"], g: "sim", liv: true },
   larsam:  { n: "Lars Malmqvist", p: ["annmarieb"], g: "sim", liv: true },
-  lennart: { n: "Karl Erik Lennart Björck", b: 1945, d: 2011, p: ["hugo","annaa"], spx: "Eva", g: "sim", t: "Professor i mjölkproduktlära vid SLU och grundare av Institutionen för livsmedelsvetenskap", h: [["4 juni 1945","Född på Södermalm, Stockholm"],["1972","Agronomexamen (husdjurslinjen)"],["1976","Börjar bygga upp livsmedelsforskningen vid SLU"],["1977","Doktor – avhandling om laktoperoxidassystemet i mjölk"],["1987","Professor i mjölkproduktlära, SLU"],["1990","Förste prefekt för Institutionen för livsmedelsvetenskap"],["2001","Invald i Kungl. Skogs- och Lantbruksakademien"],["8 september 2011","Död i Uppsala, 66 år"]], l: [["Lennart Björck på Wikipedia","https://sv.wikipedia.org/wiki/Lennart_Bj%C3%B6rck"],["Minnesord, Kungl. Skogs- och Lantbruksakademien (PDF)","https://www.ksla.se/wp-content/uploads/2016/01/Minnesord-2011-2012.pdf"]], st: ["professorerna","lillarp"], pl: ["uppsala","lillarp"] },
+  lennart: { n: "Karl Erik Lennart Björck", b: 1945, d: 2011, p: ["hugo","annaa"], spx: "Eva", g: "sim", t: "Professor i mjölkproduktlära vid SLU och grundare av Institutionen för livsmedelsvetenskap", h: [["4 juni 1945","Född på Södermalm, Stockholm"],["1972","Agronomexamen (husdjurslinjen)"],["1976","Börjar bygga upp livsmedelsforskningen vid SLU"],["1977","Disputerar vid Lantbrukshögskolan: ”Studies of the antibacterial effect of the lactoperoxidase system on some gram-negative bacteria”"],["1987","Professor i mjölkproduktlära, SLU"],["1990","Förste prefekt för Institutionen för livsmedelsvetenskap"],["2001","Invald i Kungl. Skogs- och Lantbruksakademien"],["8 september 2011","Död i Uppsala, 66 år"]], l: [["Lennart Björck på Wikipedia","https://sv.wikipedia.org/wiki/Lennart_Bj%C3%B6rck"],["Minnesord, Kungl. Skogs- och Lantbruksakademien (PDF)","https://www.ksla.se/wp-content/uploads/2016/01/Minnesord-2011-2012.pdf"]], st: ["professorerna","lillarp"], pl: ["uppsala","lillarp"] },
   karinh: { n: "Karin Henry, f. Björck", p: ["lennart"], g: "sim", liv: true, t: "Släktforskare – skrev ”Syskonen Jonsson från Simnatorp och deras ättlingar” (2014)" },
   helena: { n: "Helena", p: ["lennart"], g: "sim", liv: true },
 
@@ -263,7 +263,8 @@ const BERATTELSER = [
     id: "professorerna", titel: "Bröderna Åke och Lennart – två professorer", ar: "1934–idag", g: "sim",
     ingress: "Hugo och Annas söner blev forskare på var sitt håll – den ene i matematik, den andre i mjölk.",
     text: [
-      "Åke Björck föddes 1934 i S:t Görans församling i Stockholm. Han disputerade i matematik vid KTH 1968 och blev professor i numerisk analys vid Linköpings universitet, där han var verksam till pensionen 2003. Tillsammans med Germund Dahlquist skrev han ”Numerical Methods” (1974), en klassiker med tusentals citeringar som översatts till flera språk. Han skrev också boken ”Numerical Methods for Least Squares Problems” (1996) och är ledamot av Kungl. Ingenjörsvetenskapsakademien.",
+      "Åke Björck föddes 1934 i S:t Görans församling i Stockholm. Han disputerade vid KTH 1968 med Germund Dahlquist som handledare, på en avhandling om minstakvadratproblem – ett ämne han sedan ägnade hela sin forskargärning. Han var med och byggde upp matematiken vid det nya Linköpings universitet och var professor där till pensionen 2003. Han var gästprofessor vid Stanford och arbetade nära Gene H. Golub, och var i över tjugo år redaktör och chefredaktör för tidskriften BIT Numerical Mathematics.",
+      "Åke och Germund Dahlquist skrev ”Numeriska metoder” (1969), som blev ”Numerical Methods” (1974) – en klassiker med tusentals citeringar, översatt till flera språk. Hans egen ”Numerical Methods for Least Squares Problems” (1996) kom i andra upplaga 2024. Han blev riddare av Nordstjärneorden 1973 och Fellow of SIAM 2014.",
       "Lillebror Karl Erik Lennart Björck föddes den 4 juni 1945 på Södermalm. Efter Sjökrigsskolan blev han reservofficer i kustartilleriet och tog sedan agronomexamen 1972. Hans doktorsavhandling 1977 handlade om hur mjölkens eget försvar, laktoperoxidassystemet, kan hålla bakterier borta – kunskap som användes för att mjölk skulle hålla längre utan kylning, till exempel i Kenya.",
       "Från 1976 byggde Lennart upp livsmedelsforskningen vid SLU i Uppsala. Han blev professor i mjölkproduktlära 1987 och förste prefekt för Institutionen för livsmedelsvetenskap 1990. Han var med och startade livsmedelsutbildningar i Uppsala och Skara och ledde en kommission i Internationella mejerifederationen 1992–1996.",
       "Lennart seglade, åkte motorcykel och älskade familjens sommarhus utanför Halmstad – Lillarp, som hans far Hugo köpte 1964, inte långt från Getinge där hans mormor Frida drev sitt mejeri. Han dog i Uppsala den 8 september 2011. Hans dotter Karin Henry blev släktens forskare."
@@ -278,7 +279,7 @@ const BERATTELSER = [
     text: [
       "Lillarp ligger strax norr om Halmstad, nära kusten vid Ringenäs. Huset stod färdigt 1948 och byggdes av Georg Larsson, grundaren av Björknäsbolagets busstrafik i Nacka. Det var efterkrigstid med ransonering och materialbrist, och man fick inte bygga hur stort som helst – så två mindre hus byggdes ihop till ett.",
       "På 1950-talet planterades den stora boken på gräsmattan framför huset. Den står kvar än i dag.",
-      "1964 köpte Hugo Björck huset. Hugo hade själv arbetat i bussbranschen, och Georg Larsson hade varit hans chef. Sedan dess har Lillarp varit familjens sommarställe – drygt en mil söder om Getinge, där Hugos svärmor Frida en gång drev sitt mejeri.",
+      "1964 köpte Hugo Björck huset. Hugo hade från 1937 varit verkstadschef för busstrafiken Stockholm–Björknäs–Värmdö, där Georg Larsson var hans chef. Sedan dess har Lillarp varit familjens sommarställe – drygt en mil söder om Getinge, där Hugos svärmor Frida en gång drev sitt mejeri.",
       "I dag förvaltar Hugos barn och deras familjer stugan tillsammans, och somrarna delas upp i perioder mellan dem. Huset har knappt förändrats sedan 1948."
     ],
     bilder: [["lillarp-huset.jpg","Lillarp i dag."],["lillarp-tradgarden.jpg","Trädgården vid Lillarp."]],
@@ -303,16 +304,19 @@ const BERATTELSER = [
     historia: [["Spanska sjukan","Spanska sjukan"],["Hungerkravallerna 1917","Hungerkravallerna 1917"],["Kvinnlig rösträtt i Sverige","Kvinnlig rösträtt i Sverige"],["Torpare","Torpare"],["Mejerier i Sverige","Mejeri"]]
   },
   {
-    id: "hugo-anna", titel: "Hugo och Anna i Stockholm", ar: "1930–1988", g: "get",
-    ingress: "Sonen till köpmannen och dottern till mejeristen.",
+    id: "hugo-anna", titel: "Hugo – trådbussarnas man", ar: "1904–1988", g: "sim",
+    ingress: "Sonen till handlanden i Lönneberga blev bussingenjör i Stockholm, myntade ordet trådbuss och gifte sig med mejeristens dotter från Getinge.",
+    lankar: [["Hugo Björck på Wikipedia","https://sv.wikipedia.org/wiki/Hugo_Bj%C3%B6rck"],["Trådbussen gör entré – Spårvägsmuseet (PDF)","https://web.archive.org/web/20210710081608/http://media.sparvagsmuseet.se/Skannade_texter/tradbussen.pdf"]],
     text: [
-      "Hugo Björck (1904–1987) och Anna Andersson från Getinge (1903–1988) gifte sig 1930 och bodde i Stockholm. De fick tre barn: Ann-Marie (1931), Åke (1934) och Lennart (1945). Ann-Marie fick barnen Gunilla, Eva och Lars Malmqvist.",
-      "Hugo arbetade i bussbranschen. 1964 köpte han sommarstugan Lillarp utanför Halmstad av Georg Larsson, som hade varit hans chef – läs mer i berättelsen om Lillarp.",
-      "Åke blev professor i numerisk analys vid Linköpings universitet. Lennarts dotter Karin Henry blev släktens forskare och har samlat mycket av det som finns på den här sajten.",
-      "Här saknas mycket – vet du något om Hugos yrke, var familjen bodde eller har du bilder? Tipsa gärna!"
+      "Karl Jonas Hugo Björck föddes den 19 februari 1904 i Lönneberga i Småland – samma socken där fadern, handlanden Karl Björck, ligger begravd. Han tog studenten i Ystad 1923 och blev maskiningenjör vid KTH 1928.",
+      "Hugo började på Pentaverken i Skövde 1928 och kom 1931 till Stockholms Spårvägars bussavdelning. Där blev han särskilt intresserad av trådbussar – elektriska bussar som drevs från luftledningar – och han anses vara den som lanserade ordet ”trådbuss” på svenska.",
+      "1937 blev han verkstadschef för busstrafiken Stockholm–Björknäs–Värmdö och Stockholm–Södertörn. Där var Georg Larsson, Björknäsbussarnas grundare, hans chef – samme Georg som byggde Lillarp. 1956–1969 var Hugo VD för Mälaröarnas Omnibuss AB. Han satt i styrelser för bussbranschens organisationer och skrev om bussar och motorteknik i facktidskrifter.",
+      "Hugo gifte sig 1930 med Anna Andersson från Getinge (1903–1988). De fick tre barn: Ann-Marie (1931), Åke (1934) och Lennart (1945). Ann-Marie fick barnen Gunilla, Eva och Lars Malmqvist.",
+      "1964 köpte Hugo sommarstugan Lillarp utanför Halmstad av sin gamle chef – läs mer i berättelsen om Lillarp. Hugo dog den 3 november 1987 på Stora Sköndal, Anna året därpå."
     ],
+
     personer: ["hugo","annaa","annmarieb","ake","lennart","karinh"],
-    historia: [["Folkhemmet","Folkhemmet"],["Sverige under andra världskriget","Sverige under andra världskriget"]]
+    historia: [["Trådbussar i Sverige","Trådbuss"],["Stockholms Spårvägar","AB Stockholms Spårvägar"],["Saltsjöbanan (Järnvägs AB Stockholm–Saltsjön)","Saltsjöbanan"],["Pentaverken","Pentaverken"]]
   },
   {
     id: "oscar", titel: "Oscar Swahn – racerföraren", ar: "1914–1961", g: "sim", img: "oscar-swahn-jaguar-c-type-1953.jpg",
@@ -397,6 +401,9 @@ const PLATSER = {
   stockholm: { n: "Stockholm", lat: 59.334, lng: 18.063, t: "Hugo och Anna, Henrik och Eva, Oscar Swahn", wp: "Stockholm" },
   djurgarden: { n: "Listonhill, Djurgården", lat: 59.329, lng: 18.123, t: "Platsen för Oscar Swahns olycka 1961", wp: "Listonhill", q: "Listonhill Djurgården" },
   skarpnack: { n: "Skarpnäck", lat: 59.27, lng: 18.13, t: "Oscar vann Skarpnäcksloppet 1953", wp: "Skarpnäcks flygfält", q: "Skarpnäck Stockholm" },
+  skovde:    { n: "Skövde – Pentaverken", lat: 58.39, lng: 13.845, t: "Hugo Björcks första arbetsplats som ingenjör, 1928", wp: "Pentaverken", q: "Skövde" },
+  bjorknas:  { n: "Björknäs, Nacka", lat: 59.315, lng: 18.23, t: "Busstrafiken Stockholm–Björknäs–Värmdö där Hugo var verkstadschef från 1937", wp: "Björknäs", q: "Björknäs Nacka" },
+  malaroarna: { n: "Mälaröarna", lat: 59.29, lng: 17.81, t: "Hugo var VD för Mälaröarnas Omnibuss AB 1956–1969", wp: "Mälaröarna", q: "Ekerö" },
   uppsala:   { n: "Uppsala – SLU", lat: 59.817, lng: 17.66, t: "Lennart Björck byggde upp livsmedelsforskningen här", wp: "Sveriges lantbruksuniversitet", q: "SLU Ultuna Uppsala" },
   lillarp:   { n: "Lillarp, Halmstad", lat: 56.688361, lng: 12.737528, t: "Familjens sommarstuga sedan 1964, byggd 1948", wp: "Halmstad", q: "56.688361,12.737528" },
   linkoping: { n: "Linköpings universitet", lat: 58.398, lng: 15.576, t: "Där Åke Björck var professor", wp: "Linköpings universitet" },
@@ -434,7 +441,10 @@ const TIDSLINJE = [
   [1896, "26 juni: Karl Björck och Anna Maria Jonsson gifter sig", "annamj"],
   [1897, "Henrik Berglind föds", "henrik"],
   [1900, "Frida gifter sig med Karl Ludvig Andersson i Getinge", "frida"],
-  [1904, "Hugo Björck föds", "hugo"],
+  [1904, "Hugo Björck föds i Lönneberga", "hugo"],
+  [1928, "Hugo blir maskiningenjör vid KTH och börjar på Pentaverken i Skövde", "hugo"],
+  [1931, "Hugo kommer till Stockholms Spårvägar – trådbussarna", "hugo", "Trådbuss"],
+  [1937, "Hugo blir verkstadschef för Björknäsbussarna", "hugo"],
   [1914, "Oscar Swahn föds i Argentina", "oscar"],
   [1914, "Första världskriget bryter ut", null, "Första världskriget"],
   [1917, "Hungerkravaller i Sverige", null, "Hungerkravallerna 1917"],
@@ -454,6 +464,9 @@ const TIDSLINJE = [
   [1961, "Oscar Swahns krasch på Djurgården", "oscar"],
   [1963, "Lars-Erik Kängström börjar som veterinär på Agria", "larserik"],
   [1948, "Lillarp byggs utanför Halmstad", "hugo"],
+  [1956, "Hugo blir VD för Mälaröarnas Omnibuss AB", "hugo"],
+  [1973, "Åke Björck blir riddare av Nordstjärneorden", "ake"],
+  [1987, "Hugo Björck dör på Stora Sköndal", "hugo"],
   [1964, "Hugo Björck köper sommarstugan Lillarp", "hugo"],
   [1964, "Martin Björck föds", "martin"],
   [1968, "Åke Björck disputerar i matematik vid KTH", "ake"],
@@ -479,12 +492,13 @@ const KALLOR = [
   "Martin Björck: Simnatorpssläkten – stort släktträd, november 2026.",
   "Biografi över Lars-Erik Kängström (familjens sammanställning, 2025).",
   "Lillarp – Vår Sommarstuga (martinbjk.github.io/LILLARP1).",
-  "Wikipedia: Åke Björck och Lennart Björck. Kungl. Skogs- och Lantbruksakademien: Minnesord 2011–2012 (Lennart Björck).",
+  "Wikipedia: Hugo Björck, Åke Björck och Lennart Björck. Kungl. Skogs- och Lantbruksakademien: Minnesord 2011–2012 (Lennart Björck).",
   "Wikipedia: Gottfrid Björck. Färglagda porträtt gjorda med Palette.fm."
 ];
 
 const ATT_KONTROLLERA = [
-  ["Åke Björcks födelseår", "Löst: 1934 enligt Wikipedia (S:t Görans församling). Fädernet har fel år (1935)."],
+  ["Åke Björcks födelsedag", "Löst: Wikipedia ger 26 december 1934. Fädernet har 6/12 1935 – troligen felskrivet."],
+  ["Hur träffades Hugo och Anna?", "Hugo arbetade i Skövde 1928 – nära Värsås och Grevbäck där Annas morföräldrar bodde. En slump, eller vägen till Getinge?"],
   ["Petrus Kängström och ”Åter till Kashgar”", "Biografin säger att han skildras i litteratur med den titeln – behöver kontrolleras."],
   ["Fotot på Fridas föräldrar", "Stämpeln säger Hildur Sandahl, Tidaholm. Paret ser äldre ut än 1890 – troligen taget ca 1905–1925. Identiteten bygger på uteslutning."],
   ["Pojken ”Oscar Swahn” på bröllopsbilden 1896", "Kan inte vara racerföraren (f. 1914). Troligen Karl Oskar ”Don Carlos” Svahn (f. 1891/92)."],
