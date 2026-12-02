@@ -415,7 +415,7 @@ const BERATTELSER = [
       "Signe blev lärarinna i Dingtuna, Tillinge och Lillhärad. Henrik blev intendent vid Sveriges Radio och rektor i Stockholm – och den som till slut skrev ner hela släkten. Två andra syskon, Anders Gustaf och Hannah, utvandrade från Oxelösund till Amerika.",
       "Marginalanteckningar i Fädernet nämner en familjegrav i Västerås och Kyrkogårdsförvaltningen där – kanske vilar flera av Berglindarna där."
     ],
-    bilder: [["per-johan-berglind-runa-1949.jpg","Tidningsrunan över Per Johan Berglind, 1949."],["tant-rosa-och-eva.jpg","”Tant Rosa och Eva” – fotografi ur Fädernet. Vilka är de? Tipsa gärna!"]],
+    bilder: [["skultuna-messingsbruk-1873.jpg","Skultuna messingsbruk, litografi från 1873 – tio år innan Per Johan Berglind började i brukets valsverk. Forsen driver verken, och herrgården syns på höjden i bakgrunden."],["per-johan-berglind-runa-1949.jpg","Tidningsrunan över Per Johan Berglind, 1949."],["tant-rosa-och-eva.jpg","”Tant Rosa och Eva” – fotografi ur Fädernet. Vilka är de? Tipsa gärna!"]],
     personer: ["larsanders","hansjohan","karljohan","perhansson","andersjohan","katarina","perpersson","perjohan","tekla","mina","signe","henrik","brita"],
     lankar: [["Skultuna Messingsbruk – historia","https://www.skultuna.com/"]],
     historia: [["Bergslagen","Bergslagen"],["Bergsman","Bergsman"],["Skultuna messingsbruk","Skultuna Messingsbruk"],["Väckelserörelsen","Väckelserörelsen"],["Nykterhetsrörelsen","Nykterhetsrörelsen i Sverige"]]
@@ -528,7 +528,7 @@ const PLATSER = {
   uppsala:   { n: "Uppsala – SLU", lat: 59.817, lng: 17.66, t: "Lennart Björck byggde upp livsmedelsforskningen här", wp: "Sveriges lantbruksuniversitet", q: "SLU Ultuna Uppsala" },
   lillarp:   { n: "Lillarp, Halmstad", lat: 56.688361, lng: 12.737528, t: "Familjens sommarstuga sedan 1964, byggd 1948", wp: "Halmstad", q: "56.688361,12.737528" },
   linkoping: { n: "Linköpings universitet", lat: 58.398, lng: 15.576, t: "Där Åke Björck var professor", wp: "Linköpings universitet" },
-  skultuna:  { n: "Skultuna bruk", lat: 59.716, lng: 16.425, t: "Per Johan Berglind arbetade här i över 40 år", wp: "Skultuna Messingsbruk", q: "Skultuna bruk" },
+  skultuna:  { n: "Skultuna bruk", img: "skultuna-messingsbruk-1873.jpg", lat: 59.716, lng: 16.425, t: "Per Johan Berglind arbetade här i över 40 år", wp: "Skultuna Messingsbruk", q: "Skultuna bruk" },
   vasteras:  { n: "Västerås – Brottberga", lat: 59.61, lng: 16.55, t: "Per Persson Berglind var befallningsman på Brottberga gård", wp: "Västerås", q: "Brottberga Västerås" },
   skerike:   { n: "Skerike kyrka", lat: 59.66, lng: 16.66, t: "Per Persson bodde i en stuga vid kyrkan", wp: "Skerike kyrka", q: "Skerike kyrka" },
   svedvi:    { n: "Svedvi socken & Fastön", lat: 59.57, lng: 16.14, t: "Bergmarks gårdar under 1800-talet", wp: "Svedvi socken", q: "Svedvi kyrka" },
