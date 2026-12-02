@@ -211,7 +211,7 @@ const PERSONER = {
   tekla:   { n: "Tekla Amanda Wallin", b: 1865, d: 1902, sp: ["perjohan"], h: [["oktober 1865", "Född"], ["26 november 1902", "Död, från barnen Signe och Henrik"]], g: "ber", pl: ["skultuna"] },
   signe:   { n: "Signe Amanda Berglind", b: 1891, d: 1981, p: ["perjohan","tekla"], g: "ber", t: "Lärarinna i Dingtuna 1912, Tillinge 1915 och Lillhärad 1924–1943", pl: ["lillharad","dingtuna"] },
   mina:    { n: "Christina Wilhelmina ”faster Mina” Berglind", b: 1864, d: 1959, p: ["perpersson","katarina"], h: [["1 oktober 1864", "Född"], ["1902–1949", "Husföreståndarinna hos brodern Per Johan i Skultuna"], ["7 augusti 1959", "Död"]], g: "ber", t: "Skötte Per Johans hem i Skultuna 1902–1949", st: ["berglind"], pl: ["skultuna"] },
-  andersg: { n: "Anders Gustaf Berglind", b: 1862, d: 1937, p: ["perpersson","katarina"], spx: "1) Matilda Bergqvist (d. 1890), 2) 1891 Alida Arvidsson (1869–1951)", g: "us", t: "Utvandrade från Oxelösund till Minneapolis", st: ["amerika"], pl: ["oxelosund","minneapolis"] },
+  andersg: { n: "Anders Gustaf Berglind", b: 1862, d: 1937, p: ["perpersson","katarina"], spx: "1) Matilda Bergqvist (d. 1890), 2) 1 november 1891 Alida Arvidsson (1869–1951)", g: "us", t: "Utvandrade från Oxelösund till Minneapolis", st: ["amerika"], pl: ["oxelosund","minneapolis"] },
   hannah:  { n: "Hannah Katarina Berglind", b: 1875, d: 1960, p: ["perpersson","katarina"], spx: "Carl Otto Mellquist (1869–1934)", g: "us", t: "Utvandrade från Oxelösund till Chicago", st: ["amerika"], pl: ["oxelosund","chicago"] },
 
   perpersson: { n: "Per Persson Berglind", b: 1823, d: 1905, p: ["perhansson","annamats"], sp: ["katarina"], h: [["1823", "Född"], ["1857 (troligen)", "Tar namnet Berglind"], ["9 september 1905", "Död"]], g: "ber", t: "Befallningsman på Brottberga gård vid Västerås, på äldre dagar brevbärare. Tog namnet Berglind", st: ["berglind"], pl: ["vasteras","skerike"] },
@@ -231,11 +231,14 @@ const PERSONER = {
   stinabrita: { n: "Stina Brita Karlsdotter", b: 1680, d: 1749, sp: ["larsanders"], g: "ber" },
 
   /* ---------- Berglindarna i Amerika ---------- */
-  gustafh: { n: "Gustaf Henry Berglind", b: 1890, d: 1969, p: ["andersg"], spx: "Alice Ruth Andersson (1889–1965)", g: "us", t: "Baptistpastor", pl: ["minneapolis"], kids: "Virgie Marie (f. 1918), Elmo Henry (f. 1921), Frances Estelle (f. 1923)" },
-  elisabeth: { n: "Elisabeth Alida Challberg, f. Berglind", b: 1892, d: 1982, p: ["andersg"], spx: "Elmer Nathanael Challberg (1886–1948)", g: "us", t: "Familjen Challberg lämnade uppgifter till Fädernet", pl: ["minneapolis"], kids: "Theodore Elmer (1920–1972)" },
-  elfrida: { n: "Elfrida Kopperud, f. Berglind", b: 1894, p: ["andersg"], spx: "Melvin Kopperud (1890–1964)", g: "us", pl: ["minneapolis"], kids: "Burton Lyman (f. 1918), Dwight Lauriz (f. 1921), troligen Elisabeth Ann (f. 1932)" },
-  walborg: { n: "Walborg Kathryn Berthel", b: 1898, d: 1977, p: ["hannah"], spx: "Gust. Albert Berthel (1898–1976)", g: "us", pl: ["chicago"], kids: "La Vone Kathryn (f. 1923), Jarvis Carl (f. 1928)" },
-  naomi:   { n: "Naomi Olive Dahlin", b: 1901, p: ["hannah"], spx: "Arthur Viktor Dahlin (f. 1900)", g: "us", t: "Beställde släktförteckningen tillsammans med Elisabeth Challberg", pl: ["chicago"], kids: "Lois Naomi (f. 1927)" },
+  gustafh: { n: "Gustaf Henry Berglind", b: 1890, d: 1969, p: ["andersg"], spx: "Alice Ruth Andersson (1889–1965)", g: "us", t: "Baptistpastor", pl: ["minneapolis"], },
+  virgie:  { n: "Virgie Marie Holmgren, f. Berglind", b: 1918, p: ["gustafh"], spx: "Pastor Ned Henry Holmgren (f. 1915)", g: "us", kids: "Paul Douglas (f. 1941), Janice Marie (f. 1943), John Marrill (f. 1945), Nancy Ellen (f. 1948)" },
+  elmo:    { n: "Elmo Henry Berglind", b: 1921, p: ["gustafh"], spx: "Dorothy Coral Rutherford (f. 1921)", g: "us", kids: "John Randell (f. 1947)" },
+  frances: { n: "Frances Estelle Conrad, f. Berglind", b: 1923, p: ["gustafh"], spx: "Walter Francis Conrad (1919–1979)", g: "us", kids: "Steven Berglind Conrad (f. 1945)" },
+  elisabeth: { n: "Elisabeth Alida Challberg, f. Berglind", b: 1892, d: 1982, p: ["andersg"], spx: "Elmer Nathanael Challberg (1886–1948)", g: "us", t: "Dotter till Anders Gustaf och Alida Arvidsson. Familjen Challberg lämnade uppgifter till Fädernet", pl: ["minneapolis"], kids: "Theodore Elmer (1920–1972), g.m. Marcella Amelia Anshus – barnen Adele Kynn (f. 1948) och Darlene Kay (f. 1951)" },
+  elfrida: { n: "Elfrida Kopperud, f. Berglind", b: 1894, p: ["andersg"], spx: "Melvin Kopperud (1890–1964)", g: "us", pl: ["minneapolis"], t: "Dotter till Anders Gustaf och Alida Arvidsson", kids: "Burton Lyman (f. 1918), Dwight Lauriz (f. 1921), Elisabeth Ann (f. 1932)" },
+  walborg: { n: "Walborg Kathryn Berthel", b: 1898, d: 1977, p: ["hannah"], spx: "Gust. Albert Berthel (1898–1976)", g: "us", pl: ["chicago"], kids: "La Vone Kathryn (f. 1923), g.m. John Holt; Jarvis Carl (f. 1928), g.m. Lynnette Miriam Carlsson" },
+  naomi:   { n: "Naomi Olive Dahlin", b: 1901, p: ["hannah"], spx: "Arthur Viktor Dahlin (f. 1900)", g: "us", t: "Beställde släktförteckningen tillsammans med Elisabeth Challberg", pl: ["chicago"], kids: "Lois Naomi (f. 1927), g.m. Donald L. Nelson – barnen Carol Joy, Barbara Naomi och Holly Ruth" },
   corinne: { n: "Corinne Violet Dahlin", b: 1906, p: ["hannah"], spx: "Carl Axel Dahlin (f. 1904)", g: "us", pl: ["chicago"], kids: "Rodney Carl (f. 1943), David Victor (f. 1948)" }
 };
 
@@ -465,7 +468,7 @@ const BERATTELSER = [
       "Förteckningen innehåller sex generationer bönder och bergsmän i Västmanland, Per Johans familj i Skultuna, de två amerikanska grenarna i Minneapolis och Chicago med barn och barnbarn, och släkten Boberg. Carl Erik Boberg (1871–1960) var soldat för Boberga i Dingtuna och sedan byggmästare. Hur Bobergarna hänger ihop med Berglindarna vet vi inte – sidan med generation XIV saknas.",
       "I november 2026 skannade Martin Björck förteckningen, skrev av den och rättade den mot originalsidorna. Det är grunden för hela mors sida på den här sajten. Vill du se avskriften eller originalet? Hör av dig."
     ],
-    bilder: [["henrik-berglind.jpg","Henrik Berglind (1897–1977), som skrev Fädernet."],["per-johan-berglind-runa-1949.jpg","Tidningsrunan över Per Johan Berglind, som ingår i förteckningen."],["tant-rosa-och-eva.jpg","”Tant Rosa och Eva” – ett av fotografierna i Fädernet."]],
+    bilder: [["henrik-berglind.jpg","Henrik Berglind (1897–1977), som skrev Fädernet."],["fadernet-sida1-led-I-X.jpg","Fädernets första uppslag: släktleden I–X, från bergsmannen Berg-Lars Anders (1678–1749) i Västerbyhyttan till syskonen Bergmark i Svedvi."],["per-johan-berglind-runa-1949.jpg","Tidningsrunan över Per Johan Berglind, som ingår i förteckningen."],["tant-rosa-och-eva.jpg","”Tant Rosa och Eva” – ett av fotografierna i Fädernet."]],
     personer: ["henrik","perjohan","larsanders","andersg","hannah","naomi","elisabeth"],
     lankar: [["Riksarkivet – Landsarkivet i Uppsala","https://riksarkivet.se/uppsala"]],
     historia: [["Släktforskning","Släktforskning"],["Landsarkivet i Uppsala","Landsarkivet i Uppsala"],["Bergsman","Bergsman"],["Indelta soldater","Indelningsverket"]]
@@ -486,10 +489,10 @@ const BERATTELSER = [
     ingress: "Två syskon lämnade Oxelösund för Minneapolis och Chicago – och deras ättlingar bad om släktförteckningen.",
     text: [
       "Anders Gustaf Berglind (1862–1937) och hans syster Hannah Katarina (1875–1960) utvandrade från Oxelösund i början av 1900-talet. Anders Gustaf slog sig ner i Minneapolis, Hannah i Chicago.",
-      "Anders Gustafs son Gustaf Henry blev baptistpastor. Hans döttrar gifte in sig i familjerna Challberg och Kopperud. Hannahs döttrar gifte sig Berthel och Dahlin.",
+      "Anders Gustafs son Gustaf Henry (1890–1969), från första äktenskapet, blev baptistpastor. Hans barn Virgie, Elmo och Frances gifte sig Holmgren, Rutherford och Conrad. Med andra hustrun Alida Arvidsson fick Anders Gustaf döttrarna Elisabeth och Elfrida, som gifte in sig i familjerna Challberg och Kopperud. Hannahs döttrar Walborg, Naomi och Corinne gifte sig Berthel och Dahlin.", "En sida i Fädernet, märkt XV-A, är skriven på en annan skrivmaskin och tillagd senare. Den följer Naomis och Corinnes barnbarn fram till 1982 – släktboken fortsatte alltså att växa i ett decennium efter att Henrik skrivit klart den.",
       "Det var Naomi Dahlin i Chicago och Elisabeth Challberg i Minneapolis som 1970 bad Henrik Berglind sammanställa släkten. Fädernet innehåller många fler namn på amerikanska ättlingar – de finns i originalet."
     ],
-    personer: ["andersg","hannah","gustafh","elisabeth","elfrida","walborg","naomi","corinne"],
+    personer: ["andersg","hannah","gustafh","virgie","elmo","frances","elisabeth","elfrida","walborg","naomi","corinne"],
     lankar: [["Utvandrarnas hus, Växjö","https://www.utvandrarnashus.se/"]],
     historia: [["Svenskamerikaner","Svenskamerikaner"],["Emigrationen till Nordamerika","Emigrationen från Sverige till Nordamerika"],["Minneapolis","Minneapolis"]]
   }
@@ -654,7 +657,7 @@ const ATT_KONTROLLERA = [
   ["Damerna i Hugo och Annas album", "Kanske Stina och Karin?"],
   ["Oscar Swahns dödsår", "Okänt. Sök i Sveriges dödbok."],
   ["”Tant Rosa och Eva”", "Vilka är de på fotot?"],
-  ["Släkten Boberg", "Finns i Fädernet men kopplingen till Berglind saknas (generation XIV)."]
+  ["Släkten Boberg", "Generation XVI i Fädernet: Carl Erik Boberg (1871–1960), soldat för Boberga i Dingtuna och byggmästare, g.m. 1) Anna Sofia Hedberg (1869–1914), 2) Maja Elisabet (1888–1939). Barn bl.a. Carl Erik (1894–1963), Alida Sofia (1895–1913), Gustav Adolf (1896–1958, byggnadsingenjör i Stockholm), Elin Sofia (1898–1961), Lilie Wilhelmina (f. 1905), Gullan Linnea (f. 1917) och Anna Stina (f. 1922). Hur Boberg hänger ihop med Berglind står inte på sidan – kanske via Dingtuna, dit Berg-Hans Johan flyttade 1780 och där Signe Berglind var lärarinna."]
 ];
 
 const HISTORISKA_LANKAR = [
