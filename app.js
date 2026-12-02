@@ -315,6 +315,7 @@
       <p class="hjalp"><a href="#/ladda-ner/trad-${g}">Ladda ner släktträdet som PDF →</a></p>
       <p class="hjalp">Guldmarkerade namn är Martins raka linje. Tryck på ▸ för att fälla ihop eller ut en gren.</p>
       <div class="trad">${rotter[g].map(r => `<ul>${nod(r, 0)}</ul>`).join("")}</div>
+      ${g === "us" ? `<p class="hjalp"><a href="#/english">In English: the Berglind family in America →</a></p>` : ""}
       ${g === "sim" ? `<p><a href="bilder/simnatorpsslakten-stort-slakttrad.jpg" target="_blank">Öppna det stora släktträdet över Simnatorpssläkten som bild ↗</a></p>` : ""}`;
   }
 
@@ -625,6 +626,47 @@
     });
   }
 
+
+  /* ---------- English page for relatives abroad ---------- */
+  function english() {
+    const pl = id => `<a href="#/person/${id}">${esc(P[id].n)}</a>`;
+    return `<article class="berattelse" lang="en" style="--g:${GRENAR.us.farg}">
+      <a class="chip" href="#/trad/us" style="--g:${GRENAR.us.farg}">In English</a>
+      <h1>The Berglind family – from Sweden to Minneapolis and Chicago</h1>
+      <p class="ingress">A short guide for our American relatives. The rest of this site is in Swedish, but the family tree works in any language.</p>
+      <figure><img src="bilder/skultuna-messingsbruk-1873.jpg" alt="Skultuna brass works, 1873"><figcaption>Skultuna brass works near Västerås in 1873, where Per Johan Berglind worked for more than forty years.</figcaption></figure>
+      <h2>Where the family comes from</h2>
+      <p>The family can be traced back to Lars Anders Berg (1678–1749), a <i>bergsman</i> – a farmer who also mined and smelted iron – at Västerbyhyttan in the Bergslagen mining district of Västmanland, central Sweden. For six generations his descendants were miners, farmers and tenant farmers around Tunkarlsbo, Dingtuna and Svedvi.</p>
+      <p>${pl("perpersson")} (1823–1905) was a farm foreman at Brottberga near Västerås and later a mail carrier. He took the surname <b>Berglind</b> around 1857 – in those days Swedes often chose a new family name. With his wife ${pl("katarina")} (1839–1928) he had several children, among them:</p>
+      <ul>
+        <li>${pl("perjohan")} (1859–1949), who stayed in Sweden and worked at the Skultuna brass works.</li>
+        <li>${pl("andersg")} (1862–1937), who left the port of Oxelösund in the early 1900s and settled in <b>Minneapolis</b>.</li>
+        <li>${pl("mina")} (1864–1959), who kept house for her brother in Skultuna.</li>
+        <li>${pl("hannah")} (1875–1960), who emigrated to <b>Chicago</b> and married Carl Otto Mellquist.</li>
+      </ul>
+      <p>So everyone descended from Anders Gustaf or Hannah is related to the Swedish Berglinds through these siblings.</p>
+      <h2>The family book “Fädernet”</h2>
+      <p>In 1914, Per Johan's son ${pl("henrik")} (1897–1977), then 17, received old church records going back to the 1600s and wrote down the earliest generations. Henrik later worked for Swedish Radio and was headmaster of a school in Stockholm.</p>
+      <p>In 1970, <b>Naomi Dahlin</b> in Chicago and <b>Elisabeth Challberg</b> in Minneapolis wrote to Henrik and asked where the family came from. Henrik gathered information from both sides of the Atlantic and in 1971 finished a family register called <i>Fädernet</i> (“The Fatherland” or “Our Fathers' Line”). All the American names on this site come from that book, which was updated with new births until 1982.</p>
+      <h2>The Swedish side today</h2>
+      <p>Henrik's daughters were ${pl("kerstin")} and ${pl("evab")}. Eva married ${pl("ake")}, a professor of numerical analysis, and their children are ${pl("martin")} – who made this website – and ${pl("maria")}.</p>
+      <h2>How to use the site</h2>
+      <p><a class="knapp" href="#/trad/us">Open the American family tree →</a></p>
+      <p>Tap ▸ to open a branch and tap a name to see that person's page. Each page shows parents, children and how the person is related to Martin. Some Swedish words you will see:</p>
+      <div class="tabell-wrap"><table class="tabell"><tbody>
+        <tr><td>f. / född</td><td>born</td></tr><tr><td>d. / död</td><td>died</td></tr>
+        <tr><td>g.m. / gift med, ∞</td><td>married to</td></tr><tr><td>barn</td><td>children</td></tr>
+        <tr><td>far / mor</td><td>father / mother</td></tr><tr><td>syskon</td><td>siblings</td></tr>
+        <tr><td>kusin</td><td>first cousin</td></tr><tr><td>syssling</td><td>second cousin</td></tr>
+        <tr><td>brylling</td><td>third cousin</td></tr><tr><td>gemensam ana</td><td>common ancestor</td></tr>
+        <tr><td>Berättelser</td><td>Stories</td></tr><tr><td>Släktträd</td><td>Family tree</td></tr>
+      </tbody></table></div>
+      <p>For living people only the name and year of birth are shown.</p>
+      <h2>Please get in touch</h2>
+      <p>Do you have photos, letters, corrections or news about your branch of the family? Martin would love to hear from you: <a href="mailto:${esc(CONFIG.kontaktEpost)}">${esc(CONFIG.kontaktEpost)}</a>. If you want something about yourself changed or removed, just send an email.</p>
+    </article>`;
+  }
+
   /* ---------- Router ---------- */
   function visa() {
     const h = (location.hash || "#/").slice(2).split("/");
@@ -641,6 +683,7 @@
       case "sok": html = soksida(); efter = startaSok; break;
       case "bidra": html = bidrasida(); efter = startaBidra; break;
       case "kallor": html = kallsida(); break;
+      case "english": html = english(); break;
       case "ladda-ner": html = laddaNer(arg); efter = startaLaddaNer; break;
       case "utskrift": html = utskrift(); efter = startaUtskrift; break;
       default: html = startsida();
