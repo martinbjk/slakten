@@ -86,7 +86,7 @@ const PERSONER = {
   gotte:  { n: "Karl Gottfrid ”Gotte” Björck", b: 1893, d: 1981, p: ["annamj"], sp: ["irma"], g: "sim", img: "gottfrid-bjorck-uniform.jpg", t: "Generalmajor och adjutant åt Gustaf V. Ledde transporterna i Vita bussarna 1945. Legaliserad 1909 som Karl Björcks son – biologisk far okänd", h: [["31 maj 1893", "Född"], ["1909", "Legaliseras som Karl Björcks son"], ["1945", "Transportchef för Vita bussarna"], ["1946–1949", "Inspektör för trängtrupperna"], ["8 juli 1981", "Död"]], st: ["gotte-irma","karl-bjorck"] },
   irma:   { n: "Irma Björck, f. Krook", sp: ["gotte"], g: "sim", img: "irma-bjorck-1940-farglagd.jpg", t: "Operasångerska. Sjöng Griegs ”Jeg elsker Dej” på Oscar Swahns bröllop 1941", st: ["gotte-irma","oscar"] },
   flory:  { n: "Flory Björck", b: 1919, d: 1995, p: ["gotte"], img: "flory-bjorck.jpg", t: "Född i Skövde. Ogift, bodde på Östermalm. Vid begravningen 1995 sjöngs opera", st: ["gotte-irma"], g: "sim" },
-  svenb:  { n: "Sven Björck", b: 1923, p: ["gotte"], spx: "1) Mona (d. 1988), 2) 2010 Agneta", t: "Överste, en tid militärattaché i Oslo. Gifte sig med Agneta 2010 i Spanien, 87 år gammal. Hjälpte Karin Henry med foton", img: "sven-och-mona-bjorck-1970.jpg", st: ["gotte-irma"], g: "sim", kids: "Göran, Gunnar" },
+  svenb:  { n: "Sven G:son Björck", b: 1923, d: 2026, p: ["gotte"], spx: "1) Mona (d. 1988), 2) 2010 Agneta", h: [["16 juni 1923", "Född"], ["2010", "Gifter sig med Agneta i Spanien, 87 år gammal"], ["29 oktober 2026", "Död, 103 år gammal. Minnesstund i kretsen av de närmaste"]], t: "Överste, en tid militärattaché i Oslo. Gifte sig med Agneta 2010 i Spanien, 87 år gammal. Hjälpte Karin Henry med foton. Blev 103 år", img: "sven-och-mona-bjorck-1970.jpg", st: ["gotte-irma"], g: "sim", kids: "Göran, Gunnar" },
   annmarieb: { n: "Ann-Marie Malmqvist, f. Björck", b: 1931, p: ["hugo","annaa"], sp: ["svenm"], img: "ann-marie-bjorck-student.jpg", g: "sim", liv: true, t: "Åkes syster. Civilingenjör på SAAB. Bodde 2014 i Linköping" },
   gunilla: { n: "Gunilla Malmqvist", p: ["svenm","annmarieb"], g: "sim", liv: true },
   evaam:   { n: "Eva Malmqvist", p: ["svenm","annmarieb"], g: "sim", liv: true },
@@ -666,6 +666,7 @@ const TIDSLINJE = [
   [1971, "Henrik Berglind renskriver släktförteckningen ”Fädernet”", "henrik"],
   [1979, "Frida dör i Getinge den 12 december, nästan 102 år gammal", "frida"],
   [2014, "Karin Henry ger ut ”Syskonen Jonsson från Simnatorp”", "karinh"],
+  [2026, "Sven G:son Björck, Gottes son, dör den 29 oktober – 103 år gammal", "svenb"],
   [2026, "Den här släktsajten skapas", "martin"]
 ];
 
