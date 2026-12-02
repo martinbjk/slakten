@@ -300,8 +300,9 @@
         ${c.map(x => x ? pcard(x) : `<div class="pkort tom">okänd</div>`).join("")}</div>`).join("")}</div>`;
   }
 
+  const ROTTER = { sim: ["samuelg"], get: ["johanl"], ber: ["larsanders"], mal: ["svenpm"], us: ["andersg", "hannah"] };
   function tradsida(gren) {
-    const rotter = { sim: ["samuelg"], get: ["johanl"], ber: ["larsanders"], mal: ["svenpm"], us: ["andersg", "hannah"] };
+    const rotter = ROTTER;
     const g = rotter[gren] ? gren : "sim";
     const flikar = Object.keys(GRENAR).map(k => `<a class="flik ${k === g ? "aktiv" : ""}" href="#/trad/${k}" style="--g:${GRENAR[k].farg}">${esc(GRENAR[k].namn)}</a>`).join("");
     const malAnor = g === "mal" ? `<h2>Axel Malmqvists anor</h2><p class="hjalp">Svens far Axel och hans anor i fem led, enligt Gunilla Malmqvists släktträd.</p>${anorLista("axel", 4)}<h2>Malmqvist-linjen</h2>` : "";
@@ -311,6 +312,7 @@
       <div class="flikar">${flikar}</div>
       <p class="ingress">${esc(GRENAR[g].text)}.</p>
       ${extra}${malAnor}
+      <p class="hjalp"><a href="#/ladda-ner/trad-${g}">Ladda ner släktträdet som PDF →</a></p>
       <p class="hjalp">Guldmarkerade namn är Martins raka linje. Tryck på ▸ för att fälla ihop eller ut en gren.</p>
       <div class="trad">${rotter[g].map(r => `<ul>${nod(r, 0)}</ul>`).join("")}</div>
       ${g === "sim" ? `<p><a href="bilder/simnatorpsslakten-stort-slakttrad.jpg" target="_blank">Öppna det stora släktträdet över Simnatorpssläkten som bild ↗</a></p>` : ""}`;
@@ -385,7 +387,7 @@
   }
 
   function berattelserLista() {
-    return `<h1>Berättelser</h1><p class="ingress">Släktens historia, gren för gren.</p><div class="kortrad">${BERATTELSER.map(berKort).join("")}</div>`;
+    return `<h1>Berättelser</h1><p class="ingress">Släktens historia, gren för gren. <a href="#/ladda-ner">Ladda ner berättelser som PDF →</a></p><div class="kortrad">${BERATTELSER.map(berKort).join("")}</div>`;
   }
 
   function berattelse(id) {
@@ -409,6 +411,7 @@
         ${platser.size ? `<h2>Platser</h2><ul class="platslista">${Array.from(platser).filter(k => PLATSER[k]).map(platsRad).join("")}</ul>` : ""}
         ${(b.historia || []).length ? `<h2>Historisk bakgrund</h2><ul class="historia">${b.historia.map(([t, w]) => `<li>${ext(wp(w), t)}</li>`).join("")}</ul>` : ""}
         ${(b.lankar || []).length ? `<h2>Läs mer</h2><ul class="historia">${b.lankar.map(([t, u]) => `<li>${ext(u, t)}</li>`).join("")}</ul>` : ""}
+        <p class="ladda-lank"><a href="#/ladda-ner/${b.id}">Ladda ner berättelsen som PDF →</a></p>
         ${tipsRuta("Berättelsen: " + b.titel)}
         <nav class="blad">${forra ? `<a href="#/berattelse/${forra.id}">← ${esc(forra.titel)}</a>` : "<span></span>"}${nasta ? `<a href="#/berattelse/${nasta.id}">${esc(nasta.titel)} →</a>` : ""}</nav>
       </article>`;
@@ -555,6 +558,73 @@
       <p>För levande personer visas bara namn och födelseår. Vill du att något om dig ändras eller tas bort? <a href="mailto:${esc(CONFIG.kontaktEpost)}">Hör av dig</a>.</p>`;
   }
 
+
+  /* ---------- Ladda ner urval som PDF ---------- */
+  let URVAL = null;
+  function laddaNer(forval) {
+    const ber = BERATTELSER.map(b => `<label class="val"><input type="checkbox" name="ber" value="${b.id}" ${forval === b.id ? "checked" : ""}> <span>${esc(b.titel)} <small>${esc(b.ar)}</small></span></label>`).join("");
+    const tr = Object.keys(ROTTER).map(k => `<label class="val"><input type="checkbox" name="trad" value="${k}" ${forval === "trad-" + k ? "checked" : ""}> <span>${esc(GRENAR[k].namn)} <small>${esc(GRENAR[k].text)}</small></span></label>`).join("");
+    return `<h1>Ladda ner</h1>
+      <p class="ingress">Välj de berättelser och släktträd du vill ha. De samlas i ett dokument som du sparar som PDF eller skriver ut.</p>
+      <h2>Släktträd</h2>
+      <p><button class="knapp liten" data-alla="trad">Markera alla träd</button></p>
+      <div class="vallista">${tr}</div>
+      <h2>Berättelser</h2>
+      <p><button class="knapp liten" data-alla="ber">Markera alla berättelser</button></p>
+      <div class="vallista">${ber}</div>
+      <p class="hjalp">Bilderna följer med. Ju fler delar, desto större fil.</p>
+      <p><button class="knapp" id="skapa-pdf">Visa urvalet →</button> <span id="val-fel" class="hjalp"></span></p>`;
+  }
+  function startaLaddaNer() {
+    document.querySelectorAll("[data-alla]").forEach(k => k.addEventListener("click", () => {
+      const rutor = document.querySelectorAll(`input[name=${k.dataset.alla}]`);
+      const alla = Array.from(rutor).every(r => r.checked);
+      rutor.forEach(r => r.checked = !alla);
+    }));
+    document.getElementById("skapa-pdf").addEventListener("click", () => {
+      const v = n => Array.from(document.querySelectorAll(`input[name=${n}]:checked`)).map(r => r.value);
+      URVAL = { trad: v("trad"), ber: v("ber") };
+      if (!URVAL.trad.length && !URVAL.ber.length) { document.getElementById("val-fel").textContent = "Välj minst en del."; return; }
+      location.hash = "#/utskrift";
+    });
+  }
+  function tradUtskrift(g) {
+    const malAnor = g === "mal" ? `<h2>Axel Malmqvists anor</h2>${anorLista("axel", 4)}<h2>Malmqvist-linjen</h2>` : "";
+    return `<section class="utskrift-del"><h1>Släktträd: ${esc(GRENAR[g].namn)}</h1><p class="ingress">${esc(GRENAR[g].text)}.</p>${malAnor}
+      <div class="trad">${ROTTER[g].map(r => `<ul>${nod(r, 0)}</ul>`).join("")}</div></section>`;
+  }
+  function utskrift() {
+    if (!URVAL) return laddaNer();
+    const delar = [...URVAL.trad.map(g => ["Släktträd: " + GRENAR[g].namn, tradUtskrift(g)]),
+                   ...URVAL.ber.map(id => [BERATTELSER.find(b => b.id === id).titel, `<section class="utskrift-del">${berattelse(id)}</section>`])];
+    const idag = new Date().toLocaleDateString("sv-SE", { year: "numeric", month: "long", day: "numeric" });
+    return `<div class="utskrift-verktyg">
+        <p><button class="knapp" id="skriv-ut">Spara som PDF / skriv ut</button> <a href="#/ladda-ner">← Ändra urvalet</a></p>
+        <p class="hjalp">I utskriftsrutan väljer du <b>Spara som PDF</b> som skrivare. På mobilen: tryck på Dela → Skriv ut, eller välj Spara som PDF.</p>
+      </div>
+      <section class="utskrift-omslag">
+        <p class="overrubrik">${esc(CONFIG.titel)}</p>
+        <h1>Ett urval ur släktens historia</h1>
+        <p class="ingress">Hämtat från martinbjk.github.io/slakten den ${idag}</p>
+        <h2>Innehåll</h2><ol>${delar.map(d => `<li>${esc(d[0])}</li>`).join("")}</ol>
+      </section>
+      ${delar.map(d => d[1]).join("")}`;
+  }
+  function startaUtskrift() {
+    if (!URVAL) return startaLaddaNer();
+    document.body.classList.add("utskriftslage");
+    app.querySelectorAll("details").forEach(d => d.open = true);
+    app.querySelectorAll("img[loading]").forEach(i => i.removeAttribute("loading"));
+    const knapp = document.getElementById("skriv-ut");
+    knapp.addEventListener("click", () => {
+      const bilder = Array.from(app.querySelectorAll("img"));
+      const klar = () => bilder.every(i => i.complete);
+      if (klar()) return window.print();
+      knapp.textContent = "Laddar bilder …";
+      const t = setInterval(() => { if (klar()) { clearInterval(t); knapp.textContent = "Spara som PDF / skriv ut"; window.print(); } }, 300);
+    });
+  }
+
   /* ---------- Router ---------- */
   function visa() {
     const h = (location.hash || "#/").slice(2).split("/");
@@ -571,8 +641,11 @@
       case "sok": html = soksida(); efter = startaSok; break;
       case "bidra": html = bidrasida(); efter = startaBidra; break;
       case "kallor": html = kallsida(); break;
+      case "ladda-ner": html = laddaNer(arg); efter = startaLaddaNer; break;
+      case "utskrift": html = utskrift(); efter = startaUtskrift; break;
       default: html = startsida();
     }
+    document.body.classList.remove("utskriftslage");
     app.innerHTML = html;
     const aktiv = { person: "#/trad", berattelse: "#/berattelser" }[sida] || "#/" + sida;
     document.querySelectorAll("#meny a, #bottennav a").forEach(a => a.classList.toggle("aktiv", a.getAttribute("href") === aktiv));
