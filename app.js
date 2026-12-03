@@ -639,7 +639,7 @@
       <p>The family can be traced back to Lars Anders Berg (1678–1749), a <i>bergsman</i> – a farmer who also mined and smelted iron – at Västerbyhyttan in the Bergslagen mining district of Västmanland, central Sweden. For six generations his descendants were miners, farmers and tenant farmers around Tunkarlsbo, Dingtuna and Svedvi.</p>
       <p>${pl("perpersson")} (1823–1905) was a farm foreman at Brottberga near Västerås and later a mail carrier. He took the surname <b>Berglind</b> around 1857 – in those days Swedes often chose a new family name. With his wife ${pl("katarina")} (1839–1928) he had several children, among them:</p>
       <ul>
-        <li>${pl("perjohan")} (1859–1949), who stayed in Sweden and worked at the Skultuna brass works.</li>
+        <li>${pl("perjohan")} (1859–c. 1950), who stayed in Sweden and worked at the Skultuna brass works for 45 years, rolling copper for the roofs of Västerås Cathedral and Kalmar Castle.</li>
         <li>${pl("andersg")} (1862–1937), who left the port of Oxelösund in the early 1900s and settled in <b>Minneapolis</b>.</li>
         <li>${pl("mina")} (1864–1959), who kept house for her brother in Skultuna.</li>
         <li>${pl("hannah")} (1875–1960), who emigrated to <b>Chicago</b> and married Carl Otto Mellquist.</li>
