@@ -646,7 +646,7 @@
       </ul>
       <p>So everyone descended from Anders Gustaf or Hannah is related to the Swedish Berglinds through these siblings.</p>
       <h2>The family book “Fädernet”</h2>
-      <p>In 1914, Per Johan's son ${pl("henrik")} (1897–1977), then 17, received old church records going back to the 1600s and wrote down the earliest generations. Henrik later worked for Swedish Radio and was headmaster of a school in Stockholm.</p>
+      <p>In 1914, Per Johan's son ${pl("henrik")} (1897–1972), then 17, received old church records going back to the 1600s and wrote down the earliest generations. Henrik later worked for Swedish Radio and was headmaster of a school in Stockholm.</p>
       <p>In 1970, <b>Naomi Dahlin</b> in Chicago and <b>Elisabeth Challberg</b> in Minneapolis wrote to Henrik and asked where the family came from. Henrik gathered information from both sides of the Atlantic and in 1971 finished a family register called <i>Fädernet</i> (“The Fatherland” or “Our Fathers' Line”). All the American names on this site come from that book, which was updated with new births until 1982.</p>
       <h2>The Swedish side today</h2>
       <p>Henrik's daughters were ${pl("kerstin")} and ${pl("evab")}. Eva married ${pl("ake")}, a professor of numerical analysis, and their children are ${pl("martin")} – who made this website – and ${pl("maria")}.</p>
