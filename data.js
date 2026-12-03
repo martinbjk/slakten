@@ -199,7 +199,7 @@ const PERSONER = {
 
   /* ---------- Mors sida: Berglind & Bergmark ---------- */
   henrik:  { n: "Johan Henrik Berglind", b: 1897, d: 1977, p: ["perjohan","tekla"], sp: ["evak"], h: [["23 juli 1897", "Född"], ["1914", "Får släktuppgifter från 1600-talet via Landsarkivet i Uppsala"], ["1933–1949", "Intendent vid Sveriges Radio"], ["1949–1963", "Rektor vid Hedvig Eleonora skola, Stockholm"], ["1971", "Renskriver släktförteckningen Fädernet"], ["21 januari 1977", "Död"]], g: "ber", t: "Intendent vid Sveriges Radio 1933–1949, rektor vid Hedvig Eleonora skola 1949–1963. Skrev släktförteckningen ”Fädernet” 1971", img: "henrik-berglind.jpg", st: ["henrik","berglind","fadernet"], pl: ["stockholm","skultuna"] },
-  evak:    { n: "Eva Matilda Berglind, f. Kardell", b: 1900, sp: ["henrik"], g: "ber", t: "Lärarinna vid Stockholms folkskolor", img: "eva-kardell.jpg", st: ["henrik"], pl: ["stockholm"] },
+  evak:    { n: "Eva Matilda Berglind, f. Kardell", b: 1900, d: 1993, sp: ["henrik"], g: "ber", t: "Lärarinna vid Stockholms folkskolor", img: "eva-kardell.jpg", st: ["henrik"], pl: ["stockholm"] },
   kerstin: { n: "Kerstin Margareta Kängström, f. Berglind", p: ["henrik","evak"], sp: ["larserik"], g: "ber", liv: true, t: "Lärarinna. Henriks barn – Evas syster" },
   larserik: { n: "Lars-Erik Petrus Kängström", b: 1934, p: ["petrus"], sp: ["kerstin"], g: "ber", liv: true, t: "Legitimerad veterinär, framför allt för hundar och katter. Arbetade på Agria Djurförsäkring från 1963 och vidareutbildade sig i ögonsjukdomar i Cambridge", st: ["kangstrom"], pl: ["malmo","stockholm"] },
   petrus:   { n: "Petrus Kängström", b: 1897, d: 1973, g: "ber", t: "Missionär i Östturkestan (Kashgar). Far till Lars-Erik", st: ["kangstrom"], pl: ["kashgar"] },
