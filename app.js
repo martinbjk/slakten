@@ -226,7 +226,7 @@
 
   // Anor generation för generation, med far-/mor-etiketter
   function anorLista(id, led) {
-    const rubrik = ["", "Föräldrar", "Far- och morföräldrar", "Tredje ledet", "Fjärde ledet", "Femte ledet"];
+    const rubrik = ["", "Föräldrar", "Far- och morföräldrar", "Tredje ledet", "Fjärde ledet", "Femte ledet", "Sjätte ledet"];
     let gen = [[id, ""]];
     const rader = [];
     for (let g = 1; g <= led; g++) {
@@ -305,7 +305,7 @@
     const rotter = ROTTER;
     const g = rotter[gren] ? gren : "sim";
     const flikar = Object.keys(GRENAR).map(k => `<a class="flik ${k === g ? "aktiv" : ""}" href="#/trad/${k}" style="--g:${GRENAR[k].farg}">${esc(GRENAR[k].namn)}</a>`).join("");
-    const malAnor = g === "mal" ? `<h2>Axel Malmqvists anor</h2><p class="hjalp">Svens far Axel och hans anor i fem led, enligt Gunilla Malmqvists släktträd.</p>${anorLista("axel", 4)}<h2>Malmqvist-linjen</h2>` : "";
+    const malAnor = g === "mal" ? `<h2>Axel Malmqvists anor</h2><p class="hjalp">Svens far Axel och hans anor i sex led, enligt Gunilla Malmqvists släktträd.</p>${anorLista("axel", 6)}<h2>Malmqvist-linjen</h2>` : "";
     const extra = g === "sim" ? `<p class="hjalp">Köpmannen Karl Björck kommer in i Simnatorpssläkten genom Anna Maria Jonsson. <a href="#/person/karlb">Se Karl Björck →</a></p>` : "";
     return `
       <h1>Släktträd</h1>
@@ -590,7 +590,7 @@
     });
   }
   function tradUtskrift(g) {
-    const malAnor = g === "mal" ? `<h2>Axel Malmqvists anor</h2>${anorLista("axel", 4)}<h2>Malmqvist-linjen</h2>` : "";
+    const malAnor = g === "mal" ? `<h2>Axel Malmqvists anor</h2>${anorLista("axel", 6)}<h2>Malmqvist-linjen</h2>` : "";
     return `<section class="utskrift-del"><h1>Släktträd: ${esc(GRENAR[g].namn)}</h1><p class="ingress">${esc(GRENAR[g].text)}.</p>${malAnor}
       <div class="trad">${ROTTER[g].map(r => `<ul>${nod(r, 0)}</ul>`).join("")}</div></section>`;
   }
