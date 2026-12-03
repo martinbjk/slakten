@@ -304,7 +304,7 @@ const BERATTELSER = [
       "På mors sida finns bergsmannen Lars Anders Berg, född 1678, och efter honom sex generationer bergsmän, bönder och brukets folk i Västmanland. Morfar Henrik Berglind samlade allt i släktförteckningen ”Fädernet” 1971.",
       "Linjerna möts när Åke Björck och Eva Birgitta Berglind gifter sig. Deras barn är Martin (f. 1964) och Maria (f. 1966)."
     ],
-    bilder: [["eva-bjorck-ung.jpg","Eva Birgitta Berglind som ung, 1950-talet."],["eva-bjorck-40-ar.jpg","Eva Björck, f. Berglind, i 40-årsåldern."]],
+    bilder: [["eva-bjorck-ung.jpg","Eva Birgitta Berglind som ung, 1950-talet."]],
     personer: ["martin","maria","ake","evab","hugo","annaa","henrik","evak"],
     historia: [["Emigrationen från Sverige","Emigrationen från Sverige till Nordamerika"],["Industrialiseringen i Sverige","Industrialiseringen i Sverige"]]
   },
