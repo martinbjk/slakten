@@ -213,8 +213,8 @@ const PERSONER = {
   evak:    { n: "Eva Matilda Berglind, f. Kardell", b: 1900, d: 1993, h: [["2 december 1900", "Född"], ["1993", "Död"]], sp: ["henrik"], g: "ber", t: "Lärarinna vid Stockholms folkskolor", img: "eva-kardell.jpg", st: ["henrik"], pl: ["stockholm"] },
   kerstin: { n: "Kerstin Margareta Kängström, f. Berglind", p: ["henrik","evak"], sp: ["larserik"], g: "ber", liv: true, t: "Lärarinna. Henriks barn – Evas syster" },
   larserik: { n: "Lars-Erik Petrus Kängström", b: 1934, p: ["petrus","ingridk"], sp: ["kerstin"], g: "ber", liv: true, t: "Legitimerad veterinär, framför allt för hundar och katter. Arbetade på Agria Djurförsäkring från 1963 och vidareutbildade sig i ögonsjukdomar i Cambridge", st: ["kangstrom"], pl: ["malmo","stockholm"] },
-  petrus:   { n: "Ture Petrus Kängström", b: 1897, d: 1973, sp: ["ingridk"], g: "ber", h: [["28 april 1897","Född i Mönsterås, son till fabrikören August Reinhold Kängström och Amanda Maria Nilsson"],["1924–1928","Teologiska seminariet i Stockholm"],["1929","Gifter sig med Ingrid Naemi Karlsson och avskiljs till missionär"],["14 augusti 1929","Reser mot Östturkestan, når Andijan den 25 augusti"],["1929–1933","Missionär i Kashgar"],["1933–1938","Pastor i Kilsmo och Breven"],["1938–1946","Pastor i Skärblacka"],["1946–1962","Missionär i Indien, flera gånger ordförande i Missionsrådet"],["5 januari 1973","Död på Lidingö, 75 år"]], t: "Missionär i Svenska Missionsförbundet – i Östturkestan och Indien – och pastor i Sverige. Far till Lars-Erik", st: ["kangstrom"], pl: ["monsteras","kashgar","indien","lidingo"] },
-  ingridk:  { n: "Ingrid Naemi Kängström, f. Karlsson", b: 1898, d: 1959, sp: ["petrus"], g: "ber", t: "Missionär i Östturkestan och Indien. Mor till Lars-Erik", st: ["kangstrom"], pl: ["kashgar","indien","lidingo"] },
+  petrus:   { n: "Ture Petrus Kängström", b: 1897, d: 1973, sp: ["ingridk"], g: "ber", h: [["28 april 1897","Född i Mönsterås, son till fabrikören August Reinhold Kängström och Amanda Maria Nilsson"],["1924–1928","Teologiska seminariet i Stockholm"],["1929","Gifter sig med Ingrid Naemi Karlsson och avskiljs till missionär"],["14 augusti 1929","Reser mot Östturkestan, når Andijan den 25 augusti"],["1929–1933","Missionär i Kashgar"],["1933–1938","Pastor i Kilsmo och Breven"],["1938–1946","Pastor i Skärblacka"],["1946–1962","Missionär i Indien, flera gånger ordförande i Missionsrådet"],["5 januari 1973","Död, 75 år. Begravd på Lidingö kyrkogård i samma grav som Ingrid"]], t: "Missionär i Svenska Missionsförbundet – i Östturkestan och Indien – och pastor i Sverige. Far till Lars-Erik", st: ["kangstrom"], pl: ["monsteras","kashgar","indien","lidingo"] },
+  ingridk:  { n: "Ingrid Naemi Kängström, f. Karlsson", b: 1898, d: 1959, sp: ["petrus"], g: "ber", t: "Missionär i Östturkestan och Indien. Mor till Lars-Erik. Står som Naemi Ingrid på gravstenen på Lidingö kyrkogård", st: ["kangstrom"], pl: ["kashgar","indien","lidingo"] },
   carin:   { n: "Carin Kängström", b: 1958, p: ["larserik","kerstin"], g: "ber", liv: true },
   marianne: { n: "Marianne Kängström", b: 1965, p: ["larserik","kerstin"], g: "ber", liv: true },
   monica:  { n: "Monica Kängström", b: 1969, p: ["larserik","kerstin"], g: "ber", liv: true },
@@ -506,7 +506,7 @@ const BERATTELSER = [
       "Lars-Erik gifte sig med Kerstin Margareta Berglind, Henrik Berglinds dotter. De har döttrarna Carin, Marianne och Monica. Enligt Fädernet bodde familjen i Malmö 1971."
     ],
     personer: ["larserik","petrus","ingridk","kerstin","carin","marianne","monica"],
-    lankar: [["Svensk Veterinärtidning","https://www.svf.se/"]],
+    lankar: [["Biografiskt album för Svenska Missionsförbundet, 1964, s. 189 (Project Runeberg)","https://runeberg.org/smfbio/7/0189.html"],["Petrus och Ingrid Kängströms grav, Lidingö kyrkogård (gravar.se)","https://gravar.se/forsamling/lidingo-forsamling/lidingo-kyrkogard/1-f/petrus-kangstrom-7d961"],["Petrus Kängström i databasen China und der Westen (Universität Zürich)","https://www.e-aoi.uzh.ch/apps/china-west/entities/25941"],["Svensk Veterinärtidning","https://www.svf.se/"]],
     historia: [["Missionsförbundets mission i Östturkestan","Svenska missionen i Östturkestan"],["Kashgar","Kashgar"],["Östturkestan","Östturkestan"],["Strömsholm","Strömsholms slott"]]
   },
   {
@@ -688,6 +688,8 @@ const TIDSLINJE = [
 
 /* ---------- KÄLLOR ---------- */
 const KALLOR = [
+  "Biografiskt album för Svenska Missionsförbundet, 7:e upplagan 1964, s. 189 – Petrus Kängström (runeberg.org/smfbio/7/0189.html).",
+  "Gravar.se – Petrus och Naemi Ingrid Kängström, Lidingö kyrkogård.",
   "Henrik Berglind: Fädernet – en släktförteckning, Stockholm 1971 (maskinskriven, med handskrivna tillägg).",
   "Annalisa Sjöberg: Simnatorpssläkten (släktkrönika).",
   "Karin Henry: Syskonen Jonsson från Simnatorp och deras ättlingar, 2014.",
