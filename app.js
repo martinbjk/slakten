@@ -404,7 +404,7 @@
         <h1>${esc(b.titel)}</h1>
         <p class="ingress">${esc(b.ingress)}</p>
         ${b.img ? `<figure><img src="bilder/${esc(b.img)}" alt=""></figure>` : ""}
-        ${b.text.map(t => t.startsWith("## ") ? `<h2>${esc(t.slice(3))}</h2>` : t.startsWith("> ") ? `<blockquote>${esc(t.slice(2))}</blockquote>` : `<p>${esc(t)}</p>`).join("")}
+        ${b.text.map(t => t.startsWith("bild:") ? (([f, c]) => `<figure><a href="bilder/${esc(f)}" target="_blank"><img src="bilder/${esc(f)}" alt="${esc(c || "")}" loading="lazy"></a>${c ? `<figcaption>${esc(c)}</figcaption>` : ""}</figure>`)(t.slice(5).split("|")) : t.startsWith("## ") ? `<h2>${esc(t.slice(3))}</h2>` : t.startsWith("> ") ? `<blockquote>${esc(t.slice(2))}</blockquote>` : `<p>${esc(t)}</p>`).join("")}
         ${(b.tabeller || []).map(tb => `<h3>${esc(tb.rubrik)}</h3><div class="tabell-wrap"><table class="tabell"><thead><tr>${tb.kol.map(k => `<th>${esc(k)}</th>`).join("")}</tr></thead><tbody>${tb.rader.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`).join("")}
         ${(b.bilder || []).length ? `<div class="galleri">${b.bilder.map(([f, c]) => `<figure><a href="bilder/${esc(f)}" target="_blank"><img src="bilder/${esc(f)}" alt="${esc(c)}" loading="lazy"></a><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>` : ""}
         <h2>Personer</h2>
