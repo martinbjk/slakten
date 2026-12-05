@@ -316,7 +316,8 @@
       <p class="hjalp">Guldmarkerade namn är Martins raka linje. Tryck på ▸ för att fälla ihop eller ut en gren.</p>
       <div class="trad">${rotter[g].map(r => `<ul>${nod(r, 0)}</ul>`).join("")}</div>
       ${g === "us" ? `<p class="hjalp"><a href="#/english">In English: the Berglind family in America →</a></p>` : ""}
-      ${g === "sim" ? `<p><a href="bilder/simnatorpsslakten-stort-slakttrad-v6.jpg" target="_blank">Öppna det stora släktträdet över Simnatorpssläkten som bild ↗</a></p>` : ""}`;
+      ${g === "sim" ? `<p><a href="bilder/simnatorpsslakten-stort-slakttrad-v6.jpg" target="_blank">Öppna det stora släktträdet över Simnatorpssläkten som bild ↗</a></p>` : ""}
+      ${g === "mal" ? `<p><a href="bilder/malmqvist-stort-slakttrad.jpg" target="_blank">Öppna det stora släktträdet över Malmqvist-grenen som bild ↗</a> · <a href="bilder/malmqvist-stort-slakttrad.jpg" download>Ladda ner bilden</a></p>` : ""}`;
   }
 
   function nod(id, djup, sett) {
