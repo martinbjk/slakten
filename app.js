@@ -316,7 +316,7 @@
       <p class="hjalp">Guldmarkerade namn är Martins raka linje. Tryck på ▸ för att fälla ihop eller ut en gren.</p>
       <div class="trad">${rotter[g].map(r => `<ul>${nod(r, 0)}</ul>`).join("")}</div>
       ${g === "us" ? `<p class="hjalp"><a href="#/english">In English: the Berglind family in America →</a></p>` : ""}
-      ${g === "sim" ? `<p><a href="bilder/simnatorpsslakten-stort-slakttrad-v4.jpg" target="_blank">Öppna det stora släktträdet över Simnatorpssläkten som bild ↗</a></p>` : ""}`;
+      ${g === "sim" ? `<p><a href="bilder/simnatorpsslakten-stort-slakttrad-v5.jpg" target="_blank">Öppna det stora släktträdet över Simnatorpssläkten som bild ↗</a></p>` : ""}`;
   }
 
   function nod(id, djup, sett) {
@@ -469,7 +469,7 @@
     const bilder = [];
     Object.keys(P).forEach(id => P[id].img && bilder.push([P[id].img, P[id].n, "#/person/" + id]));
     BERATTELSER.forEach(b => (b.bilder || []).forEach(([f, c]) => bilder.push([f, c, "#/berattelse/" + b.id])));
-    bilder.push(["simnatorpsslakten-stort-slakttrad-v4.jpg", "Simnatorpssläkten – stort släktträd", "#/trad/sim"]);
+    bilder.push(["simnatorpsslakten-stort-slakttrad-v5.jpg", "Simnatorpssläkten – stort släktträd", "#/trad/sim"]);
     const unika = []; const sett = new Set();
     bilder.forEach(b => { if (!sett.has(b[0])) { sett.add(b[0]); unika.push(b); } });
     return `<h1>Bilder</h1>
