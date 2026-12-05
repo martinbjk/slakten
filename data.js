@@ -47,7 +47,7 @@ const PERSONER = {
   martin: { n: "Martin Björck", b: 1964, p: ["ake","evab"], g: "sim", liv: true, t: "Sammanställde den här sajten", pl: ["helsingborg"] },
   maria:  { n: "Maria Björck", b: 1966, p: ["ake","evab"], g: "sim", liv: true, t: "Martins syster" },
   ake:    { n: "Åke Björck", b: 1934, p: ["hugo","annaa"], sp: ["evab"], img: "ake-bjorck-student.jpg", g: "sim", liv: true, t: "Professor emeritus i numerisk analys vid Linköpings universitet. Medförfattare till klassikern ”Numerical Methods” med Germund Dahlquist", h: [["26 december 1934","Född i S:t Görans församling, Stockholm"],["1968","Disputerar vid KTH – avhandling om minstakvadratproblem, handledare Germund Dahlquist"],["1969","”Numeriska metoder” med Germund Dahlquist"],["1970- och 80-talen","Gästprofessor vid Stanford, samarbete med Gene H. Golub"],["1973","Riddare av Nordstjärneorden"],["1974","”Numerical Methods” – en klassiker översatt till flera språk"],["1980–2003","Redaktör och sedan chefredaktör för tidskriften BIT Numerical Mathematics"],["1996","”Numerical Methods for Least Squares Problems” (andra upplagan 2024)"],["2003","Pension – professor emeritus i Linköping"],["2014","Fellow of SIAM"],["2015","”Numerical Methods in Matrix Computations”"]], l: [["Åke Björck på Wikipedia","https://sv.wikipedia.org/wiki/%C3%85ke_Bj%C3%B6rck"],["Åke Björcks hemsida, Linköpings universitet","https://users.mai.liu.se/akebj63/"],["Mathematics Genealogy Project – Åke Björck","https://www.mathgenealogy.org/id.php?id=8493"]], st: ["moten","professorerna"], pl: ["linkoping","stockholm"] },
-  evab:   { n: "Eva Birgitta Björck, f. Berglind", b: 1937, p: ["henrik","evak"], sp: ["ake"], g: "ber", liv: true, img: "eva-bjorck-ung.jpg", st: ["moten","henrik"] },
+  evab:   { n: "Eva Birgitta Björck, f. Berglind", b: 1937, d: 2023, p: ["henrik","evak"], sp: ["ake"], g: "ber", h: [["1937","Född"],["13 juni 2023","Död"]], img: "eva-bjorck-ung.jpg", st: ["moten","henrik"] },
 
   /* ---------- Malmqvist (Gunillas, Evas och Lars farssida) ---------- */
   svenm:    { n: "Sven Malmqvist", b: 1928, d: 2016, p: ["axel"], sp: ["annmarieb"], g: "mal", h: [["23 juni 1928","Född"],["20 december 2016","Död"]], t: "Gift med Ann-Marie Björck. Far till Gunilla, Eva och Lars", st: ["malmqvist"] },
@@ -683,6 +683,7 @@ const TIDSLINJE = [
   [1979, "Frida dör i Getinge den 12 december, nästan 102 år gammal", "frida"],
   [2014, "Karin Henry ger ut ”Syskonen Jonsson från Simnatorp”", "karinh"],
   [2016, "Sven Malmqvist dör den 20 december", "svenm"],
+  [2023, "Eva Björck, f. Berglind, Martins mor, dör den 13 juni", "evab"],
   [2025, "Ann-Marie Malmqvist, f. Björck, dör den 21 maj", "annmarieb"],
   [2026, "Sven G:son Björck, Gottes son, dör den 29 oktober – 103 år gammal", "svenb"],
   [2026, "Den här släktsajten skapas", "martin"]
