@@ -650,7 +650,12 @@
       <p>In 1914, Per Johan's son ${pl("henrik")} (1897–1972), then 17, received old church records going back to the 1600s and wrote down the earliest generations. Henrik later worked for Swedish Radio and was headmaster of a school in Stockholm.</p>
       <p>In 1970, <b>Naomi Dahlin</b> in Chicago and <b>Elisabeth Challberg</b> in Minneapolis wrote to Henrik and asked where the family came from. Henrik gathered information from both sides of the Atlantic and in 1971 finished a family register called <i>Fädernet</i> (“The Fatherland” or “Our Fathers' Line”). All the American names on this site come from that book, which was updated with new births until 1982.</p>
       <h2>The Swedish side today</h2>
-      <p>Henrik's daughters were ${pl("kerstin")} and ${pl("evab")}. Eva married ${pl("ake")}, a professor of numerical analysis, and their children are ${pl("martin")} – who made this website – and ${pl("maria")}.</p>
+      <p>Henrik and his wife ${pl("evak")} had two daughters, Kerstin and Eva – so today there are two Swedish branches.</p>
+      <ul>
+        <li><b>Kerstin's family.</b> ${pl("kerstin")} married ${pl("larserik")}, a veterinarian and the son of missionaries who had worked in Kashgar in Central Asia. Their daughters are ${pl("carin")}, ${pl("marianne")} and ${pl("monica")}. Monica's children are ${pl("alexanderv")}, ${pl("ilias")} and ${pl("sarav")}.</li>
+        <li><b>Eva's family.</b> ${pl("evab")} (1937–2023) married ${pl("ake")}, a professor of numerical analysis. Their children are ${pl("martin")} – who made this website – and ${pl("maria")}, whose sons are ${pl("oskar")} and ${pl("erikb")}.</li>
+      </ul>
+      <p>Through Åke, the site also covers the Björck family and its roots on the farms of Simnatorp in Småland and Getinge in Halland.</p>
       <h2>How to use the site</h2>
       <p><a class="knapp" href="#/trad/us">Open the American family tree →</a></p>
       <p>Tap ▸ to open a branch and tap a name to see that person's page. Each page shows parents, children and how the person is related to Martin. Some Swedish words you will see:</p>
