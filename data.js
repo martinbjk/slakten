@@ -649,6 +649,7 @@ const TIDSLINJE = [
   [1908, "Carlos på långfärd med pansarkryssaren Fylgia", "doncarlos"],
   [1910, "Anna Maria och Karl Björck skiljer sig", "annamj"],
   [1911, "Jonas Petter ”Petter-Gryn” dör i Vetlanda", "jonasp"],
+  [1923, "Gustav Andersson öppnar egen elfirma i Getinge – bygdens förste elektriker på heltid", "gustav"],
   [1928, "Hugo blir maskiningenjör vid KTH och börjar på Pentaverken i Skövde", "hugo"],
   [1931, "Hugo kommer till Stockholms Spårvägar – trådbussarna", "hugo", "Trådbuss"],
   [1937, "Hugo blir verkstadschef för Björknäsbussarna", "hugo"],
