@@ -44,7 +44,7 @@ const GRENAR = {
 
 const PERSONER = {
   /* ---------- Du och dina närmaste ---------- */
-  martin: { n: "Martin Björck", b: 1964, p: ["ake","evab"], g: "sim", liv: true, t: "Sammanställde den här sajten", pl: ["helsingborg"] },
+  martin: { n: "Martin Björck", b: 1964, p: ["ake","evab"], g: "sim", liv: true, egen: true, t: "Sammanställde den här sajten. Tryckare i nästan 30 år och tidigare landslagsåkare i skateboard", h: [["1964","Född i Danderyd"],["1968","Familjen flyttar till Linköping"],["1969","Bor med familjen i USA"],["1974–1975","Bor med familjen i USA igen"],["1978–1979","Tredje vistelsen i USA med familjen"],["1980–1983","Går på Katedralskolan i Linköping"],["1983–1984","Militärtjänst i kustartilleriet, 15 månader – blir fänrik i marinen"],["1988–1990","Tävlar i svenska landslaget i skateboard"],["Före 1991","Utbildar sig till offsettryckare"],["1991","Flyttar till Göteborg"],["1994","Får jobb på tryckeriet Strålfors Svenska AB"],["2010","Fabriken flyttar till Helsingborg – Martin flyttar med"],["2022","Slutar på tryckeriet efter 27 år"]], pl: ["helsingborg"] },
   maria:  { n: "Maria Björck", b: 1966, p: ["ake","evab"], spx: "Bernardo Björck Bernales", g: "sim", liv: true, t: "Martins syster" },
   oskar:  { n: "Oskar Björck", b: 1997, p: ["maria"], g: "sim", liv: true, t: "Marias son" },
   erikb:  { n: "Erik Björck", b: 2001, p: ["maria"], g: "sim", liv: true, t: "Marias son" },

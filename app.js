@@ -370,7 +370,7 @@
         ${ber.length ? `<h2>Berättelser</h2><div class="kortrad">${ber.map(berKort).join("")}</div>` : ""}
         ${pl.length ? `<h2>Platser</h2><ul class="platslista">${pl.map(platsRad).join("")}</ul>` : ""}
         ${(p.l || []).length ? `<h2>Läs mer</h2><ul class="historia">${p.l.map(([t, u]) => `<li>${ext(u, t)}</li>`).join("")}</ul>` : ""}
-        ${p.liv ? `<p class="hjalp">Levande person – av hänsyn visas bara namn och födelseår.</p>` : ""}
+        ${p.liv ? `<p class="hjalp">${p.egen ? "Levande person – uppgifterna har han själv lämnat." : "Levande person – av hänsyn visas bara namn och födelseår."}</p>` : ""}
         ${tipsRuta(p.n + (yrs(p) ? " (" + yrs(p) + ")" : ""))}
       </article>`;
   }
