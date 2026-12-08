@@ -317,7 +317,7 @@
       <div class="trad">${rotter[g].map(r => `<ul>${nod(r, 0)}</ul>`).join("")}</div>
       ${g === "us" ? `<p class="hjalp"><a href="#/english">In English: the Berglind family in America →</a></p>` : ""}
       ${g === "sim" ? `<p><a href="bilder/simnatorpsslakten-stort-slakttrad-v10.jpg" target="_blank">Öppna det stora släktträdet över Simnatorpssläkten som bild ↗</a></p>` : ""}
-      ${g === "us" ? `<p><a href="bilder/berglind-amerika-slakttrad.jpg" target="_blank">Öppna översiktsträdet över den amerikanska grenen som bild ↗</a> · <a href="bilder/berglind-amerika-slakttrad.jpg" download>Ladda ner bilden</a></p>` : ""}
+      ${g === "us" ? `<p><a href="bilder/berglind-amerika-slakttrad-v2.jpg" target="_blank">Öppna översiktsträdet över den amerikanska grenen som bild ↗</a> · <a href="bilder/berglind-amerika-slakttrad-v2.jpg" download>Ladda ner bilden</a></p>` : ""}
       ${g === "mal" ? `<p><a href="bilder/malmqvist-stort-slakttrad.jpg" target="_blank">Öppna det stora släktträdet över Malmqvist-grenen som bild ↗</a> · <a href="bilder/malmqvist-stort-slakttrad.jpg" download>Ladda ner bilden</a></p>` : ""}`;
   }
 
@@ -659,7 +659,7 @@
       <p>Through Åke, the site also covers the Björck family and its roots on the farms of Simnatorp in Småland and Getinge in Halland.</p>
       <h2>How to use the site</h2>
       <p><a class="knapp" href="#/trad/us">Open the American family tree →</a></p>
-      <p><a href="bilder/berglind-amerika-slakttrad.jpg" target="_blank">See the whole American family on one page (image) ↗</a> · <a href="bilder/berglind-amerika-slakttrad.jpg" download>Download it</a> – good for printing.</p>
+      <p><a href="bilder/berglind-amerika-slakttrad-v2.jpg" target="_blank">See the whole American family on one page (image) ↗</a> · <a href="bilder/berglind-amerika-slakttrad-v2.jpg" download>Download it</a> – good for printing.</p>
       <p>Tap ▸ to open a branch and tap a name to see that person's page. Each page shows parents, children and how the person is related to Martin. Some Swedish words you will see:</p>
       <div class="tabell-wrap"><table class="tabell"><tbody>
         <tr><td>f. / född</td><td>born</td></tr><tr><td>d. / död</td><td>died</td></tr>
