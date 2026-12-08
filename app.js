@@ -354,7 +354,7 @@
     return `
       <article class="person" style="--g:${farg(p.g)}">
         <div class="person-huvud">
-          ${p.img ? `<img class="portratt" src="bilder/${esc(p.img)}" alt="${esc(p.n)}">` : ""}
+          ${p.img2 ? `<div class="portratter"><img class="portratt" src="bilder/${esc(p.img)}" alt="${esc(p.n)}"><figure class="portratt-fig"><a href="bilder/${esc(p.img2[0])}" target="_blank"><img class="portratt" src="bilder/${esc(p.img2[0])}" alt="${esc(p.img2[1])}"></a><figcaption>${esc(p.img2[1])}</figcaption></figure></div>` : p.img ? `<img class="portratt" src="bilder/${esc(p.img)}" alt="${esc(p.n)}">` : ""}
           <div>
             <a class="chip" href="#/trad/${p.g}" style="--g:${farg(p.g)}">${esc((GRENAR[p.g] || {}).namn || "")}</a>
             <h1>${esc(p.n)}</h1>
