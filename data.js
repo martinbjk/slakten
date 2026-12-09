@@ -731,6 +731,7 @@ const KALLOR = [
   "Biografiskt album för Svenska Missionsförbundet, 7:e upplagan 1964, s. 189 – Petrus Kängström (runeberg.org/smfbio/7/0189.html).",
   "Gravar.se – Petrus och Naemi Ingrid Kängström, Lidingö kyrkogård.",
   "Karin Henry: inlägg i släktforskarforum om Ester Svahn, med uppgifter ur Kalmar stadsförsamlings församlingsbok AIIa:4, s. 1042 (utflyttning till Sydamerika 1910, avi från Oscars församling 1/5 1915).",
+  "Eva Björck, f. Johansson (Lennart Björcks hustru): egen uppgift om vigseln 1971, december 2026.",
   "Henrik Berglind: Fädernet – en släktförteckning, Stockholm 1971 (maskinskriven, med handskrivna tillägg).",
   "Margareta Borg: Skol-TV – traditioner, visioner och former. Doktorsavhandling, Lunds universitet 2006, s. 53–54 (om Henrik Berglind och 1930-talets skolradio, efter Anne-Lie Lindgren: ”Att ha barn med är en god sak”, 1999).",
   "Annalisa Sjöberg: Simnatorpssläkten (släktkrönika).",
