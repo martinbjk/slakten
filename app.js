@@ -491,9 +491,10 @@
     const alla = Object.keys(P).sort((a, b) => P[a].n.localeCompare(P[b].n, "sv"));
     const kor = () => {
       const q = f.value.trim().toLowerCase();
-      const t = alla.filter(id => !q || (P[id].n + " " + (P[id].t || "") + " " + (P[id].spx || "")).toLowerCase().includes(q));
+      const t = alla.filter(id => !q || (P[id].n + " " + (P[id].t || "") + " " + (P[id].spx || "") + " " + (P[id].kids || "")).toLowerCase().includes(q));
       antal.textContent = t.length + " personer";
-      ut.innerHTML = t.map(id => plink(id)).join("");
+      ut.innerHTML = t.map(id => q && P[id].kids && P[id].kids.toLowerCase().includes(q) && !P[id].n.toLowerCase().includes(q)
+        ? `<span class="sokbarn">${plink(id)}<span class="hjalp"> – barn: ${esc(P[id].kids)}</span></span>` : plink(id)).join("");
     };
     f.addEventListener("input", kor);
     kor();
