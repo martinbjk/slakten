@@ -769,6 +769,7 @@ const ATT_KONTROLLERA = [
   ["Simnatorps norregård", "Annalisa: Petter fick södra halvan. Karin Henry: Petters familj bodde på norregården."],
   ["Två Albin Johansson i Getinge?", "Både Daniel Augusts dotter Ida och Magnus tvillingdotter sägs ha gift sig med en Albin Johansson i Getinge."],
   ["Elsa Dorothea Swahn", "Född 1900 i Stockholm – född Schylander, som Annalisa skriver?"],
+  ["Var gifte sig Carlos och Elsa 1941?", "Ingen källa anger platsen. Mitt under andra världskriget var resor över Atlanten svåra, så Paraguay eller Argentina är troligare än Sverige – men det är en gissning. Leta i Sveriges dödbok (Elsa d. 1993 i Kalmar), Sveriges befolkning 1950 och hos Registro Civil i Paraguay."],
   ["Estancia Samaklay", "När anlade Carlos gården – före eller efter Chacokriget? Vem äger den i dag? Läge enligt forskningsrapporter: 23°29′S 59°48′V, Presidente Hayes."],
   ["Damerna i Hugo och Annas album", "Kanske Stina och Karin?"],
   ["Oscar Swahns dödsår", "Okänt. Sök i Sveriges dödbok."],
