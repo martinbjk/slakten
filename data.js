@@ -735,6 +735,7 @@ const KALLOR = [
   "Dotter till Jorge Quinto ”Don Coco” Uhl: meddelande till Martin Björck via Facebook, december 2026 (om köpet av Samaklay efter 1963).",
   "Mario Pastore: kommentar till Gustavo Avalos foto av Estancia Samaklay i Facebookgruppen Memoria del Chaco Paraguayo, 2017 (översatt från spanska).",
   "Karin Henry: inlägg i släktforskarforum om Ester Svahn, med uppgifter ur Kalmar stadsförsamlings församlingsbok AIIa:4, s. 1042 (utflyttning till Sydamerika 1910, avi från Oscars församling 1/5 1915).",
+  "Ryan Kopperud (son till Brian Kopperud): bekräftelse av släktskapet Dwight – Brian – Ryan och stavningen Dwight Lauritz, december 2026.",
   "Eva Björck, f. Johansson (Lennart Björcks hustru): egen uppgift om vigseln 1971, december 2026.",
   "Henrik Berglind: Fädernet – en släktförteckning, Stockholm 1971 (maskinskriven, med handskrivna tillägg).",
   "Margareta Borg: Skol-TV – traditioner, visioner och former. Doktorsavhandling, Lunds universitet 2006, s. 53–54 (om Henrik Berglind och 1930-talets skolradio, efter Anne-Lie Lindgren: ”Att ha barn med är en god sak”, 1999).",
