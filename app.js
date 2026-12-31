@@ -127,6 +127,12 @@
       }
       barn(x).forEach(c => { if (!sett.has(c)) { sett.add(c); ko.push([c, d + 1]); } });
     }
+    // Syskon till någon som finns i en släktings anlinje
+    const sys = new Set();
+    (P[id].p || []).forEach(f => barn(f).forEach(c => { if (c !== id) sys.add(c); }));
+    for (const s of sys) {
+      if (blodsband(s) || barn(s).length) return `Syskon till ${plink(s, false)}`;
+    }
     return "Ingen känd släktskap ännu – vet du hur? Tipsa!";
   }
 
