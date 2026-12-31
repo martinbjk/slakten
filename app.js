@@ -120,7 +120,8 @@
       if (d > 0) {
         const rb = blodsband(x);
         if (rb) {
-          const ord = d === 1 ? "förälder" : d === 2 ? "far- eller morförälder" : "ana i " + d + ":e led";
+          const v = uppat(x).get(id);
+          const ord = v && v.väg.length ? anord(v.väg) : (d === 1 ? "förälder" : "ana i " + d + ":e led");
           return `${ord.charAt(0).toUpperCase() + ord.slice(1)} till ${plink(x, false)} (${esc(namn)}s ${esc(rb.text)})`;
         }
       }
