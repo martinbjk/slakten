@@ -115,17 +115,39 @@
     }
     // Ana till en släkting (t.ex. kusinernas farfar)
     const ko = [[id, 0]], sett = new Set([id]);
+    let hitDjup = null; const hit = [];
     while (ko.length) {
       const [x, d] = ko.shift();
+      if (hitDjup !== null && d > hitDjup) break;
       if (d > 0) {
         const rb = blodsband(x);
-        if (rb) {
-          const v = uppat(x).get(id);
-          const ord = v && v.väg.length ? anord(v.väg) : (d === 1 ? "förälder" : "ana i " + d + ":e led");
-          return `${ord.charAt(0).toUpperCase() + ord.slice(1)} till ${plink(x, false)} (${esc(namn)}s ${esc(rb.text)})`;
-        }
+        if (rb) { hitDjup = d; hit.push([x, rb]); continue; }
       }
       barn(x).forEach(c => { if (!sett.has(c)) { sett.add(c); ko.push([c, d + 1]); } });
+    }
+    if (hit.length) {
+      const PLUR = { kusin: "kusiner", syssling: "sysslingar", brylling: "bryllingar", pyssling: "pysslingar" };
+      const grupper = new Map();
+      hit.forEach(([x, rb]) => {
+        const v = uppat(x).get(id);
+        const ord = v && v.väg.length ? anord(v.väg) : "ana i " + hitDjup + ":e led";
+        if (!grupper.has(ord)) grupper.set(ord, []);
+        grupper.get(ord).push([x, rb.text]);
+      });
+      const lista = a => a.length < 2 ? a[0] : a.slice(0, -1).join(", ") + " och " + a[a.length - 1];
+      const delar = [...grupper].map(([ord, xs]) => {
+        const texter = [...new Set(xs.map(([, t]) => t))];
+        let rel;
+        if (texter.length === 1) {
+          const t = texter[0], sista = t.split(" ").pop();
+          const tp = xs.length > 1 && PLUR[sista] ? t.slice(0, -sista.length) + PLUR[sista] : t;
+          rel = `${lista(xs.map(([x]) => plink(x, false)))} (${esc(namn)}s ${esc(tp)})`;
+        } else {
+          rel = lista(xs.map(([x, t]) => `${plink(x, false)} (${esc(namn)}s ${esc(t)})`));
+        }
+        return `${ord.charAt(0).toUpperCase() + ord.slice(1)} till ${rel}`;
+      });
+      return delar.join("<br>");
     }
     // Syskon till någon som finns i en släktings anlinje
     const sys = new Set();
