@@ -475,11 +475,24 @@
     Object.keys(PLATSER).forEach(k => {
       const x = PLATSER[k];
       const m = L.circleMarker([x.lat, x.lng], { radius: 8, color: "#7a4e1d", fillColor: "#d9a441", fillOpacity: .9, weight: 2 }).addTo(karta);
-      m.bindPopup(`<strong>${esc(x.n)}</strong><br>${esc(x.t)}<br><a href="#/platser/${k}">Mer om platsen</a>`);
+      m.bindPopup(`<strong>${esc(x.n)}</strong><br>${esc(x.t)}<br><a href="#/platser/${k}" class="mer-plats">Mer om platsen ↓</a>`);
+      m.on("popupopen", e => {
+        const a = e.popup.getElement().querySelector(".mer-plats");
+        if (a) a.onclick = ev => { ev.preventDefault(); visaPlatskort(k); };
+      });
       if (x.lat > 54 && x.lat < 61 && x.lng > 10 && x.lng < 20) sverige.push([x.lat, x.lng]);
       if (k === vald) setTimeout(() => { karta.setView([x.lat, x.lng], 9); m.openPopup(); }, 50);
     });
     if (!vald) karta.fitBounds(sverige, { padding: [20, 20] });
+  }
+
+  function visaPlatskort(k) {
+    const kort = document.getElementById("plats-" + k);
+    if (!kort) return;
+    document.querySelectorAll(".plats.vald").forEach(e => e.classList.remove("vald"));
+    kort.classList.add("vald");
+    history.replaceState(null, "", "#/platser/" + k);
+    kort.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
   function tidslinje() {
