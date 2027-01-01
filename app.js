@@ -672,9 +672,9 @@
       <p>${pl("perpersson")} (1823–1905) was a farm foreman at Brottberga near Västerås and later a mail carrier. He took the surname <b>Berglind</b> around 1857 – in those days Swedes often chose a new family name. With his wife ${pl("katarina")} (1839–1928) he had several children, among them:</p>
       <ul>
         <li>${pl("perjohan")} (1859–c. 1950), who stayed in Sweden and worked at the Skultuna brass works for 45 years, rolling copper for the roofs of Västerås Cathedral and Kalmar Castle.</li>
-        <li>${pl("andersg")} (1862–1937), who left the port of Oxelösund in the early 1900s and settled in <b>Minneapolis</b>.</li>
+        <li>${pl("andersg")} (1862–1937), an ore worker at the iron-ore port of Oxelösund. Sometime between 1900 and 1910 he emigrated with his wife Alida and their three children, sailing from Gothenburg, and settled in <b>Minneapolis</b>.</li>
         <li>${pl("mina")} (1864–1959), who kept house for her brother in Skultuna.</li>
-        <li>${pl("hannah")} (1875–1960), who emigrated to <b>Chicago</b> and married Carl Otto Mellquist.</li>
+        <li>${pl("hannah")} (1875–1960) – Johanna Katrina in Sweden – who also lived in Oxelösund with her husband Carl Otto Mellquist, likewise an ore worker, and their daughter Walborg. They emigrated between 1900 and 1910 and settled in <b>Chicago</b>.</li>
       </ul>
       <p>So everyone descended from Anders Gustaf or Hannah is related to the Swedish Berglinds through these siblings.</p>
       <h2>The family book “Fädernet”</h2>
